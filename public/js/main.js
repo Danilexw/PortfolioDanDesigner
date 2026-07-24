@@ -182,7 +182,9 @@ if (galleryString) {
             thumb.style.alignItems = 'center';
             thumb.style.justifyContent = 'center';
             thumb.style.transition = 'all 0.3s ease';
-            thumb.style.backgroundColor = '#111';
+            
+            // A CORREÇÃO DA BORDA PRETA AQUI 👇
+            thumb.style.backgroundColor = 'transparent';
 
             // Aplica a capa correta baseada no que foi passado no HTML
             if (mediaObj.thumb) {
@@ -233,15 +235,25 @@ if (galleryString) {
     });
 });
 
+// ================= FUNÇÃO PARA FECHAR E PARAR O VÍDEO =================
+const fecharModal = () => {
+    modal.classList.remove('active'); // Esconde o modal
+    
+    // Procura se tem algum vídeo rodando dentro do modal e pausa
+    const videoPrincipal = document.querySelector('#modalMainMedia video');
+    if (videoPrincipal) {
+        videoPrincipal.pause();
+        videoPrincipal.currentTime = 0; // Zera o vídeo para quando abrir de novo
+    }
+};
+
 // Lógica para fechar o modal no botão "X"
-closeModalBtn.addEventListener('click', () => {
-    modal.classList.remove('active');
-});
+closeModalBtn.addEventListener('click', fecharModal);
 
 // Lógica para fechar o modal clicando fora da caixa
 modal.addEventListener('click', (e) => {
     if (e.target === modal) {
-        modal.classList.remove('active');
+        fecharModal();
     }
 });
 
