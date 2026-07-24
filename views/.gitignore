@@ -1,0 +1,9 @@
+# Ignora pastas de cache e ambiente do sistema
+.DS_Store
+Thumbs.db
+node_modules/
+.vscode/
+
+# Ignora pastas temporárias ou de backup locais
+backup/
+*.bak
