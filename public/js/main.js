@@ -295,3 +295,22 @@ cards.forEach(card => {
         card.style.setProperty('--mouse-y', `${y}px`);
     });
 });
+
+// ================= LÓGICA DO BOTÃO DE E-MAIL =================
+const emailBtn = document.querySelector('.social-icon.email');
+const toast = document.getElementById('toast-copiado');
+
+if (emailBtn && toast) {
+    emailBtn.addEventListener('click', () => {
+        // Copia o e-mail para a área de transferência
+        navigator.clipboard.writeText('dandesignerr.fx@gmail.com').then(() => {
+            // Mostra o aviso
+            toast.classList.add('show');
+            
+            // Tira o aviso depois de 3 segundos
+            setTimeout(() => {
+                toast.classList.remove('show');
+            }, 3000);
+        });
+    });
+}

@@ -1479,3 +1479,28 @@ main, nav {
 .social-icon.whatsapp:hover { background: #25d366; color: #fff; transform: translateY(-4px); }
 .social-icon.instagram:hover { background: #e1306c; color: #fff; transform: translateY(-4px); }
 .social-icon.linkedin:hover { background: #0a66c2; color: #fff; transform: translateY(-4px); }
+
+/* ================= TOAST NOTIFICATION (AVISO DE COPIADO) ================= */
+.toast {
+    position: fixed;
+    bottom: -80px; /* Fica escondido fora da tela */
+    left: 50%;
+    transform: translateX(-50%);
+    background-color: #1a1a1a; /* Fundo escuro elegante */
+    color: #fff;
+    padding: 12px 24px;
+    border-radius: 50px;
+    font-family: 'Inter', sans-serif;
+    font-size: 0.9rem;
+    font-weight: 500;
+    border: 1px solid #4CAF50; /* Detalhe na sua cor verde neon */
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+    transition: bottom 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275); /* Animação elástica suave */
+    z-index: 9999;
+    pointer-events: none; /* Para não atrapalhar o clique em outras coisas */
+}
+
+/* Classe que o JavaScript vai adicionar para fazer a caixa subir */
+.toast.show {
+    bottom: 40px; 
+}
