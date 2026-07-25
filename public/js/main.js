@@ -92,13 +92,16 @@ const modalTagsContainer = document.getElementById('modalTags');
 
 projectCards.forEach(card => {
     card.addEventListener('click', () => {
-        // 1. Extrai as informações dos atributos data-* do card clicado
-        const title = card.getAttribute('data-modal-title');
-        const cat = card.getAttribute('data-modal-cat');
-        const techString = card.getAttribute('data-modal-tech');
-        const desc = card.getAttribute('data-modal-desc');
+        // Verifica qual idioma está ativo no momento do clique
+        const lang = localStorage.getItem('siteLanguage') || 'pt';
         
-        // Pega a string com todas as imagens da galeria
+        // 1. Extrai as informações puxando a versão correta (PT ou EN)
+        // Se o idioma for 'en' e existir o atributo em inglês, ele usa. Se não, usa o padrão em português.
+        const title = (lang === 'en' && card.getAttribute('data-modal-title-en')) ? card.getAttribute('data-modal-title-en') : card.getAttribute('data-modal-title');
+        const cat = (lang === 'en' && card.getAttribute('data-modal-cat-en')) ? card.getAttribute('data-modal-cat-en') : card.getAttribute('data-modal-cat');
+        const desc = (lang === 'en' && card.getAttribute('data-modal-desc-en')) ? card.getAttribute('data-modal-desc-en') : card.getAttribute('data-modal-desc');
+        
+        const techString = card.getAttribute('data-modal-tech');
         const galleryString = card.getAttribute('data-modal-gallery');
 
         // 2. Injeta essas informações de texto no HTML do Modal
@@ -312,5 +315,55 @@ if (emailBtn && toast) {
                 toast.classList.remove('show');
             }, 3000);
         });
+    });
+}
+// ================= SISTEMA DE TRADUÇÃO =================
+const langToggleDesktop = document.getElementById('lang-toggle');
+const langToggleMobile = document.getElementById('lang-toggle-mobile');
+const elementsToTranslate = document.querySelectorAll('.translate');
+
+// Pega tanto as bandeiras do PC quanto as do Mobile
+const labelsPt = document.querySelectorAll('.lang-pt, .lang-pt-mobile');
+const labelsEn = document.querySelectorAll('.lang-en, .lang-en-mobile');
+
+const currentLang = localStorage.getItem('siteLanguage') || 'pt';
+
+const setLanguage = (lang) => {
+    // Traduz os textos
+    elementsToTranslate.forEach(el => {
+        if (el.dataset[lang]) {
+            el.innerHTML = el.dataset[lang];
+        }
+    });
+
+    // Ajusta o visual de ambos os botões (PC e Mobile)
+    if (lang === 'en') {
+        if(langToggleDesktop) langToggleDesktop.checked = true;
+        if(langToggleMobile) langToggleMobile.checked = true;
+        labelsEn.forEach(l => l.classList.add('active'));
+        labelsPt.forEach(l => l.classList.remove('active'));
+    } else {
+        if(langToggleDesktop) langToggleDesktop.checked = false;
+        if(langToggleMobile) langToggleMobile.checked = false;
+        labelsPt.forEach(l => l.classList.add('active'));
+        labelsEn.forEach(l => l.classList.remove('active'));
+    }
+    
+    localStorage.setItem('siteLanguage', lang);
+};
+
+setLanguage(currentLang);
+
+// Ouve o clique no botão do Desktop
+if (langToggleDesktop) {
+    langToggleDesktop.addEventListener('change', (e) => {
+        setLanguage(e.target.checked ? 'en' : 'pt');
+    });
+}
+
+// Ouve o clique no botão do Mobile
+if (langToggleMobile) {
+    langToggleMobile.addEventListener('change', (e) => {
+        setLanguage(e.target.checked ? 'en' : 'pt');
     });
 }

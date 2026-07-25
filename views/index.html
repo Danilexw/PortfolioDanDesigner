@@ -38,30 +38,44 @@
     <!-- ================= NAVEGAÇÃO ================= -->
     <nav class="liquid-nav desktop-nav">
         <div class="logo">
-            <!-- Coloque o caminho para a sua logo verde do Figma -->
             <img src="/img/logoverde.png" alt="DAN Designer" height="100">
         </div>
         <div class="nav-links">
-            <a href="#sobre">Sobre</a>
-            <a href="#educacao">Educação</a>
-            <a href="#skills">Skills</a>
-            <a href="#experiencia">Experiência</a>
-            <a href="#projetos">Projetos</a>
+            <a href="#sobre" class="translate" data-pt="Sobre" data-en="About">Sobre</a>
+            <a href="#educacao" class="translate" data-pt="Educação" data-en="Education">Educação</a>
+            <a href="#skills" class="translate" data-pt="Skills" data-en="Skills">Skills</a>
+            <a href="#experiencia" class="translate" data-pt="Experiência" data-en="Experience">Experiência</a>
+            <a href="#projetos" class="translate" data-pt="Projetos" data-en="Projects">Projetos</a>
+            
+            <!-- ================= SWITCH DE IDIOMA ================= -->
+            <!-- Note que tirei o position absolute e adicionei margin-left: 15px para dar um respiro do último link -->
+            <div class="lang-switch" style="display: flex; align-items: center; gap: 8px; margin-left: 15px;">
+                
+                <!-- Bandeira do Brasil -->
+                <img src="https://flagcdn.com/br.svg" alt="PT-BR" class="lang-pt active" style="width: 24px; height: 18px; border-radius: 3px; object-fit: cover; transition: 0.3s;">
+                
+                <label class="switch" for="lang-toggle">
+                    <input type="checkbox" id="lang-toggle">
+                    <span class="slider"></span>
+                </label>
+                
+                <!-- Bandeira dos EUA -->
+                <img src="https://flagcdn.com/us.svg" alt="EN" class="lang-en" style="width: 24px; height: 18px; border-radius: 3px; object-fit: cover; transition: 0.3s;">
+                
+            </div>
         </div>
     </nav>
 
-    <!-- ================= NAVEGAÇÃO PÍLULA (MOBILE DOCK) ================= -->
     <!-- ================= NAVEGAÇÃO PÍLULA (MOBILE DOCK) ================= -->
     <nav class="mobile-pill-nav">
         <!-- Esquerda -->
         <a href="#sobre" class="nav-item">
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
-            <span>Sobre</span>
+            <span class="translate" data-pt="Sobre" data-en="About">Sobre</span>
         </a>
         <a href="#skills" class="nav-item">
-            <!-- Ícone de Código para Skills -->
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></svg>
-            <span>Skills</span>
+            <span class="translate" data-pt="Skills" data-en="Skills">Skills</span>
         </a>
         
         <!-- Centro: Sua Logo (Funciona como botão Home) -->
@@ -72,13 +86,28 @@
         <!-- Direita -->
         <a href="#experiencia" class="nav-item">
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="7" width="20" height="14" rx="2" ry="2"></rect><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"></path></svg>
-            <span>Exp</span>
+            <span class="translate" data-pt="Exp" data-en="Exp">Exp</span>
         </a>
         <a href="#projetos" class="nav-item">
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"></path></svg>
-            <span>Proj</span>
+            <span class="translate" data-pt="Proj" data-en="Proj">Proj</span>
         </a>
     </nav>
+
+    <!-- ================= PÍLULA DE IDIOMA (APENAS MOBILE) ================= -->
+    <div class="mobile-lang-pill">
+        <img src="https://flagcdn.com/br.svg" alt="PT-BR" class="lang-pt-mobile active" style="width: 24px; height: 18px; border-radius: 3px; object-fit: cover; transition: 0.3s;">
+        
+        <!-- Note que o id aqui é lang-toggle-mobile -->
+        <label class="switch" for="lang-toggle-mobile">
+            <input type="checkbox" id="lang-toggle-mobile">
+            <span class="slider"></span>
+        </label>
+        
+        <img src="https://flagcdn.com/us.svg" alt="EN" class="lang-en-mobile" style="width: 24px; height: 18px; border-radius: 3px; object-fit: cover; transition: 0.3s;">
+    </div>
+    
+
 
     <main>
         <!-- ================= HERO SECTION ================= -->
@@ -102,26 +131,24 @@
                 
                 <!-- Lado Direito (Textos) -->
                 <div class="hero-content">
-                    <h1 class="hero-title">Bem Vindo!<br>Eu sou <span>Danilo</span></h1>
-                    <p class="hero-desc">
-                        Designer multidisciplinar criando identidades, sites, interfaces e experiências visuais — do 3D e motion à edição de vídeo e produção de conteúdo.
+                    <h1 class="hero-title translate" data-pt="Bem Vindo!<br>Eu sou <span>Danilo</span>" data-en="Welcome!<br>I am <span>Danilo</span>">Bem Vindo!<br>Eu sou <span>Danilo</span></h1>
+                    <p class="hero-desc translate" data-pt="Designer multidisciplinar criando identidades, sites, interfaces e experiências visuais do 3D e motion à edição de vídeo e produção de conteúdo." data-en="Multidisciplinary designer creating identities, websites, interfaces, and visual experiences from 3D and motion to video editing and content production.">
+                        Designer multidisciplinar criando identidades, sites, interfaces e experiências visuais do 3D e motion à edição de vídeo e produção de conteúdo.
                     </p>
                     <div class="hero-buttons">
                         <a href="#projetos" class="btn btn-solid-green">
-                            <!-- SVG de Pasta (Folder) -->
                             <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
                                 <path d="M4 20h16a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.93a2 2 0 0 1-1.66-.9l-.82-1.2A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13c0 1.1.9 2 2 2Z"/>
                             </svg>
-                            Ver Projetos
+                            <span class="translate" data-pt="Ver Projetos" data-en="View Projects">Ver Projetos</span>
                         </a>
                         <a href="#contato" class="btn btn-outline">
-                            <!-- SVG de Chat (Message Square com linhas) -->
                             <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
                                 <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
                                 <line x1="9" x2="15" y1="10" y2="10"/>
                                 <line x1="9" x2="15" y1="14" y2="14"/>
                             </svg>
-                            Contato
+                            <span class="translate" data-pt="Contato" data-en="Contact">Contato</span>
                         </a>
                     </div>
                 </div>
@@ -129,7 +156,7 @@
 
             <!-- Indicador de Scroll -->
             <a href="#sobre" class="scroll-indicator">
-                <span class="scroll-text">Role para explorar</span>
+                <span class="scroll-text translate" data-pt="Role para explorar" data-en="Scroll to explore">Role para explorar</span>
                 <svg class="scroll-arrow" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                     <path d="M12 5v14M19 12l-7 7-7-7"/>
                 </svg>
@@ -139,24 +166,24 @@
         <!-- ================= SOBRE ================= -->
         <section id="sobre" class="about section-spacing reveal">
             <div class="section-header">
-                <span class="section-number">01. sobre</span>
-                <h2 class="section-title"><span>Quem</span> sou Eu?</h2>
+                <span class="section-number translate" data-pt="01. sobre" data-en="01. about">01. sobre</span>
+                <h2 class="section-title translate" data-pt="<span>Quem</span> sou Eu?" data-en="<span>Who</span> am I?"><span>Quem</span> sou Eu?</h2>
             </div>
             
             <div class="about-grid">
                 <div class="about-text">
-                    <p>Sou designer multidisciplinar com atuação em diferentes áreas da criação visual e digital. Meu trabalho transita entre <strong>Branding, design de interfaces, criação de sites, motion design, animação 2D, modelagem e composição 3D, edição de vídeo e produção de conteúdo.</strong></p>
-                    <p>Minha forma de trabalhar parte da ideia de que não existe uma única ferramenta capaz de resolver todos os problemas. <strong>Cada projeto possui uma história, um objetivo e uma necessidade diferente</strong> e gosto de explorar diferentes linguagens para encontrar a melhor forma de traduzir isso visualmente.</p>
+                    <p class="translate" data-pt="Sou designer multidisciplinar com atuação em diferentes áreas da criação visual e digital. Meu trabalho transita entre <strong>Branding, design de interfaces, criação de sites, motion design, animação 2D, modelagem e composição 3D, edição de vídeo e produção de conteúdo.</strong>" data-en="I am a multidisciplinary designer working in different areas of visual and digital creation. My work moves between <strong>Branding, UI design, web development, motion design, 2D animation, 3D modeling and composition, video editing, and content production.</strong>">Sou designer multidisciplinar com atuação em diferentes áreas da criação visual e digital. Meu trabalho transita entre <strong>Branding, design de interfaces, criação de sites, motion design, animação 2D, modelagem e composição 3D, edição de vídeo e produção de conteúdo.</strong></p>
+                    <p class="translate" data-pt="Minha forma de trabalhar parte da ideia de que não existe uma única ferramenta capaz de resolver todos os problemas. <strong>Cada projeto possui uma história, um objetivo e uma necessidade diferente</strong> e gosto de explorar diferentes linguagens para encontrar a melhor forma de traduzir isso visualmente." data-en="My workflow is based on the idea that there is no single tool capable of solving all problems. <strong>Each project has a different history, objective, and need,</strong> and I like to explore different languages to find the best way to translate that visually.">Minha forma de trabalhar parte da ideia de que não existe uma única ferramenta capaz de resolver todos os problemas. <strong>Cada projeto possui uma história, um objetivo e uma necessidade diferente</strong> e gosto de explorar diferentes linguagens para encontrar a melhor forma de traduzir isso visualmente.</p>
                 </div>
                 
                 <div class="about-stats">
                     <div class="stat-box">
                         <h3>3+</h3>
-                        <p>Anos de<br>Experiência</p>
+                        <p class="translate" data-pt="Anos de<br>Experiência" data-en="Years of<br>Experience">Anos de<br>Experiência</p>
                     </div>
                     <div class="stat-box">
                         <h3>13+</h3>
-                        <p>Softwares<br>Dominados</p>
+                        <p class="translate" data-pt="Softwares<br>Dominados" data-en="Softwares<br>Mastered">Softwares<br>Dominados</p>
                     </div>
                 </div>
             </div>
@@ -164,23 +191,23 @@
 
         <!-- ================= EDUCAÇÃO ================= -->
         <section id="educacao" class="education section-spacing reveal">
-            <h2 class="edu-title text-center">🎓 Educação</h2>
+            <h2 class="edu-title text-center translate" data-pt="🎓 Educação" data-en="🎓 Education">🎓 Educação</h2>
             
             <div class="edu-grid">
                 <div class="edu-card">
-                    <h4>Curso Técnico Desenvolvimento de Sistemas <strong>[Senai Cimatec]</strong></h4>
-                    <span class="status-label">Status</span>
-                    <p class="status-value success">Concluído</p>
+                    <h4 class="translate" data-pt="Curso Técnico Desenvolvimento de Sistemas <strong>[Senai Cimatec]</strong>" data-en="Systems Development Technical Course <strong>[Senai Cimatec]</strong>">Curso Técnico Desenvolvimento de Sistemas <strong>[Senai Cimatec]</strong></h4>
+                    <span class="status-label translate" data-pt="Status" data-en="Status">Status</span>
+                    <p class="status-value success translate" data-pt="Concluído" data-en="Completed">Concluído</p>
                 </div>
                 <div class="edu-card">
-                    <h4>Faculdade Design <strong>[Unijorge]</strong></h4>
-                    <span class="status-label">Status</span>
+                    <h4 class="translate" data-pt="Faculdade Design <strong>[Unijorge]</strong>" data-en="Design Degree <strong>[Unijorge]</strong>">Faculdade Design <strong>[Unijorge]</strong></h4>
+                    <span class="status-label translate" data-pt="Status" data-en="Status">Status</span>
                     <p class="status-value">2025 ➔ 2028</p>
                 </div>
                 <div class="edu-card">
                     <h4>Adobe Certified Using <strong>Adobe Photoshop</strong></h4>
-                    <span class="status-label">Status</span>
-                    <p class="status-value success">Concluído</p>
+                    <span class="status-label translate" data-pt="Status" data-en="Status">Status</span>
+                    <p class="status-value success translate" data-pt="Concluído" data-en="Completed">Concluído</p>
                 </div>
             </div>
         </section>
@@ -191,16 +218,16 @@
             <!-- Título com as linhas laterais -->
             <div class="skills-header-wrapper">
                 <div class="header-line"></div>
-                <h2 class="skills-main-title">Habilidades</h2>
+                <h2 class="skills-main-title translate" data-pt="Habilidades" data-en="Skills">Habilidades</h2>
                 <div class="header-line"></div>
             </div>
             
-            <!-- Grid Principal (2 colunas grandes) -->
+            <!-- Grid Principal -->
             <div class="skills-grid-container">
                 
                 <!-- Categoria: Design -->
                 <div class="skills-category">
-                    <h3 class="category-title">Design</h3>
+                    <h3 class="category-title translate" data-pt="Design" data-en="Design">Design</h3>
                     <div class="skills-list">
                         <div class="skill-item">
                             <div class="skill-name"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/photoshop/photoshop-original.svg" alt="Photoshop" class="skill-icon-svg"> Adobe Photoshop</div>
@@ -231,7 +258,7 @@
 
                 <!-- Categoria: Vídeo & Motion Graphics -->
                 <div class="skills-category">
-                    <h3 class="category-title">Vídeo & Motion Graphics</h3>
+                    <h3 class="category-title translate" data-pt="Vídeo & Motion Graphics" data-en="Video & Motion Graphics">Vídeo & Motion Graphics</h3>
                     <div class="skills-list">
                         <div class="skill-item">
                             <div class="skill-name"><img src="https://upload.wikimedia.org/wikipedia/commons/1/1c/Capcut-icon.svg" alt="Capcut" class="skill-icon-svg"> Capcut</div>
@@ -256,7 +283,7 @@
 
                 <!-- Categoria: Desenvolvimento -->
                 <div class="skills-category">
-                    <h3 class="category-title">Desenvolvimento</h3>
+                    <h3 class="category-title translate" data-pt="Desenvolvimento" data-en="Development">Desenvolvimento</h3>
                     <div class="skills-list">
                         <div class="skill-item">
                             <div class="skill-name"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/html5/html5-original.svg" alt="HTML5" class="skill-icon-svg"> HTML5</div>
@@ -287,7 +314,7 @@
 
                 <!-- Categoria: Outros -->
                 <div class="skills-category">
-                    <h3 class="category-title">Outros...</h3>
+                    <h3 class="category-title translate" data-pt="Outros..." data-en="Others...">Outros...</h3>
                     <div class="skills-list">
                         <div class="skill-item">
                             <div class="skill-name"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/blender/blender-original.svg" alt="Blender" class="skill-icon-svg"> Blender</div>
@@ -318,8 +345,8 @@
         <!-- ================= EXPERIÊNCIA ================= -->
         <section id="experiencia" class="experience section-spacing reveal">
             <div class="section-header">
-                <span class="section-number">04. Experiência</span>
-                <h2 class="section-title"><span>Minha</span> Carreira</h2>
+                <span class="section-number translate" data-pt="04. Experiência" data-en="04. Experience">04. Experiência</span>
+                <h2 class="section-title translate" data-pt="<span>Minha</span> Carreira" data-en="<span>My</span> Career"><span>Minha</span> Carreira</h2>
             </div>
 
             <div class="exp-cards-container">
@@ -327,15 +354,14 @@
                 <article class="exp-card border-green">
                     <div class="exp-main">
                         <div class="exp-info">
-                            <h3>Designer Caio Tips</h3>
-                            <span class="exp-date">2025–Atualmente</span>
-                            <p>Atuação na criação de conteúdos e materiais digitais, incluindo edição e pós-produção de vídeos, composição de thumbnails, banners, peças para redes sociais e motion graphics. <strong>Responsável por transformar ideias e conteúdos em materiais visualmente atrativos e adaptados para diferentes formatos e plataformas digitais.</strong></p>
+                            <h3 class="translate" data-pt="Designer Caio Tips" data-en="Caio Tips Designer">Designer Caio Tips</h3>
+                            <span class="exp-date translate" data-pt="2025–Atualmente" data-en="2025–Present">2025–Atualmente</span>
+                            <p class="translate" data-pt="Atuação na criação de conteúdos e materiais digitais, incluindo edição e pós-produção de vídeos, composição de thumbnails, banners, peças para redes sociais e motion graphics. <strong>Responsável por transformar ideias e conteúdos em materiais visualmente atrativos e adaptados para diferentes formatos e plataformas digitais.</strong>" data-en="Role in creating digital content and materials, including video editing and post-production, composing thumbnails, banners, social media assets, and motion graphics. <strong>Responsible for transforming ideas and content into visually attractive materials adapted for different digital formats and platforms.</strong>">Atuação na criação de conteúdos e materiais digitais, incluindo edição e pós-produção de vídeos, composição de thumbnails, banners, peças para redes sociais e motion graphics. <strong>Responsável por transformar ideias e conteúdos em materiais visualmente atrativos e adaptados para diferentes formatos e plataformas digitais.</strong></p>
                         </div>
                         <div class="exp-image">
                             <img src="/img/caio.png" alt="Caio Tips">
                         </div>
                     </div>
-                    <!-- Tags ficam soltas para serem centralizadas na borda de baixo -->
                     <div class="exp-tags">
                         <span>Thumbnails</span> <span>Banners</span> <span>Motion Graphics</span>
                     </div>
@@ -346,15 +372,17 @@
                     <div class="exp-main">
                         <div class="exp-info">
                             <h3>Casa das Pérolas</h3>
-                            <p>Desenvolvimento do <strong>website de uma organização social</strong>, desde a estruturação das informações até o design das interfaces e <strong>aplicação da identidade visual</strong>. Também foi produzido um vídeo institucional e materiais digitais para fortalecer a comunicação e a presença online da organização.</p>
-                            <a href="https://casadas-perolas.vercel.app/" target="_blank" class="exp-link">Acesse aqui: <span>https://casadas-perolas.vercel.app/</span></a>
+                            <p class="translate" data-pt="Desenvolvimento do <strong>website de uma organização social</strong>, desde a estruturação das informações até o design das interfaces e <strong>aplicação da identidade visual</strong>. Também foi produzido um vídeo institucional e materiais digitais para fortalecer a comunicação e a presença online da organização." data-en="Development of a <strong>social organization's website</strong>, from structuring information to interface design and <strong>visual identity application</strong>. An institutional video and digital materials were also produced to strengthen the organization's communication and online presence.">Desenvolvimento do <strong>website de uma organização social</strong>, desde a estruturação das informações até o design das interfaces e <strong>aplicação da identidade visual</strong>. Também foi produzido um vídeo institucional e materiais digitais para fortalecer a comunicação e a presença online da organização.</p>
+                            <a href="https://casadas-perolas.vercel.app/" target="_blank" class="exp-link"><span class="translate" data-pt="Acesse aqui:" data-en="Access here:">Acesse aqui:</span> <span>https://casadas-perolas.vercel.app/</span></a>
                         </div>
                         <div class="exp-image">
                             <img src="/img/casad.png" alt="Casa das Pérolas">
                         </div>
                     </div>
                     <div class="exp-tags">
-                        <span>Website</span> <span>Audiovisual</span> <span>Captação</span>
+                        <span class="translate" data-pt="Website" data-en="Website">Website</span> 
+                        <span class="translate" data-pt="Audiovisual" data-en="Audiovisual">Audiovisual</span> 
+                        <span class="translate" data-pt="Captação" data-en="Filmmaking">Captação</span>
                     </div>
                 </article>
 
@@ -362,122 +390,140 @@
                 <article class="exp-card border-green">
                     <div class="exp-main">
                         <div class="exp-info">
-                            <h3>Catálogo de Loja</h3>
-                            <p><strong>Desenvolvimento de catálogo digital</strong>, apresentando diferentes modelos de camas de forma visual e organizada. <strong>O projeto envolveu a criação do layout, composição das imagens e estruturação das informações dos produtos</strong>, buscando valorizar cada modelo e facilitar a experiência de navegação e escolha do cliente.</p>
-                            <a href="https://shre.ink/jbXp" target="_blank" class="exp-link">Acesse aqui: <span>https://shre.ink/jbXp</span></a>
+                            <h3 class="translate" data-pt="Catálogo de Loja" data-en="Store Catalog">Catálogo de Loja</h3>
+                            <p class="translate" data-pt="<strong>Desenvolvimento de catálogo digital</strong>, apresentando diferentes modelos de camas de forma visual e organizada. <strong>O projeto envolveu a criação do layout, composição das imagens e estruturação das informações dos produtos</strong>, buscando valorizar cada modelo e facilitar a experiência de navegação e escolha do cliente." data-en="<strong>Development of a digital catalog</strong>, presenting different bed models in a visual and organized way. <strong>The project involved layout creation, image composition, and structuring product information</strong>, seeking to value each model and facilitate the customer's navigation and choice experience."><strong>Desenvolvimento de catálogo digital</strong>, apresentando diferentes modelos de camas de forma visual e organizada. <strong>O projeto envolveu a criação do layout, composição das imagens e estruturação das informações dos produtos</strong>, buscando valorizar cada modelo e facilitar a experiência de navegação e escolha do cliente.</p>
+                            <a href="https://shre.ink/jbXp" target="_blank" class="exp-link"><span class="translate" data-pt="Acesse aqui:" data-en="Access here:">Acesse aqui:</span> <span>https://shre.ink/jbXp</span></a>
                         </div>
                         <div class="exp-image">
                             <img src="/img/ultrabox.png" alt="UltraboxCatalogo">
                         </div>
                     </div>
                     <div class="exp-tags">
-                        <span>Layout</span> <span>Composição</span> <span>Estruturação</span>
+                        <span class="translate" data-pt="Layout" data-en="Layout">Layout</span> 
+                        <span class="translate" data-pt="Composição" data-en="Composition">Composição</span> 
+                        <span class="translate" data-pt="Estruturação" data-en="Structuring">Estruturação</span>
                     </div>
                 </article>
             </div>
-
-
-        </section><!-- ================= PROJETOS ================= -->
+        </section>
+        
+        <!-- ================= PROJETOS ================= -->
         <section id="projetos" class="projects section-spacing reveal">
             <div class="section-header">
-                <h2 class="section-title"><span>Meus</span> Projetos</h2>
+                <h2 class="section-title translate" data-pt="<span>Meus</span> Projetos" data-en="<span>My</span> Projects"><span>Meus</span> Projetos</h2>
             </div>
 
             <!-- Filtros -->
             <div class="project-filters">
-                <button class="filter-btn active" data-filter="todos">Todos</button>
-                <button class="filter-btn" data-filter="design">Design</button>
-                <button class="filter-btn" data-filter="dev">Desenvolvimento</button>
-                <button class="filter-btn" data-filter="video">Edição de Vídeo</button>
+                <button class="filter-btn active translate" data-filter="todos" data-pt="Todos" data-en="All">Todos</button>
+                <button class="filter-btn translate" data-filter="design" data-pt="Design" data-en="Design">Design</button>
+                <button class="filter-btn translate" data-filter="dev" data-pt="Desenvolvimento" data-en="Development">Desenvolvimento</button>
+                <button class="filter-btn translate" data-filter="video" data-pt="Edição de Vídeo" data-en="Video Editing">Edição de Vídeo</button>
             </div>
 
             <!-- Grid de Projetos -->
             <div class="projects-grid">
                 
-                <!-- Card 1 -->
+               <!-- Card 1 -->
                 <div class="project-card" data-category="design" 
-                     data-modal-title="Manual de Marca" data-modal-cat="BRANDING" 
+                     data-modal-title="Manual de Marca" 
+                     data-modal-title-en="Brand Manual"
+                     data-modal-cat="BRANDING" 
+                     data-modal-cat-en="BRANDING"
                      data-modal-tech="Illustrator | Photoshop" 
                      data-modal-gallery="img/modalmovare/Introducao.png, img/modalmovare/Cores.png, img/modalmovare/Tipografia.png, img/modalmovare/Aplicacoes.png, img/modalmovare/Mockup.png" 
-                     data-modal-desc="Desenvolvimento do manual de identidade visual da Movare, documentando os elementos essenciais da marca, como conceito, logotipo, paleta de cores, tipografia e diretrizes de aplicação. O projeto teve como objetivo garantir uma comunicação visual consistente e fortalecer a presença da marca em diferentes pontos de contato.">
+                     data-modal-desc="Desenvolvimento do manual de identidade visual da Movare, documentando os elementos essenciais da marca, como conceito, logotipo, paleta de cores, tipografia e diretrizes de aplicação. O projeto teve como objetivo garantir uma comunicação visual consistente e fortalecer a presença da marca em diferentes pontos de contato."
+                     data-modal-desc-en="Development of Movare's visual identity manual, documenting the brand's essential elements such as concept, logo, color palette, typography, and application guidelines. The project aimed to ensure consistent visual communication and strengthen the brand's presence across different touchpoints.">
                     
                     <div class="project-thumb">
                         <img src="img/Movarecapa.png" alt="Thumbnail Manual de Marca">
                     </div>
                     <div class="project-info">
                         <span class="proj-cat">BRANDING</span>
-                        <h4>Manual de Marca</h4>
+                        <h4 class="translate" data-pt="Manual de Marca" data-en="Brand Manual">Manual de Marca</h4>
                         <span class="proj-techs">Illustrator | Photoshop</span>
                     </div>
                 </div>
 
                 <!-- Card 2 -->
                 <div class="project-card" data-category="video" 
-                    data-modal-title="Vídeo Institucional" data-modal-cat="EDIÇÃO DE VÍDEO" 
+                    data-modal-title="Vídeo Institucional" 
+                    data-modal-title-en="Institutional Video"
+                    data-modal-cat="EDIÇÃO DE VÍDEO" 
+                    data-modal-cat-en="VIDEO EDITING"
                     data-modal-tech="Capcut | After Effects | Photoshop" 
                     data-modal-gallery="\img\videocasa.mp4 | img/perolasthumb.png" 
-                    data-modal-desc="Produção de vídeo institucional para a Casa das Pérolas, apresentando sua história, propósito e o impacto do trabalho realizado pela organização. O projeto envolveu a concepção, captação e edição do material, buscando transmitir sua essência de forma humana e autêntica.">
-                    <!-- ☝️ NOTE ACIMA: Usei a própria perolasthumb.png como capa para o player de vídeo -->
+                    data-modal-desc="Produção de vídeo institucional para a Casa das Pérolas, apresentando sua história, propósito e o impacto do trabalho realizado pela organização. O projeto envolveu a concepção, captação e edição do material, buscando transmitir sua essência de forma humana e autêntica."
+                    data-modal-desc-en="Production of an institutional video for Casa das Pérolas, presenting its history, purpose, and the impact of the organization's work. The project involved the conception, filming, and editing of the material, aiming to convey its essence in a human and authentic way.">
                     
                     <div class="project-thumb">
                         <img src="img/perolasthumb.png" alt="Thumbnail Vídeo Institucional">
                     </div>
                     <div class="project-info">
-                        <span class="proj-cat">EDIÇÃO DE VÍDEO</span>
-                        <h4>Vídeo Institucional</h4>
+                        <span class="proj-cat translate" data-pt="EDIÇÃO DE VÍDEO" data-en="VIDEO EDITING">EDIÇÃO DE VÍDEO</span>
+                        <h4 class="translate" data-pt="Vídeo Institucional" data-en="Institutional Video">Vídeo Institucional</h4>
                         <span class="proj-techs">Capcut | After Effects | Photoshop</span>
                     </div>
                 </div>
 
                 <!-- Card 3 -->
                 <div class="project-card" data-category="design" 
-                     data-modal-title="Ilustrações" data-modal-cat="DESIGN" 
+                     data-modal-title="Ilustrações" 
+                     data-modal-title-en="Illustrations"
+                     data-modal-cat="DESIGN" 
+                     data-modal-cat-en="DESIGN"
                      data-modal-tech="Photoshop" 
                      data-modal-gallery="img/FINAL.png, img/modalilustracoes/ellie fix2.png, img/modalilustracoes/FINALLUCIA.png, img/modalilustracoes/NASCIDO DO SILÊNCIO(CAPA).png" 
-                     data-modal-desc="Coleção de ilustrações desenvolvidas em diferentes estilos e técnicas, explorando composição, cor e narrativa visual. Cada trabalho representa uma oportunidade de experimentar novas formas de transformar ideias em imagens.
-">
+                     data-modal-desc="Coleção de ilustrações desenvolvidas em diferentes estilos e técnicas, explorando composição, cor e narrativa visual. Cada trabalho representa uma oportunidade de experimentar novas formas de transformar ideias em imagens."
+                     data-modal-desc-en="Collection of illustrations developed in different styles and techniques, exploring composition, color, and visual narrative. Each work represents an opportunity to experiment with new ways of transforming ideas into images.">
                     
                     <div class="project-thumb">
                         <img src="img/FINAL.png" alt="Thumbnail Ilustrações">
                     </div>
                     <div class="project-info">
                         <span class="proj-cat">DESIGN</span>
-                        <h4>Ilustrações</h4>
+                        <h4 class="translate" data-pt="Ilustrações" data-en="Illustrations">Ilustrações</h4>
                         <span class="proj-techs">Photoshop</span>
                     </div>
                 </div>
 
                 <!-- Card 4 -->
                 <div class="project-card" data-category="video" 
-                     data-modal-title="Animações" data-modal-cat="EDIÇÃO DE VÍDEO" 
+                     data-modal-title="Animações" 
+                     data-modal-title-en="Animations"
+                     data-modal-cat="EDIÇÃO DE VÍDEO" 
+                     data-modal-cat-en="VIDEO EDITING"
                      data-modal-tech="Premiere Pro | After Effects | Photoshop | Blender" 
                      data-modal-gallery="img/modalanim/100K.mp4 | img/sweet.gif, img/modalanim/MotionCafeCaioba(semanimaçãonocafe).mov | img/sua-thumb-2.jpg, img/modalanim/capitalvideo.mov | img/sua-thumb-3.jpg, img/modalanim/videoblender.mov | img/sua-thumb-4.jpg, img/modalanim/visualizer.mov | img/sua-thumb-5.jpg" 
-                     data-modal-desc="Exploração de animação 2D, 3D e motion design através de diferentes projetos e experimentos visuais. Trabalhos que exploram movimento, ritmo, composição e narrativa para transformar ideias em experiências dinâmicas.
-">
-                    <!-- ☝️ NOTE ACIMA: Adicionei o separador | em todos os vídeos. No primeiro, reaproveitei o seu gif. Nos outros, coloquei nomes fictícios (sua-thumb-X.jpg) para você substituir pelo caminho das imagens que você vai salvar! -->
+                     data-modal-desc="Exploração de animação 2D, 3D e motion design através de diferentes projetos e experimentos visuais. Trabalhos que exploram movimento, ritmo, composição e narrativa para transformar ideias em experiências dinâmicas."
+                     data-modal-desc-en="Exploration of 2D, 3D animation, and motion design through different projects and visual experiments. Works that explore movement, rhythm, composition, and narrative to transform ideas into dynamic experiences.">
                     
                     <div class="project-thumb">
                         <img src=" \img\sweet.gif" alt="Thumbnail Animações">
                     </div>
                     <div class="project-info">
-                        <span class="proj-cat">EDIÇÃO DE VÍDEO</span>
-                        <h4>Animações</h4>
+                        <span class="proj-cat translate" data-pt="EDIÇÃO DE VÍDEO" data-en="VIDEO EDITING">EDIÇÃO DE VÍDEO</span>
+                        <h4 class="translate" data-pt="Animações" data-en="Animations">Animações</h4>
                         <span class="proj-techs">Premiere Pro | After Effects | Photoshop | Blender</span>
                     </div>
                 </div>
 
                 <!-- Card 5 -->
                 <div class="project-card" data-category="dev" 
-                     data-modal-title="UberSplit" data-modal-cat="DESENVOLVIMENTO" 
+                     data-modal-title="UberSplit" 
+                     data-modal-title-en="UberSplit"
+                     data-modal-cat="DESENVOLVIMENTO" 
+                     data-modal-cat-en="DEVELOPMENT"
                      data-modal-tech="HTML | CSS | JAVASCRIPT" 
                      data-modal-gallery="img/modaluber/login.png, img/modaluber/aba1.png, img/modaluber/relatorio.png" 
-                     data-modal-desc="Desenvolvimento de uma interface digital para o UberSplit, com foco na criação de uma experiência visual clara, intuitiva e funcional. O projeto envolveu a estruturação de fluxos, organização das informações e criação das interfaces, buscando tornar o uso da plataforma mais simples e eficiente.">
+                     data-modal-desc="Desenvolvimento de uma interface digital para o UberSplit, com foco na criação de uma experiência visual clara, intuitiva e funcional. O projeto envolveu a estruturação de fluxos, organização das informações e criação das interfaces, buscando tornar o uso da plataforma mais simples e eficiente."
+                     data-modal-desc-en="Development of a digital interface for UberSplit, focusing on creating a clear, intuitive, and functional visual experience. The project involved structuring flows, organizing information, and creating interfaces, seeking to make the platform simpler and more efficient to use.">
                     
                     <div class="project-thumb">
                         <img src="img/ubersplit.png" alt="Thumbnail UberSplit">
                     </div>
                     <div class="project-info">
-                        <span class="proj-cat">DESENVOLVIMENTO</span>
+                        <span class="proj-cat translate" data-pt="DESENVOLVIMENTO" data-en="DEVELOPMENT">DESENVOLVIMENTO</span>
                         <h4>UberSplit</h4>
                         <span class="proj-techs">HTML | CSS | JAVASCRIPT</span>
                     </div>
@@ -485,30 +531,31 @@
 
                 <!-- Card 6 -->
                 <div class="project-card" data-category="design" 
-                     data-modal-title="3D" data-modal-cat="MODELAGEM E COMPOSIÇÃO" 
+                     data-modal-title="3D" 
+                     data-modal-title-en="3D"
+                     data-modal-cat="MODELAGEM E COMPOSIÇÃO" 
+                     data-modal-cat-en="MODELING & COMPOSITION"
                      data-modal-tech="Blender" 
                      data-modal-gallery="img/amprender.png, img/modalblender/blender3.png, img/modalblender/cdrender.png, img/modalblender/rendernoite.png" 
-                     data-modal-desc="Exploração de modelagem e composição 3D, desenvolvida no Blender, explorando iluminação, materiais, texturas e movimento para criar cenas e experiências visuais. Um projeto experimental voltado à exploração de novas possibilidades entre design, tecnologia e audiovisual.">
+                     data-modal-desc="Exploração de modelagem e composição 3D, desenvolvida no Blender, explorando iluminação, materiais, texturas e movimento para criar cenas e experiências visuais. Um projeto experimental voltado à exploração de novas possibilidades entre design, tecnologia e audiovisual."
+                     data-modal-desc-en="Exploration of 3D modeling and composition, developed in Blender, exploring lighting, materials, textures, and movement to create scenes and visual experiences. An experimental project aimed at exploring new possibilities between design, technology, and audiovisuals.">
                     
                     <div class="project-thumb">
                         <img src="img/amprender.png" alt="Thumbnail 3D">
                     </div>
                     <div class="project-info">
-                        <span class="proj-cat">MODELAGEM E COMPOSIÇÃO</span>
+                        <span class="proj-cat translate" data-pt="MODELAGEM E COMPOSIÇÃO" data-en="MODELING & COMPOSITION">MODELAGEM E COMPOSIÇÃO</span>
                         <h4>3D</h4>
                         <span class="proj-techs">Blender</span>
                     </div>
                 </div>
 
-            </div>
-        </section>
-
-        </section><!-- ================= CONTATO (Fundo Branco) ================= -->
+        <!-- ================= CONTATO (Fundo Branco) ================= -->
         <section id="contato" class="contact-section reveal">
             <div class="contact-container">
-                <span class="contact-badge">CONTATO</span>
-                <h2 class="contact-title">Vamos trabalhar juntos?</h2>
-                <p class="contact-subtitle">Fale comigo!</p>
+                <span class="contact-badge translate" data-pt="CONTATO" data-en="CONTACT">CONTATO</span>
+                <h2 class="contact-title translate" data-pt="Vamos trabalhar juntos?" data-en="Let's work together?">Vamos trabalhar juntos?</h2>
+                <p class="contact-subtitle translate" data-pt="Fale comigo!" data-en="Talk to me!">Fale comigo!</p>
                 
                 <div class="contact-socials">
                     <!-- E-mail -->
@@ -532,7 +579,7 @@
                     </a>
                 </div>
                 
-                <footer class="footer-copyright">
+                <footer class="footer-copyright translate" data-pt="© 2026 Danilo Pereira. Todos os direitos reservados." data-en="© 2026 Danilo Pereira. All rights reserved.">
                     © 2026 Danilo Pereira. Todos os direitos reservados.
                 </footer>
             </div>
@@ -562,8 +609,8 @@
         </div>
     </div>
 
-        <!-- Notificação de Email Copiado -->
-    <div id="toast-copiado" class="toast">E-mail copiado para a área de transferência!</div>
+    <!-- Notificação de Email Copiado -->
+    <div id="toast-copiado" class="toast translate" data-pt="E-mail copiado para a área de transferência!" data-en="E-mail copied to clipboard!">E-mail copiado para a área de transferência!</div>
 
     <!-- Scripts da aplicação -->
     <script src="/js/main.js"></script>
