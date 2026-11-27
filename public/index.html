@@ -1,0 +1,1021 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Danilo Pereira | Portfolio</title>
+    <meta name="description" content="Portfólio de Danilo Pereira, designer multidisciplinar: branding, interfaces, sites, motion design, 3D e edição de vídeo.">
+    <meta name="theme-color" content="#1f1f1f">
+    <link rel="canonical" href="https://portfolio-dan-designer.vercel.app/">
+
+    <!-- Marca que o JS está ativo (as animações de entrada só escondem conteúdo se o JS rodar) -->
+    <script>document.documentElement.classList.add('js');</script>
+
+    <!-- ================= META TAGS PARA COMPARTILHAMENTO (WhatsApp, LinkedIn, etc) ================= -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://portfolio-dan-designer.vercel.app/">
+    <meta property="og:title" content="Danilo Pereira | Portfolio & Design">
+    <meta property="og:description" content="Designer multidisciplinar criando identidades, sites, interfaces e experiências visuais do 3D e motion à edição de vídeo.">
+    <meta property="og:image" content="https://portfolio-dan-designer.vercel.app/img/og-image.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:locale" content="pt_BR">
+
+    <!-- Twitter Card (Para o X/Twitter e Discord) -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Danilo Pereira | Portfolio & Design">
+    <meta name="twitter:description" content="Designer multidisciplinar criando identidades, sites, interfaces e experiências visuais do 3D e motion à edição de vídeo.">
+    <meta name="twitter:image" content="https://portfolio-dan-designer.vercel.app/img/og-image.png">
+
+    <!-- Fontes: Inter e Space Grotesk -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Space+Grotesk:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="/css/style.css">
+
+    <!-- Ícone da aba do navegador (Favicon) -->
+    <link rel="icon" type="image/png" href="/img/favicon.png">
+    <link rel="apple-touch-icon" href="/img/favicon.png">
+
+    <!-- A foto do topo aparece primeiro: pede pro navegador baixar com prioridade -->
+    <link rel="preload" as="image" href="/img/minhafoto.webp" type="image/webp">
+</head>
+<body>
+
+    <!-- ================= LUZ DE FUNDO (GLOW) ================= -->
+    <div class="cursor-glow" id="cursor-glow" aria-hidden="true"></div>
+
+    <!-- ================= NAVEGAÇÃO ================= -->
+    <nav class="liquid-nav desktop-nav" aria-label="Principal">
+        <a href="#home" class="logo" aria-label="Início">
+            <img src="/img/logo.webp" alt="DAN Designer" width="80" height="100">
+        </a>
+        <div class="nav-links">
+            <a href="#sobre" class="translate" data-pt="Sobre" data-en="About">Sobre</a>
+            <a href="#educacao" class="translate" data-pt="Educação" data-en="Education">Educação</a>
+            <a href="#skills" class="translate" data-pt="Skills" data-en="Skills">Skills</a>
+            <a href="#experiencia" class="translate" data-pt="Experiência" data-en="Experience">Experiência</a>
+            <a href="#projetos" class="translate" data-pt="Projetos" data-en="Projects">Projetos</a>
+
+            <!-- ================= SWITCH DE IDIOMA ================= -->
+            <div class="lang-switch">
+                <img src="https://flagcdn.com/br.svg" alt="" class="flag lang-pt active" width="24" height="18">
+                <label class="switch" for="lang-toggle">
+                    <input type="checkbox" id="lang-toggle" aria-label="Mudar idioma para inglês / Switch language to English">
+                    <span class="slider"></span>
+                </label>
+                <img src="https://flagcdn.com/us.svg" alt="" class="flag lang-en" width="24" height="18">
+            </div>
+        </div>
+    </nav>
+
+    <!-- ================= NAVEGAÇÃO PÍLULA (MOBILE DOCK) ================= -->
+    <nav class="mobile-pill-nav" aria-label="Principal (mobile)">
+        <a href="#sobre" class="nav-item">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+            <span class="translate" data-pt="Sobre" data-en="About">Sobre</span>
+        </a>
+        <a href="#skills" class="nav-item">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></svg>
+            <span class="translate" data-pt="Skills" data-en="Skills">Skills</span>
+        </a>
+
+        <!-- Centro: Logo (Funciona como botão Home) -->
+        <a href="#home" class="nav-logo" aria-label="Início">
+            <img src="/img/logo.webp" alt="" width="21" height="26">
+        </a>
+
+        <a href="#experiencia" class="nav-item">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="2" y="7" width="20" height="14" rx="2" ry="2"></rect><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"></path></svg>
+            <span class="translate" data-pt="Exp" data-en="Exp">Exp</span>
+        </a>
+        <a href="#projetos" class="nav-item">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"></path></svg>
+            <span class="translate" data-pt="Proj" data-en="Proj">Proj</span>
+        </a>
+    </nav>
+
+    <!-- ================= PÍLULA DE IDIOMA (APENAS MOBILE) ================= -->
+    <div class="mobile-lang-pill">
+        <img src="https://flagcdn.com/br.svg" alt="" class="flag lang-pt-mobile active" width="24" height="18">
+        <label class="switch" for="lang-toggle-mobile">
+            <input type="checkbox" id="lang-toggle-mobile" aria-label="Mudar idioma para inglês / Switch language to English">
+            <span class="slider"></span>
+        </label>
+        <img src="https://flagcdn.com/us.svg" alt="" class="flag lang-en-mobile" width="24" height="18">
+    </div>
+
+    <main>
+        <!-- ================= HERO SECTION ================= -->
+        <section id="home" class="hero section-spacing reveal">
+            <!-- Grafismos Decorativos de Fundo -->
+            <div class="hero-decor-dots" aria-hidden="true"></div>
+            <div class="hero-decor-lines" aria-hidden="true"></div>
+
+            <div class="hero-container">
+                <!-- Lado Esquerdo (Avatar) -->
+                <div class="hero-avatar-box">
+                    <img src="/img/minhafoto.webp" alt="Foto de Danilo Pereira" class="avatar-img" width="572" height="859" fetchpriority="high">
+                    <!-- Efeito de Ondas Sonoras / Frequência -->
+                    <div class="waveform-container" aria-hidden="true">
+                        <div class="wave-ring"></div>
+                        <div class="wave-ring"></div>
+                        <div class="wave-ring"></div>
+                        <div class="wave-ring"></div>
+                    </div>
+                </div>
+
+                <!-- Lado Direito (Textos) -->
+                <div class="hero-content">
+                    <h1 class="hero-title translate" data-pt="Bem-vindo!<br>Eu sou <span>Danilo</span>" data-en="Welcome!<br>I'm <span>Danilo</span>">Bem-vindo!<br>Eu sou <span>Danilo</span></h1>
+                    <p class="hero-desc translate" data-pt="Designer multidisciplinar criando identidades, sites, interfaces e experiências visuais do 3D e motion à edição de vídeo e produção de conteúdo." data-en="Multidisciplinary designer creating identities, websites, interfaces and visual experiences, from 3D and motion to video editing and content production.">
+                        Designer multidisciplinar criando identidades, sites, interfaces e experiências visuais do 3D e motion à edição de vídeo e produção de conteúdo.
+                    </p>
+                    <div class="hero-buttons">
+                        <a href="#projetos" class="btn btn-solid-green">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <path d="M4 20h16a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.93a2 2 0 0 1-1.66-.9l-.82-1.2A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13c0 1.1.9 2 2 2Z"/>
+                            </svg>
+                            <span class="translate" data-pt="Ver Projetos" data-en="View Projects">Ver Projetos</span>
+                        </a>
+                        <a href="#contato" class="btn btn-outline">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+                                <line x1="9" x2="15" y1="10" y2="10"/>
+                                <line x1="9" x2="15" y1="14" y2="14"/>
+                            </svg>
+                            <span class="translate" data-pt="Contato" data-en="Contact">Contato</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Indicador de Scroll -->
+            <a href="#sobre" class="scroll-indicator">
+                <span class="scroll-text translate" data-pt="Role para explorar" data-en="Scroll to explore">Role para explorar</span>
+                <svg class="scroll-arrow" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M12 5v14M19 12l-7 7-7-7"/>
+                </svg>
+            </a>
+        </section>
+
+        <!-- ================= SOBRE ================= -->
+        <section id="sobre" class="about section-spacing reveal">
+            <div class="section-header">
+                <span class="section-number translate" data-pt="sobre" data-en="about">sobre</span>
+                <h2 class="section-title translate" data-pt="<span>Quem</span> sou eu?" data-en="<span>Who</span> am I?"><span>Quem</span> sou eu?</h2>
+            </div>
+
+            <div class="about-grid">
+                <div class="about-text">
+                    <p class="translate" data-pt="Sou designer multidisciplinar com atuação em diferentes áreas da criação visual e digital. Meu trabalho transita entre <strong>branding, design de interfaces, criação de sites, motion design, animação 2D, modelagem e composição 3D, edição de vídeo e produção de conteúdo.</strong>" data-en="I'm a multidisciplinary designer working across different areas of visual and digital creation. My work moves between <strong>branding, UI design, web development, motion design, 2D animation, 3D modeling and composition, video editing and content production.</strong>">Sou designer multidisciplinar com atuação em diferentes áreas da criação visual e digital. Meu trabalho transita entre <strong>branding, design de interfaces, criação de sites, motion design, animação 2D, modelagem e composição 3D, edição de vídeo e produção de conteúdo.</strong></p>
+                    <p class="translate" data-pt="Minha forma de trabalhar parte da ideia de que não existe uma única ferramenta capaz de resolver todos os problemas. <strong>Cada projeto possui uma história, um objetivo e uma necessidade diferente,</strong> e gosto de explorar diferentes linguagens para encontrar a melhor forma de traduzir isso visualmente." data-en="My approach starts from the idea that no single tool can solve every problem. <strong>Each project has its own story, goal and needs,</strong> and I like exploring different visual languages to find the best way to translate that into images.">Minha forma de trabalhar parte da ideia de que não existe uma única ferramenta capaz de resolver todos os problemas. <strong>Cada projeto possui uma história, um objetivo e uma necessidade diferente,</strong> e gosto de explorar diferentes linguagens para encontrar a melhor forma de traduzir isso visualmente.</p>
+                </div>
+
+                <div class="about-stats">
+                    <div class="stat-box">
+                        <h3>3+</h3>
+                        <p class="translate" data-pt="Anos de<br>Experiência" data-en="Years of<br>Experience">Anos de<br>Experiência</p>
+                    </div>
+                    <div class="stat-box">
+                        <h3>13+</h3>
+                        <p class="translate" data-pt="Ferramentas<br>Dominadas" data-en="Tools<br>Mastered">Ferramentas<br>Dominadas</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= EDUCAÇÃO ================= -->
+        <section id="educacao" class="education section-spacing reveal">
+            <h2 class="edu-title text-center translate" data-pt="🎓 Educação" data-en="🎓 Education">🎓 Educação</h2>
+
+            <div class="edu-grid">
+                <div class="edu-card">
+                    <h4 class="translate" data-pt="Curso Técnico em Desenvolvimento de Sistemas <strong>[Senai Cimatec]</strong>" data-en="Technical Course in Systems Development <strong>[Senai Cimatec]</strong>">Curso Técnico em Desenvolvimento de Sistemas <strong>[Senai Cimatec]</strong></h4>
+                    <span class="status-label translate" data-pt="Status" data-en="Status">Status</span>
+                    <p class="status-value success translate" data-pt="Concluído" data-en="Completed">Concluído</p>
+                </div>
+                <div class="edu-card">
+                    <h4 class="translate" data-pt="Graduação em Design · 4º de 6 semestres <strong>[Unijorge]</strong>" data-en="Bachelor's in Design · 4th of 6 semesters <strong>[Unijorge]</strong>">Graduação em Design · 4º de 6 semestres <strong>[Unijorge]</strong></h4>
+                    <span class="status-label translate" data-pt="Status" data-en="Status">Status</span>
+                    <p class="status-value">2025 ➔ 2027</p>
+                </div>
+                <div class="edu-card">
+                    <h4>Adobe Certified Professional · <strong>Adobe Photoshop</strong></h4>
+                    <span class="status-label translate" data-pt="Status" data-en="Status">Status</span>
+                    <p class="status-value success translate" data-pt="Concluído" data-en="Completed">Concluído</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= HABILIDADES ================= -->
+        <section id="skills" class="skills section-spacing reveal">
+
+            <!-- Título com as linhas laterais -->
+            <div class="skills-header-wrapper">
+                <div class="header-line"></div>
+                <h2 class="skills-main-title translate" data-pt="Habilidades" data-en="Skills">Habilidades</h2>
+                <div class="header-line"></div>
+            </div>
+
+            <!-- Grid Principal (nível de 1 a 5 em data-level) -->
+            <div class="skills-grid-container">
+
+                <!-- Categoria: Design -->
+                <div class="skills-category">
+                    <h3 class="category-title">Design</h3>
+                    <div class="skills-list">
+                        <div class="skill-item" data-level="5">
+                            <div class="skill-name"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/photoshop/photoshop-original.svg" alt="" class="skill-icon-svg" width="26" height="26" loading="lazy"> Adobe Photoshop</div>
+                        </div>
+                        <div class="skill-item" data-level="5">
+                            <div class="skill-name"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/canva/canva-original.svg" alt="" class="skill-icon-svg" width="26" height="26" loading="lazy"> Canva</div>
+                        </div>
+                        <div class="skill-item" data-level="4">
+                            <div class="skill-name"><img src="https://upload.wikimedia.org/wikipedia/commons/f/fb/Adobe_Illustrator_CC_icon.svg" alt="" class="skill-icon-svg" width="26" height="26" loading="lazy"> Adobe Illustrator</div>
+                        </div>
+                        <div class="skill-item" data-level="4">
+                            <div class="skill-name"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/figma/figma-original.svg" alt="" class="skill-icon-svg" width="26" height="26" loading="lazy"> Figma</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Categoria: Vídeo & Motion Graphics -->
+                <div class="skills-category">
+                    <h3 class="category-title translate" data-pt="Vídeo & Motion Graphics" data-en="Video & Motion Graphics">Vídeo & Motion Graphics</h3>
+                    <div class="skills-list">
+                        <div class="skill-item" data-level="5">
+                            <div class="skill-name"><img src="https://upload.wikimedia.org/wikipedia/commons/1/1c/Capcut-icon.svg" alt="" class="skill-icon-svg" width="26" height="26" loading="lazy"> CapCut</div>
+                        </div>
+                        <div class="skill-item" data-level="4">
+                            <div class="skill-name"><img src="https://upload.wikimedia.org/wikipedia/commons/c/cb/Adobe_After_Effects_CC_icon.svg" alt="" class="skill-icon-svg" width="26" height="26" loading="lazy"> Adobe After Effects</div>
+                        </div>
+                        <div class="skill-item" data-level="4">
+                            <div class="skill-name"><img src="https://upload.wikimedia.org/wikipedia/commons/4/40/Adobe_Premiere_Pro_CC_icon.svg" alt="" class="skill-icon-svg" width="26" height="26" loading="lazy"> Adobe Premiere Pro</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Categoria: Desenvolvimento -->
+                <div class="skills-category">
+                    <h3 class="category-title translate" data-pt="Desenvolvimento" data-en="Development">Desenvolvimento</h3>
+                    <div class="skills-list">
+                        <div class="skill-item" data-level="4">
+                            <div class="skill-name"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/html5/html5-original.svg" alt="" class="skill-icon-svg" width="26" height="26" loading="lazy"> HTML5</div>
+                        </div>
+                        <div class="skill-item" data-level="3">
+                            <div class="skill-name"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/supabase/supabase-original.svg" alt="" class="skill-icon-svg" width="26" height="26" loading="lazy"> Supabase</div>
+                        </div>
+                        <div class="skill-item" data-level="4">
+                            <div class="skill-name"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/css3/css3-original.svg" alt="" class="skill-icon-svg" width="26" height="26" loading="lazy"> CSS</div>
+                        </div>
+                        <div class="skill-item" data-level="3">
+                            <div class="skill-name"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/javascript/javascript-original.svg" alt="" class="skill-icon-svg" width="26" height="26" loading="lazy"> JavaScript</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Categoria: Outros -->
+                <div class="skills-category">
+                    <h3 class="category-title translate" data-pt="Outros..." data-en="Others...">Outros...</h3>
+                    <div class="skills-list">
+                        <div class="skill-item" data-level="3">
+                            <div class="skill-name"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/blender/blender-original.svg" alt="" class="skill-icon-svg" width="26" height="26" loading="lazy"> Blender</div>
+                        </div>
+                        <div class="skill-item" data-level="4">
+                            <div class="skill-name"><img src="https://upload.wikimedia.org/wikipedia/commons/3/30/Google_Sheets_logo_%282014-2020%29.svg" alt="" class="skill-icon-svg" width="26" height="26" loading="lazy"> <span class="translate" data-pt="Google Planilhas" data-en="Google Sheets">Google Planilhas</span></div>
+                        </div>
+                        <div class="skill-item" data-level="4">
+                            <div class="skill-name"><img src="https://upload.wikimedia.org/wikipedia/commons/0/01/Google_Docs_logo_%282014-2020%29.svg" alt="" class="skill-icon-svg" width="26" height="26" loading="lazy"> Google Docs</div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="neon-divider"></div>
+        </section>
+
+        <!-- ================= EXPERIÊNCIA ================= -->
+        <section id="experiencia" class="experience section-spacing reveal">
+            <div class="section-header">
+                <span class="section-number translate" data-pt="experiência" data-en="experience">experiência</span>
+                <h2 class="section-title translate" data-pt="<span>Minha</span> Carreira" data-en="<span>My</span> Career"><span>Minha</span> Carreira</h2>
+            </div>
+
+            <div class="exp-cards-container">
+                <!-- Designer Mobtex -->
+                <article class="exp-card">
+                    <div class="exp-main">
+                        <div class="exp-info">
+                            <h3 class="translate" data-pt="Designer Mobtex" data-en="Designer at Mobtex">Designer Mobtex</h3>
+                            <span class="exp-date translate" data-pt="2026 – atual" data-en="2026 – present">2026 – atual</span>
+                            <p class="translate" data-pt="Criação de peças e animações para &lt;strong&gt;olimpíadas do conhecimento&lt;/strong&gt; como ONE (Empreendedorismo), ONE Energia, ONC (Ciências), OBAdm e OBFEP: carrosséis, capas de reels, posts de eventos e vídeos animados no After Effects. &lt;strong&gt;Responsável por manter a identidade de cada olimpíada consistente em diferentes formatos e campanhas.&lt;/strong&gt;" data-en="Design and animation for &lt;strong&gt;knowledge olympiads&lt;/strong&gt; such as ONE (Entrepreneurship), ONE Energia, ONC (Science), OBAdm and OBFEP: carousels, Reels covers, event posts and animated videos in After Effects. &lt;strong&gt;Responsible for keeping each olympiad&#x27;s identity consistent across formats and campaigns.&lt;/strong&gt;">Criação de peças e animações para <strong>olimpíadas do conhecimento</strong> como ONE (Empreendedorismo), ONE Energia, ONC (Ciências), OBAdm e OBFEP: carrosséis, capas de reels, posts de eventos e vídeos animados no After Effects. <strong>Responsável por manter a identidade de cada olimpíada consistente em diferentes formatos e campanhas.</strong></p>
+                        </div>
+                        <div class="exp-image">
+                            <img src="/img/exp/mobtex.webp" alt="Peças criadas para as olimpíadas ONE e ONC" width="1309" height="796" loading="lazy" decoding="async">
+                        </div>
+                    </div>
+                    <div class="exp-tags">
+                        <span>Social Media</span> <span>Motion</span> <span class="translate" data-pt="Identidade Visual" data-en="Visual Identity">Identidade Visual</span>
+                    </div>
+                </article>
+
+                <!-- Editor de Vídeo -->
+                <article class="exp-card">
+                    <div class="exp-main">
+                        <div class="exp-info">
+                            <h3 class="translate" data-pt="Editor de Vídeo" data-en="Video Editor">Editor de Vídeo</h3>
+                            <span class="exp-date translate" data-pt="2026 – atual · Freelancer" data-en="2026 – present · Freelance">2026 – atual · Freelancer</span>
+                            <p class="translate" data-pt="Edição de &lt;strong&gt;Reels e Stories para médicos, clínicas e marcas&lt;/strong&gt;, como Dr. Sérgio Possidio, Priscilla Diniz Confeitaria e Adriana Mota Joalheria. &lt;strong&gt;Legendas dinâmicas feitas com um plugin próprio (Caption PRO)&lt;/strong&gt;, cortes no ritmo da fala ou da música, cards de apoio e tela dividida." data-en="Editing &lt;strong&gt;Reels and Stories for doctors, clinics and brands&lt;/strong&gt; such as Dr. Sérgio Possidio, Priscilla Diniz Confeitaria and Adriana Mota Joalheria. &lt;strong&gt;Dynamic captions made with my own plugin (Caption PRO)&lt;/strong&gt;, cuts that follow the speech or the music, support cards and split screen.">Edição de <strong>Reels e Stories para médicos, clínicas e marcas</strong>, como Dr. Sérgio Possidio, Priscilla Diniz Confeitaria e Adriana Mota Joalheria. <strong>Legendas dinâmicas feitas com um plugin próprio (Caption PRO)</strong>, cortes no ritmo da fala ou da música, cards de apoio e tela dividida.</p>
+                        </div>
+                        <div class="exp-image">
+                            <img src="/img/exp/edicao-video.webp" alt="Quadros de Reels editados para clientes" width="1334" height="814" loading="lazy" decoding="async">
+                        </div>
+                    </div>
+                    <div class="exp-tags">
+                        <span>Premiere Pro</span> <span>Reels</span> <span class="translate" data-pt="Legendas Animadas" data-en="Animated Captions">Legendas Animadas</span>
+                    </div>
+                </article>
+
+                <!-- Galáxia Comunicação -->
+                <article class="exp-card">
+                    <div class="exp-main">
+                        <div class="exp-info">
+                            <h3>Galáxia Comunicação</h3>
+                            <span class="exp-date translate" data-pt="2025–2026 · Designer e Motion Designer" data-en="2025–2026 · Designer &amp; Motion Designer">2025–2026 · Designer e Motion Designer</span>
+                            <p class="translate" data-pt="Produção de &lt;strong&gt;reels e animações para as redes sociais&lt;/strong&gt; e de crachás personalizados. &lt;strong&gt;Fui o principal responsável pela identidade visual do evento Afro Galáxia&lt;/strong&gt;, com logo, manual, padrões gráficos e peças de divulgação." data-en="Produced &lt;strong&gt;reels and animations for social media&lt;/strong&gt; and personalized badges. &lt;strong&gt;I led the visual identity for the Afro Galáxia event&lt;/strong&gt;, including logo, manual, graphic patterns and promotional pieces.">Produção de <strong>reels e animações para as redes sociais</strong> e de crachás personalizados. <strong>Fui o principal responsável pela identidade visual do evento Afro Galáxia</strong>, com logo, manual, padrões gráficos e peças de divulgação.</p>
+                        </div>
+                        <div class="exp-image">
+                            <img src="/img/exp/galaxia.webp" alt="Crachás, animação e peça do Afro Galáxia" width="1239" height="750" loading="lazy" decoding="async">
+                        </div>
+                    </div>
+                    <div class="exp-tags">
+                        <span>Motion</span> <span>Branding</span> <span>Social Media</span>
+                    </div>
+                </article>
+
+                <!-- Job 1 -->
+                <article class="exp-card">
+                    <div class="exp-main">
+                        <div class="exp-info">
+                            <h3 class="translate" data-pt="Designer Caio Tips" data-en="Designer at Caio Tips">Designer Caio Tips</h3>
+                            <span class="exp-date">2025–2026</span>
+                            <p class="translate" data-pt="Atuação na criação de conteúdos e materiais digitais, incluindo edição e pós-produção de vídeos, composição de thumbnails, banners, peças para redes sociais e motion graphics. <strong>Responsável por transformar ideias e conteúdos em materiais visualmente atrativos e adaptados para diferentes formatos e plataformas digitais.</strong>" data-en="Created digital content and assets, including video editing and post-production, thumbnails, banners, social media pieces and motion graphics. <strong>Responsible for turning ideas and content into visually engaging materials adapted to different formats and digital platforms.</strong>">Atuação na criação de conteúdos e materiais digitais, incluindo edição e pós-produção de vídeos, composição de thumbnails, banners, peças para redes sociais e motion graphics. <strong>Responsável por transformar ideias e conteúdos em materiais visualmente atrativos e adaptados para diferentes formatos e plataformas digitais.</strong></p>
+                        </div>
+                        <div class="exp-image">
+                            <img src="/img/exp/caio-tips.webp" alt="Peças criadas para Caio Tips" width="1400" height="586" loading="lazy" decoding="async">
+                        </div>
+                    </div>
+                    <div class="exp-tags">
+                        <span>Thumbnails</span> <span>Banners</span> <span>Motion Graphics</span>
+                    </div>
+                </article>
+
+                <!-- Job 2 -->
+                <article class="exp-card">
+                    <div class="exp-main">
+                        <div class="exp-info">
+                            <h3>Casa das Pérolas</h3>
+                            <p class="translate" data-pt="Desenvolvimento do <strong>website de uma organização social</strong>, desde a estruturação das informações até o design das interfaces e <strong>aplicação da identidade visual</strong>. Também foi produzido um vídeo institucional e materiais digitais para fortalecer a comunicação e a presença online da organização." data-en="Development of a <strong>website for a social organization</strong>, from information architecture to interface design and <strong>visual identity application</strong>. An institutional video and digital materials were also produced to strengthen the organization's communication and online presence.">Desenvolvimento do <strong>website de uma organização social</strong>, desde a estruturação das informações até o design das interfaces e <strong>aplicação da identidade visual</strong>. Também foi produzido um vídeo institucional e materiais digitais para fortalecer a comunicação e a presença online da organização.</p>
+                            <a href="https://casadas-perolas.vercel.app/" target="_blank" rel="noopener" class="exp-link"><span class="translate" data-pt="Acesse aqui:" data-en="Visit:">Acesse aqui:</span> <span>casadas-perolas.vercel.app</span></a>
+                        </div>
+                        <div class="exp-image">
+                            <img src="/img/exp/casa-das-perolas.webp" alt="Site da Casa das Pérolas" width="1263" height="696" loading="lazy" decoding="async">
+                        </div>
+                    </div>
+                    <div class="exp-tags">
+                        <span>Website</span>
+                        <span>Audiovisual</span>
+                        <span class="translate" data-pt="Captação" data-en="Filmmaking">Captação</span>
+                    </div>
+                </article>
+
+                <!-- Agência DUO -->
+                <article class="exp-card">
+                    <div class="exp-main">
+                        <div class="exp-info">
+                            <h3 class="translate" data-pt="Agência DUO" data-en="DUO Agency">Agência DUO</h3>
+                            <span class="exp-date translate" data-pt="set/2025 – dez/2025 · Designer de Social Media" data-en="Sep 2025 – Dec 2025 · Social Media Designer">set/2025 – dez/2025 · Designer de Social Media</span>
+                            <p class="translate" data-pt="Criação de peças para os clientes da agência, como &lt;strong&gt;Optlaser, Consulti, Fidelis Eyewear e Umtipster&lt;/strong&gt;: posts, stories, banners, campanhas sazonais como Black November e Outubro Rosa, e vídeos de imóveis. &lt;strong&gt;Cada linha seguia a identidade do cliente, com foco em leitura rápida e chamada para ação.&lt;/strong&gt;" data-en="Created pieces for the agency&#x27;s clients, such as &lt;strong&gt;Optlaser, Consulti, Fidelis Eyewear and Umtipster&lt;/strong&gt;: posts, stories, banners, seasonal campaigns like Black November and Pink October, and real estate videos. &lt;strong&gt;Each line followed the client&#x27;s identity, focused on quick reading and a clear call to action.&lt;/strong&gt;">Criação de peças para os clientes da agência, como <strong>Optlaser, Consulti, Fidelis Eyewear e Umtipster</strong>: posts, stories, banners, campanhas sazonais como Black November e Outubro Rosa, e vídeos de imóveis. <strong>Cada linha seguia a identidade do cliente, com foco em leitura rápida e chamada para ação.</strong></p>
+                        </div>
+                        <div class="exp-image">
+                            <img src="/img/exp/duo.webp" alt="Posts criados para clientes da agência DUO" width="1353" height="742" loading="lazy" decoding="async">
+                        </div>
+                    </div>
+                    <div class="exp-tags">
+                        <span>Social Media</span> <span>Banners</span> <span class="translate" data-pt="Vídeo" data-en="Video">Vídeo</span>
+                    </div>
+                </article>
+
+                <!-- Job 3 -->
+                <article class="exp-card">
+                    <div class="exp-main">
+                        <div class="exp-info">
+                            <h3 class="translate" data-pt="Catálogo de Loja" data-en="Store Catalog">Catálogo de Loja</h3>
+                            <p class="translate" data-pt="<strong>Desenvolvimento de catálogo digital</strong>, apresentando diferentes modelos de camas de forma visual e organizada. <strong>O projeto envolveu a criação do layout, composição das imagens e estruturação das informações dos produtos</strong>, buscando valorizar cada modelo e facilitar a navegação e a escolha do cliente." data-en="<strong>Design of a digital catalog</strong> presenting different bed models in a visual, organized way. <strong>The project covered layout creation, image composition and product information structure</strong>, highlighting each model and making it easier for customers to browse and choose.">
+                                <strong>Desenvolvimento de catálogo digital</strong>, apresentando diferentes modelos de camas de forma visual e organizada. <strong>O projeto envolveu a criação do layout, composição das imagens e estruturação das informações dos produtos</strong>, buscando valorizar cada modelo e facilitar a navegação e a escolha do cliente.</p>
+                            <a href="https://shre.ink/jbXp" target="_blank" rel="noopener" class="exp-link"><span class="translate" data-pt="Acesse aqui:" data-en="Visit:">Acesse aqui:</span> <span class="translate" data-pt="ver catálogo" data-en="view catalog">ver catálogo</span></a>
+                        </div>
+                        <div class="exp-image">
+                            <img src="/img/exp/ultrabox.webp" alt="Catálogo digital Ultrabox" width="919" height="668" loading="lazy" decoding="async">
+                        </div>
+                    </div>
+                    <div class="exp-tags">
+                        <span>Layout</span>
+                        <span class="translate" data-pt="Composição" data-en="Composition">Composição</span>
+                        <span class="translate" data-pt="Estruturação" data-en="Structuring">Estruturação</span>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <!-- ================= PROJETOS ================= -->
+        <!--
+            Galeria do modal (data-modal-gallery): itens separados por vírgula.
+            Cada item:  arquivo | miniatura | capa-do-vídeo   (miniatura e capa são opcionais)
+        -->
+        <section id="projetos" class="projects section-spacing reveal">
+            <div class="section-header">
+                <span class="section-number translate" data-pt="projetos" data-en="projects">projetos</span>
+                <h2 class="section-title translate" data-pt="<span>Meus</span> Projetos" data-en="<span>My</span> Projects"><span>Meus</span> Projetos</h2>
+            </div>
+
+            <!-- Filtros -->
+            <div class="project-filters" role="group" aria-label="Filtrar projetos">
+                <button type="button" class="filter-btn active translate" aria-pressed="true" data-filter="todos" data-pt="Todos" data-en="All">Todos</button>
+                <button type="button" class="filter-btn translate" aria-pressed="false" data-filter="design" data-pt="Design" data-en="Design">Design</button>
+                <button type="button" class="filter-btn translate" aria-pressed="false" data-filter="dev" data-pt="Desenvolvimento" data-en="Development">Desenvolvimento</button>
+                <button type="button" class="filter-btn translate" aria-pressed="false" data-filter="video" data-pt="Edição de Vídeo" data-en="Video Editing">Edição de Vídeo</button>
+            </div>
+
+            <!-- Grid de Projetos -->
+            <div class="projects-grid">
+
+                <!-- Afro Galáxia -->
+                <div class="project-card" role="button" tabindex="0" aria-haspopup="dialog" data-category="design"
+                     data-modal-title="Afro Galáxia"
+                     data-modal-title-en="Afro Galáxia"
+                     data-modal-cat="BRANDING"
+                     data-modal-cat-en="BRANDING"
+                     data-modal-tech="Photoshop | Illustrator"
+                     data-modal-link="https://www.instagram.com/afrogalaxia/"
+                     data-modal-link-pt="Ver no Instagram" data-modal-link-en="See on Instagram"
+                     data-modal-gallery="/img/afro/save-the-date.webp | /img/afro/save-the-date-sm.webp, /img/afro/comunicacao.webp | /img/afro/comunicacao-sm.webp, /img/afro/posts.webp | /img/afro/posts-sm.webp, /img/afro/identidade.webp | /img/afro/identidade-sm.webp, /img/afro/manual.webp | /img/afro/manual-sm.webp"
+                     data-modal-desc="Fui o principal responsável pela identidade visual do Afro Galáxia, evento sobre comunicação e identidade negra. Criei o logotipo, o manual de marca, os padrões gráficos inspirados em estampas africanas e a linha de peças para redes sociais, como save the date, cards de chamada e posts informativos."
+                     data-modal-desc-en="I led the visual identity for Afro Galáxia, an event about communication and Black identity. I created the logo, the brand manual, graphic patterns inspired by African prints and the line of social media pieces, such as save the dates, call-to-action cards and informative posts.">
+
+                    <div class="project-thumb">
+                        <img src="/img/afro/capa.webp" alt="" width="900" height="506" loading="lazy" decoding="async">
+                    </div>
+                    <div class="project-info">
+                        <span class="proj-cat">BRANDING</span>
+                        <h4>Afro Galáxia</h4>
+                        <span class="proj-techs">Photoshop | Illustrator</span>
+                    </div>
+                </div>
+
+                <!-- Natal Priscilla Diniz -->
+                <div class="project-card" role="button" tabindex="0" aria-haspopup="dialog" data-category="video"
+                     data-modal-title="Natal Priscilla Diniz"
+                     data-modal-title-en="Priscilla Diniz Christmas"
+                     data-modal-cat="EDIÇÃO DE VÍDEO"
+                     data-modal-cat-en="VIDEO EDITING"
+                     data-modal-tech="Premiere Pro | After Effects"
+                     data-modal-gallery="/img/priscilla/compilado-natal.mp4 | /img/priscilla/compilado-natal-sm.webp | /img/priscilla/compilado-natal.webp, /img/priscilla/mesa-posta.mp4 | /img/priscilla/mesa-posta-sm.webp | /img/priscilla/mesa-posta.webp, /img/priscilla/mimos-natalinos.mp4 | /img/priscilla/mimos-natalinos-sm.webp | /img/priscilla/mimos-natalinos.webp, /img/priscilla/amanteigados.mp4 | /img/priscilla/amanteigados-sm.webp | /img/priscilla/amanteigados.webp"
+                     data-modal-desc="Série de vídeos verticais para a campanha de Natal da Priscilla Diniz Confeitaria: compilado com cortes na batida da música, mesa posta, vídeo falado e publi dos amanteigados natalinos. Ritmo, cor e legendas pensados para Reels e Stories."
+                     data-modal-desc-en="A series of vertical videos for Priscilla Diniz Confeitaria&#x27;s Christmas campaign: a compilation cut to the beat, a table setting piece, a talking video and an ad for the Christmas butter cookies. Pacing, color and captions designed for Reels and Stories.">
+
+                    <div class="project-thumb">
+                        <video class="thumb-video" autoplay muted loop playsinline preload="none" poster="/img/priscilla/capa.webp" aria-hidden="true">
+                            <source src="/img/priscilla/capa.mp4" type="video/mp4">
+                        </video>
+                    </div>
+                    <div class="project-info">
+                        <span class="proj-cat translate" data-pt="EDIÇÃO DE VÍDEO" data-en="VIDEO EDITING">EDIÇÃO DE VÍDEO</span>
+                        <h4 class="translate" data-pt="Natal Priscilla Diniz" data-en="Priscilla Diniz Christmas">Natal Priscilla Diniz</h4>
+                        <span class="proj-techs">Premiere Pro | After Effects</span>
+                    </div>
+                </div>
+
+                <!-- Bate-bola Adriana Mota -->
+                <div class="project-card" role="button" tabindex="0" aria-haspopup="dialog" data-category="video"
+                     data-modal-title="Bate-bola Adriana Mota"
+                     data-modal-title-en="Adriana Mota Q&amp;A"
+                     data-modal-cat="EDIÇÃO DE VÍDEO"
+                     data-modal-cat-en="VIDEO EDITING"
+                     data-modal-tech="Premiere Pro | After Effects"
+                     data-modal-gallery="/img/adriana/bate-bola.mp4 | /img/adriana/bate-bola-sm.webp | /img/adriana/bate-bola.webp"
+                     data-modal-desc="Reels de bate-bola entre mãe e filha para a joalheria Adriana Mota. A edição alterna as respostas com cards de pergunta na identidade da marca, mantendo o ritmo leve e sofisticado de uma conversa."
+                     data-modal-desc-en="A mother-and-daughter Q&amp;A Reel for the Adriana Mota jewelry brand. The edit alternates the answers with question cards in the brand&#x27;s identity, keeping the light, sophisticated pace of a conversation.">
+
+                    <div class="project-thumb">
+                        <video class="thumb-video" autoplay muted loop playsinline preload="none" poster="/img/adriana/capa.webp" aria-hidden="true">
+                            <source src="/img/adriana/capa.mp4" type="video/mp4">
+                        </video>
+                    </div>
+                    <div class="project-info">
+                        <span class="proj-cat translate" data-pt="EDIÇÃO DE VÍDEO" data-en="VIDEO EDITING">EDIÇÃO DE VÍDEO</span>
+                        <h4 class="translate" data-pt="Bate-bola Adriana Mota" data-en="Adriana Mota Q&amp;A">Bate-bola Adriana Mota</h4>
+                        <span class="proj-techs">Premiere Pro | After Effects</span>
+                    </div>
+                </div>
+
+                <!-- Conteúdo Médico -->
+                <div class="project-card" role="button" tabindex="0" aria-haspopup="dialog" data-category="video"
+                     data-modal-title="Conteúdo Médico"
+                     data-modal-title-en="Medical Content"
+                     data-modal-cat="EDIÇÃO DE VÍDEO"
+                     data-modal-cat-en="VIDEO EDITING"
+                     data-modal-tech="Premiere Pro | Caption PRO"
+                     data-modal-gallery="/img/medico/coffee.mp4 | /img/medico/coffee-sm.webp | /img/medico/coffee.webp, /img/medico/wpath.mp4 | /img/medico/wpath-sm.webp | /img/medico/wpath.webp"
+                     data-modal-desc="Vídeos explicativos para médicos nas redes sociais. Legendas dinâmicas com hierarquia (a palavra-chave ganha cor e destaque), imagens de apoio e cortes que mantêm a atenção mesmo em temas técnicos, como suplementação e atualizações científicas."
+                     data-modal-desc-en="Explainer videos for doctors on social media. Dynamic captions with hierarchy (the key word gets color and emphasis), B-roll and cuts that hold attention even on technical topics such as supplementation and scientific updates.">
+
+                    <div class="project-thumb">
+                        <video class="thumb-video" autoplay muted loop playsinline preload="none" poster="/img/medico/capa.webp" aria-hidden="true">
+                            <source src="/img/medico/capa.mp4" type="video/mp4">
+                        </video>
+                    </div>
+                    <div class="project-info">
+                        <span class="proj-cat translate" data-pt="EDIÇÃO DE VÍDEO" data-en="VIDEO EDITING">EDIÇÃO DE VÍDEO</span>
+                        <h4 class="translate" data-pt="Conteúdo Médico" data-en="Medical Content">Conteúdo Médico</h4>
+                        <span class="proj-techs">Premiere Pro | Caption PRO</span>
+                    </div>
+                </div>
+
+                <!-- Reels para Redes -->
+                <div class="project-card" role="button" tabindex="0" aria-haspopup="dialog" data-category="video"
+                     data-modal-title="Reels para Redes"
+                     data-modal-title-en="Social Reels"
+                     data-modal-cat="EDIÇÃO DE VÍDEO"
+                     data-modal-cat-en="VIDEO EDITING"
+                     data-modal-tech="Premiere Pro | Caption PRO"
+                     data-modal-gallery="/img/reels/gabriel-feed.mp4 | /img/reels/gabriel-feed-sm.webp | /img/reels/gabriel-feed.webp, /img/reels/gabriel-story.mp4 | /img/reels/gabriel-story-sm.webp | /img/reels/gabriel-story.webp, /img/reels/look.mp4 | /img/reels/look-sm.webp | /img/reels/look.webp, /img/reels/tecnologia.mp4 | /img/reels/tecnologia-sm.webp | /img/reels/tecnologia.webp"
+                     data-modal-desc="Seleção de Reels e Stories para perfis de saúde, moda e tecnologia, com legendas estilizadas, cortes no ritmo da fala e acabamento pensado para prender a atenção nos primeiros segundos."
+                     data-modal-desc-en="A selection of Reels and Stories for health, fashion and tech profiles, with styled captions, cuts that follow the speech and a finish designed to hook viewers in the first seconds.">
+
+                    <div class="project-thumb">
+                        <video class="thumb-video" autoplay muted loop playsinline preload="none" poster="/img/reels/capa.webp" aria-hidden="true">
+                            <source src="/img/reels/capa.mp4" type="video/mp4">
+                        </video>
+                    </div>
+                    <div class="project-info">
+                        <span class="proj-cat translate" data-pt="EDIÇÃO DE VÍDEO" data-en="VIDEO EDITING">EDIÇÃO DE VÍDEO</span>
+                        <h4 class="translate" data-pt="Reels para Redes" data-en="Social Reels">Reels para Redes</h4>
+                        <span class="proj-techs">Premiere Pro | Caption PRO</span>
+                    </div>
+                </div>
+
+                <!-- Caption PRO -->
+                <div class="project-card" role="button" tabindex="0" aria-haspopup="dialog" data-category="dev"
+                     data-modal-title="Caption PRO"
+                     data-modal-title-en="Caption PRO"
+                     data-modal-cat="DESENVOLVIMENTO"
+                     data-modal-cat-en="DEVELOPMENT"
+                     data-modal-tech="JavaScript | ExtendScript | Premiere Pro"
+                     data-modal-gallery="/img/captionpro/criar.webp | /img/captionpro/criar-sm.webp, /img/captionpro/estilo.webp | /img/captionpro/estilo-sm.webp, /img/captionpro/ferramentas.webp | /img/captionpro/ferramentas-sm.webp, /img/captionpro/legenda-1.webp | /img/captionpro/legenda-1-sm.webp, /img/captionpro/legenda-2.webp | /img/captionpro/legenda-2-sm.webp"
+                     data-modal-desc="Plugin para o Adobe Premiere Pro criado para acelerar as legendas animadas de vídeos curtos. Ele transcreve a fala, divide o texto em composições e permite marcar o papel de cada palavra (apoio, destaque, acento, marca), aplicando kits de estilo por cliente com fonte, cor, layout e animação. É a ferramenta que uso nas edições do dia a dia."
+                     data-modal-desc-en="An Adobe Premiere Pro plugin built to speed up animated captions for short-form video. It transcribes speech, splits the text into compositions and lets you tag each word&#x27;s role (support, highlight, accent, brand), applying per-client style kits with font, color, layout and animation. It&#x27;s the tool I use in my day-to-day editing.">
+
+                    <div class="project-thumb">
+                        <img src="/img/captionpro/capa.webp" alt="" width="900" height="506" loading="lazy" decoding="async">
+                    </div>
+                    <div class="project-info">
+                        <span class="proj-cat translate" data-pt="DESENVOLVIMENTO" data-en="DEVELOPMENT">DESENVOLVIMENTO</span>
+                        <h4>Caption PRO</h4>
+                        <span class="proj-techs">JavaScript | ExtendScript | Premiere Pro</span>
+                    </div>
+                </div>
+
+                <!-- Riot Eyes -->
+                <div class="project-card" role="button" tabindex="0" aria-haspopup="dialog" data-category="dev"
+                     data-modal-title="Riot Eyes"
+                     data-modal-title-en="Riot Eyes"
+                     data-modal-cat="DESENVOLVIMENTO"
+                     data-modal-cat-en="DEVELOPMENT"
+                     data-modal-tech="HTML | CSS | JavaScript"
+                     data-modal-link="https://riot-eyes-site.vercel.app/"
+                     data-modal-gallery="/img/riot/home.webp | /img/riot/home-sm.webp, /img/riot/pedido.webp | /img/riot/pedido-sm.webp, /img/riot/contato.webp | /img/riot/contato-sm.webp, /img/riot/mobile.webp | /img/riot/mobile-sm.webp"
+                     data-modal-desc="Site da Riot Eyes, banda cover de Paramore em Salvador. Visual com textura de pôster, tipografia pincelada e o laranja da banda, com agenda de shows, formulário para o público pedir a música do próximo setlist e contato para contratação. Layout responsivo para celular."
+                     data-modal-desc-en="Website for Riot Eyes, a Paramore cover band from Salvador. Poster-like textures, brush lettering and the band&#x27;s orange, with a show calendar, a form where fans request songs for the next setlist and a booking contact. Fully responsive for mobile.">
+
+                    <div class="project-thumb">
+                        <img src="/img/riot/capa.webp" alt="" width="900" height="506" loading="lazy" decoding="async">
+                    </div>
+                    <div class="project-info">
+                        <span class="proj-cat translate" data-pt="DESENVOLVIMENTO" data-en="DEVELOPMENT">DESENVOLVIMENTO</span>
+                        <h4>Riot Eyes</h4>
+                        <span class="proj-techs">HTML | CSS | JavaScript</span>
+                    </div>
+                </div>
+
+                <!-- Site Casa das Pérolas -->
+                <div class="project-card" role="button" tabindex="0" aria-haspopup="dialog" data-category="dev"
+                     data-modal-title="Site Casa das Pérolas"
+                     data-modal-title-en="Casa das Pérolas Website"
+                     data-modal-cat="DESENVOLVIMENTO"
+                     data-modal-cat-en="DEVELOPMENT"
+                     data-modal-tech="HTML | CSS | JavaScript"
+                     data-modal-link="https://casadas-perolas.vercel.app/"
+                     data-modal-gallery="/img/perolas-site/inicio.webp | /img/perolas-site/inicio-sm.webp, /img/perolas-site/o-que-fazemos.webp | /img/perolas-site/o-que-fazemos-sm.webp, /img/perolas-site/como-ajudar.webp | /img/perolas-site/como-ajudar-sm.webp, /img/perolas-site/carona-solidaria.webp | /img/perolas-site/carona-solidaria-sm.webp, /img/perolas-site/midias.webp | /img/perolas-site/midias-sm.webp"
+                     data-modal-desc="Site institucional da Casa das Pérolas, unidade de acolhimento para mulheres e crianças em Salvador. São cinco páginas (início, o que fazemos, como ajudar, carona solidária e mídias), com a identidade visual da casa, formas de doação e voluntariado, e o vídeo institucional."
+                     data-modal-desc-en="Institutional website for Casa das Pérolas, a shelter for women and children in Salvador. Five pages (home, what we do, how to help, solidarity ride and media) with the organization&#x27;s visual identity, donation and volunteering options, and the institutional video.">
+
+                    <div class="project-thumb">
+                        <img src="/img/perolas-site/capa.webp" alt="" width="900" height="506" loading="lazy" decoding="async">
+                    </div>
+                    <div class="project-info">
+                        <span class="proj-cat translate" data-pt="DESENVOLVIMENTO" data-en="DEVELOPMENT">DESENVOLVIMENTO</span>
+                        <h4 class="translate" data-pt="Site Casa das Pérolas" data-en="Casa das Pérolas Website">Site Casa das Pérolas</h4>
+                        <span class="proj-techs">HTML | CSS | JavaScript</span>
+                    </div>
+                </div>
+
+                <!-- Dr. Sérgio Possidio -->
+                <div class="project-card" role="button" tabindex="0" aria-haspopup="dialog" data-category="video"
+                     data-modal-title="Dr. Sérgio Possidio"
+                     data-modal-title-en="Dr. Sérgio Possidio"
+                     data-modal-cat="EDIÇÃO DE VÍDEO"
+                     data-modal-cat-en="VIDEO EDITING"
+                     data-modal-tech="Premiere Pro | Caption PRO"
+                     data-modal-gallery="/img/sergio/video-1.mp4 | /img/sergio/video-1-sm.webp | /img/sergio/video-1.webp, /img/sergio/video-2.mp4 | /img/sergio/video-2-sm.webp | /img/sergio/video-2.webp"
+                     data-modal-desc="Vídeos falados para o perfil do Dr. Sérgio Possidio, com legendas dinâmicas, cards de apoio flutuantes e tela dividida para ilustrar equipamentos e procedimentos."
+                     data-modal-desc-en="Talking-head videos for Dr. Sérgio Possidio&#x27;s profile, with dynamic captions, floating support cards and split screen to illustrate equipment and procedures.">
+
+                    <div class="project-thumb">
+                        <img src="/img/sergio/capa.webp" alt="" width="900" height="506" loading="lazy" decoding="async">
+                    </div>
+                    <div class="project-info">
+                        <span class="proj-cat translate" data-pt="EDIÇÃO DE VÍDEO" data-en="VIDEO EDITING">EDIÇÃO DE VÍDEO</span>
+                        <h4>Dr. Sérgio Possidio</h4>
+                        <span class="proj-techs">Premiere Pro | Caption PRO</span>
+                    </div>
+                </div>
+
+                <!-- Caio Tips: Peças -->
+                <div class="project-card" role="button" tabindex="0" aria-haspopup="dialog" data-category="design"
+                     data-modal-title="Caio Tips: Peças"
+                     data-modal-title-en="Caio Tips: Pieces"
+                     data-modal-cat="SOCIAL MEDIA"
+                     data-modal-cat-en="SOCIAL MEDIA"
+                     data-modal-tech="Photoshop"
+                     data-modal-gallery="/img/caiotips/super-odd.webp | /img/caiotips/super-odd-sm.webp, /img/caiotips/real-x-bar.webp | /img/caiotips/real-x-bar-sm.webp, /img/caiotips/resultados-maio.webp | /img/caiotips/resultados-maio-sm.webp, /img/caiotips/alavancagem.webp | /img/caiotips/alavancagem-sm.webp, /img/caiotips/sp-x-cor-stories.webp | /img/caiotips/sp-x-cor-stories-sm.webp, /img/caiotips/bingo.webp | /img/caiotips/bingo-sm.webp, /img/caiotips/mil-x-lec.webp | /img/caiotips/mil-x-lec-sm.webp"
+                     data-modal-desc="Peças esportivas criadas para a Caio Tips: artes de jogos para feed e stories, Super Odd, resultados do mês e alavancagem do dia, com composição de jogadores, recortes e uma identidade consistente entre os formatos."
+                     data-modal-desc-en="Sports pieces created for Caio Tips: match graphics for feed and stories, Super Odd, monthly results and daily picks, with player compositions, cutouts and a consistent identity across formats.">
+
+                    <div class="project-thumb">
+                        <img src="/img/caiotips/capa.webp" alt="" width="900" height="506" loading="lazy" decoding="async">
+                    </div>
+                    <div class="project-info">
+                        <span class="proj-cat">SOCIAL MEDIA</span>
+                        <h4 class="translate" data-pt="Caio Tips: Peças" data-en="Caio Tips: Pieces">Caio Tips: Peças</h4>
+                        <span class="proj-techs">Photoshop</span>
+                    </div>
+                </div>
+
+                <!-- Social Media -->
+                <div class="project-card" role="button" tabindex="0" aria-haspopup="dialog" data-category="design"
+                     data-modal-title="Social Media"
+                     data-modal-title-en="Social Media"
+                     data-modal-cat="SOCIAL MEDIA"
+                     data-modal-cat-en="SOCIAL MEDIA"
+                     data-modal-tech="Photoshop | Illustrator | Premiere Pro"
+                     data-modal-gallery="/img/social/optlaser-qsfp28.webp | /img/social/optlaser-qsfp28-sm.webp, /img/social/optlaser-zr4.webp | /img/social/optlaser-zr4-sm.webp, /img/social/optlaser-qsfpdd.webp | /img/social/optlaser-qsfpdd-sm.webp, /img/social/optlaser-consciencia.webp | /img/social/optlaser-consciencia-sm.webp, /img/social/optlaser-black-november.mp4 | /img/social/optlaser-black-november-sm.webp | /img/social/optlaser-black-november.webp, /img/social/consulti-outubro-rosa.webp | /img/social/consulti-outubro-rosa-sm.webp, /img/social/consulti-economia.webp | /img/social/consulti-economia-sm.webp, /img/social/consulti-conta.webp | /img/social/consulti-conta-sm.webp, /img/social/duo-vendas.webp | /img/social/duo-vendas-sm.webp, /img/social/duo-futuro.webp | /img/social/duo-futuro-sm.webp, /img/social/duo-resultados.webp | /img/social/duo-resultados-sm.webp, /img/social/duo-parceiros.webp | /img/social/duo-parceiros-sm.webp, /img/social/servicos-limpeza.webp | /img/social/servicos-limpeza-sm.webp, /img/social/servicos-tv.webp | /img/social/servicos-tv-sm.webp, /img/social/servicos-reparos.webp | /img/social/servicos-reparos-sm.webp"
+                     data-modal-desc="Posts, stories e vídeos para marcas de diferentes segmentos: Optlaser (produtos de fibra óptica e campanha Black November), Consulti (energia solar), DUO (marketing digital) e serviços residenciais. Cada linha segue a identidade da marca, com foco em leitura rápida e chamada para ação."
+                     data-modal-desc-en="Posts, stories and videos for brands in different industries: Optlaser (fiber optic products and a Black November campaign), Consulti (solar energy), DUO (digital marketing) and home services. Each line follows the brand&#x27;s identity, focused on quick reading and a clear call to action.">
+
+                    <div class="project-thumb">
+                        <img src="/img/social/capa.webp" alt="" width="900" height="506" loading="lazy" decoding="async">
+                    </div>
+                    <div class="project-info">
+                        <span class="proj-cat">SOCIAL MEDIA</span>
+                        <h4>Social Media</h4>
+                        <span class="proj-techs">Photoshop | Illustrator | Premiere Pro</span>
+                    </div>
+                </div>
+
+                <!-- Galáxia Comunicação -->
+                <div class="project-card" role="button" tabindex="0" aria-haspopup="dialog" data-category="video"
+                     data-modal-title="Galáxia Comunicação"
+                     data-modal-title-en="Galáxia Comunicação"
+                     data-modal-cat="MOTION E DESIGN"
+                     data-modal-cat-en="MOTION &amp; DESIGN"
+                     data-modal-tech="Premiere Pro | After Effects | Photoshop"
+                     data-modal-link="https://www.instagram.com/galaxiacomunicacao/"
+                     data-modal-link-pt="Ver no Instagram" data-modal-link-en="See on Instagram"
+                     data-modal-gallery="/img/galaxia/reel-bastidores-afropunk.mp4 | /img/galaxia/reel-bastidores-afropunk-sm.webp | /img/galaxia/reel-bastidores-afropunk.webp, /img/galaxia/reel-eles-venceram-1.mp4 | /img/galaxia/reel-eles-venceram-1-sm.webp | /img/galaxia/reel-eles-venceram-1.webp, /img/galaxia/reel-eles-venceram-2.mp4 | /img/galaxia/reel-eles-venceram-2-sm.webp | /img/galaxia/reel-eles-venceram-2.webp, /img/galaxia/reel-afrogalaxia-23-out.mp4 | /img/galaxia/reel-afrogalaxia-23-out-sm.webp | /img/galaxia/reel-afrogalaxia-23-out.webp, /img/galaxia/reel-vem-conhecer-2.mp4 | /img/galaxia/reel-vem-conhecer-2-sm.webp | /img/galaxia/reel-vem-conhecer-2.webp, /img/galaxia/motion-foguete.mp4 | /img/galaxia/motion-foguete-sm.webp | /img/galaxia/motion-foguete.webp, /img/galaxia/motion-celular.mp4 | /img/galaxia/motion-celular-sm.webp | /img/galaxia/motion-celular.webp, /img/galaxia/motion-rapido.mp4 | /img/galaxia/motion-rapido-sm.webp | /img/galaxia/motion-rapido.webp, /img/galaxia/crachas.webp | /img/galaxia/crachas-sm.webp"
+                     data-modal-desc="Reels que produzi para a Galáxia Comunicação, como os bastidores do Afropunk, a série &quot;Eles venceram!&quot; e a divulgação do Afro Galáxia, além das animações do mascote da marca e dos crachás personalizados com foto para a equipe."
+                     data-modal-desc-en="Reels I produced for Galáxia Comunicação, such as the Afropunk behind-the-scenes, the &quot;Eles venceram!&quot; series and the Afro Galáxia promotion, plus animations of the brand mascot and personalized photo badges for the team.">
+
+                    <div class="project-thumb">
+                        <img src="/img/galaxia/capa.webp" alt="" width="900" height="506" loading="lazy" decoding="async">
+                    </div>
+                    <div class="project-info">
+                        <span class="proj-cat translate" data-pt="MOTION E DESIGN" data-en="MOTION &amp; DESIGN">MOTION E DESIGN</span>
+                        <h4>Galáxia Comunicação</h4>
+                        <span class="proj-techs">Premiere Pro | After Effects | Photoshop</span>
+                    </div>
+                </div>
+
+                <!-- Paróquia N. Sra. de Fátima -->
+                <div class="project-card" role="button" tabindex="0" aria-haspopup="dialog" data-category="design"
+                     data-modal-title="Paróquia N. Sra. de Fátima"
+                     data-modal-title-en="Our Lady of Fátima Parish"
+                     data-modal-cat="BRANDING"
+                     data-modal-cat-en="BRANDING"
+                     data-modal-tech="Photoshop | Illustrator"
+                     data-modal-gallery="/img/paroquia/identidade.webp | /img/paroquia/identidade-sm.webp, /img/paroquia/postagens.webp | /img/paroquia/postagens-sm.webp, /img/paroquia/sao-francisco.webp | /img/paroquia/sao-francisco-sm.webp, /img/paroquia/15-anos.webp | /img/paroquia/15-anos-sm.webp, /img/paroquia/santa-terezinha.webp | /img/paroquia/santa-terezinha-sm.webp, /img/paroquia/programacao.webp | /img/paroquia/programacao-sm.webp, /img/paroquia/save-the-date.webp | /img/paroquia/save-the-date-sm.webp, /img/paroquia/rcc.webp | /img/paroquia/rcc-sm.webp"
+                     data-modal-desc="Identidade visual e comunicação da Paróquia Nossa Senhora de Fátima, Stella Maris: brasão, padrão de postagens e peças para festas, celebrações e programação, sempre na paleta azul da paróquia."
+                     data-modal-desc-en="Visual identity and communication for the Our Lady of Fátima Parish in Stella Maris: coat of arms, post templates and pieces for feasts, celebrations and schedules, always in the parish&#x27;s blue palette.">
+
+                    <div class="project-thumb">
+                        <img src="/img/paroquia/capa.webp" alt="" width="900" height="506" loading="lazy" decoding="async">
+                    </div>
+                    <div class="project-info">
+                        <span class="proj-cat">BRANDING</span>
+                        <h4 class="translate" data-pt="Paróquia N. Sra. de Fátima" data-en="Our Lady of Fátima Parish">Paróquia N. Sra. de Fátima</h4>
+                        <span class="proj-techs">Photoshop | Illustrator</span>
+                    </div>
+                </div>
+
+                <!-- Faz Aê -->
+                <div class="project-card" role="button" tabindex="0" aria-haspopup="dialog" data-category="design"
+                     data-modal-title="Faz Aê"
+                     data-modal-title-en="Faz Aê"
+                     data-modal-cat="BRANDING"
+                     data-modal-cat-en="BRANDING"
+                     data-modal-tech="Illustrator | Photoshop"
+                     data-modal-gallery="/img/fazae/logo-horizontal.webp | /img/fazae/logo-horizontal-sm.webp, /img/fazae/logo-vertical.webp | /img/fazae/logo-vertical-sm.webp, /img/fazae/post-1.webp | /img/fazae/post-1-sm.webp, /img/fazae/post-2.webp | /img/fazae/post-2-sm.webp, /img/fazae/post-3.webp | /img/fazae/post-3-sm.webp"
+                     data-modal-desc="Logotipo da Faz Aê, produtora e consultoria em eventos, com símbolo de palmeira e versões horizontal e vertical para fundos claros e escuros, além de posts de apresentação da marca."
+                     data-modal-desc-en="Logo for Faz Aê, an event production and consulting company, with a palm leaf symbol and horizontal and vertical versions for light and dark backgrounds, plus brand introduction posts.">
+
+                    <div class="project-thumb">
+                        <img src="/img/fazae/capa.webp" alt="" width="900" height="506" loading="lazy" decoding="async">
+                    </div>
+                    <div class="project-info">
+                        <span class="proj-cat">BRANDING</span>
+                        <h4>Faz Aê</h4>
+                        <span class="proj-techs">Illustrator | Photoshop</span>
+                    </div>
+                </div>
+
+                <!-- Manual de Marca -->
+                <div class="project-card" role="button" tabindex="0" aria-haspopup="dialog" data-category="design"
+                     data-modal-title="Manual de Marca"
+                     data-modal-title-en="Brand Manual"
+                     data-modal-cat="BRANDING"
+                     data-modal-cat-en="BRANDING"
+                     data-modal-tech="Illustrator | Photoshop"
+                     data-modal-gallery="/img/movare/introducao.webp | /img/movare/introducao-sm.webp, /img/movare/cores.webp | /img/movare/cores-sm.webp, /img/movare/tipografia.webp | /img/movare/tipografia-sm.webp, /img/movare/aplicacoes.webp | /img/movare/aplicacoes-sm.webp, /img/movare/mockup.webp | /img/movare/mockup-sm.webp"
+                     data-modal-desc="Desenvolvimento do manual de identidade visual da Movare, documentando os elementos essenciais da marca, como conceito, logotipo, paleta de cores, tipografia e diretrizes de aplicação. O projeto teve como objetivo garantir uma comunicação visual consistente e fortalecer a presença da marca em diferentes pontos de contato."
+                     data-modal-desc-en="Development of Movare's visual identity manual, documenting the brand's essential elements such as concept, logo, color palette, typography and application guidelines. The goal was to ensure consistent visual communication and strengthen the brand across different touchpoints.">
+
+                    <div class="project-thumb">
+                        <img src="/img/movare/capa.webp" alt="" width="642" height="494" loading="lazy" decoding="async">
+                    </div>
+                    <div class="project-info">
+                        <span class="proj-cat">BRANDING</span>
+                        <h4 class="translate" data-pt="Manual de Marca" data-en="Brand Manual">Manual de Marca</h4>
+                        <span class="proj-techs">Illustrator | Photoshop</span>
+                    </div>
+                </div>
+
+                <!-- Vídeo Institucional -->
+                <div class="project-card" role="button" tabindex="0" aria-haspopup="dialog" data-category="video"
+                     data-modal-title="Vídeo Institucional"
+                     data-modal-title-en="Institutional Video"
+                     data-modal-cat="EDIÇÃO DE VÍDEO"
+                     data-modal-cat-en="VIDEO EDITING"
+                     data-modal-tech="CapCut | After Effects | Photoshop"
+                     data-modal-gallery="/img/video/casa-das-perolas.mp4 | /img/video/perolas-capa-sm.webp | /img/video/perolas-capa.webp"
+                     data-modal-desc="Produção de vídeo institucional para a Casa das Pérolas, apresentando sua história, propósito e o impacto do trabalho realizado pela organização. O projeto envolveu a concepção, captação e edição do material, buscando transmitir sua essência de forma humana e autêntica."
+                     data-modal-desc-en="Institutional video for Casa das Pérolas, presenting its history, purpose and the impact of the organization's work. The project covered concept, filming and editing, aiming to convey its essence in a human and authentic way.">
+
+                    <div class="project-thumb">
+                        <img src="/img/video/perolas-capa.webp" alt="" width="998" height="706" loading="lazy" decoding="async">
+                    </div>
+                    <div class="project-info">
+                        <span class="proj-cat translate" data-pt="EDIÇÃO DE VÍDEO" data-en="VIDEO EDITING">EDIÇÃO DE VÍDEO</span>
+                        <h4 class="translate" data-pt="Vídeo Institucional" data-en="Institutional Video">Vídeo Institucional</h4>
+                        <span class="proj-techs">CapCut | After Effects | Photoshop</span>
+                    </div>
+                </div>
+
+                <!-- Frontline -->
+                <div class="project-card" role="button" tabindex="0" aria-haspopup="dialog" data-category="design"
+                     data-modal-title="Frontline"
+                     data-modal-title-en="Frontline"
+                     data-modal-cat="ILUSTRAÇÃO"
+                     data-modal-cat-en="ILLUSTRATION"
+                     data-modal-tech="Photoshop | Illustrator"
+                     data-modal-gallery="/img/frontline/key-art.webp | /img/frontline/key-art-sm.webp, /img/frontline/menu.webp | /img/frontline/menu-sm.webp, /img/frontline/cenario.webp | /img/frontline/cenario-sm.webp, /img/frontline/tipografia.webp | /img/frontline/tipografia-sm.webp"
+                     data-modal-desc="Direção de arte para o jogo Frontline: key art dos personagens Nihilus e Razr, tela de menu principal, cenário e logotipo com tipografia própria."
+                     data-modal-desc-en="Art direction for the game Frontline: key art of the characters Nihilus and Razr, main menu screen, background and a custom-lettered logo.">
+
+                    <div class="project-thumb">
+                        <img src="/img/frontline/capa.webp" alt="" width="900" height="506" loading="lazy" decoding="async">
+                    </div>
+                    <div class="project-info">
+                        <span class="proj-cat translate" data-pt="ILUSTRAÇÃO" data-en="ILLUSTRATION">ILUSTRAÇÃO</span>
+                        <h4>Frontline</h4>
+                        <span class="proj-techs">Photoshop | Illustrator</span>
+                    </div>
+                </div>
+
+                <!-- Concept Art -->
+                <div class="project-card" role="button" tabindex="0" aria-haspopup="dialog" data-category="design"
+                     data-modal-title="Concept Art"
+                     data-modal-title-en="Concept Art"
+                     data-modal-cat="CONCEPT ART"
+                     data-modal-cat-en="CONCEPT ART"
+                     data-modal-tech="Photoshop"
+                     data-modal-gallery="/img/concept/asafe.webp | /img/concept/asafe-sm.webp, /img/concept/anao.webp | /img/concept/anao-sm.webp, /img/concept/phin.webp | /img/concept/phin-sm.webp, /img/concept/grupo-noite.webp | /img/concept/grupo-noite-sm.webp, /img/concept/phin-processo.mp4 | /img/concept/phin-processo-sm.webp | /img/concept/phin-processo.webp, /img/concept/james.webp | /img/concept/james-sm.webp, /img/concept/james-concept.webp | /img/concept/james-concept-sm.webp"
+                     data-modal-desc="Personagens originais para RPG e projetos autorais: Asafe, o anão, Phin (com vídeo do processo) e James, com folha de conceito e variações de figurino."
+                     data-modal-desc-en="Original characters for RPG and personal projects: Asafe, the dwarf, Phin (with a process video) and James, with a concept sheet and outfit variations.">
+
+                    <div class="project-thumb">
+                        <img src="/img/concept/capa.webp" alt="" width="900" height="506" loading="lazy" decoding="async">
+                    </div>
+                    <div class="project-info">
+                        <span class="proj-cat">CONCEPT ART</span>
+                        <h4>Concept Art</h4>
+                        <span class="proj-techs">Photoshop</span>
+                    </div>
+                </div>
+
+                <!-- Ilustrações -->
+                <div class="project-card" role="button" tabindex="0" aria-haspopup="dialog" data-category="design"
+                     data-modal-title="Ilustrações"
+                     data-modal-title-en="Illustrations"
+                     data-modal-cat="DESIGN"
+                     data-modal-cat-en="DESIGN"
+                     data-modal-tech="Photoshop"
+                     data-modal-gallery="/img/ilustracoes/final.webp | /img/ilustracoes/final-sm.webp, /img/ilustracoes/ellie.webp | /img/ilustracoes/ellie-sm.webp, /img/ilustracoes/lucia.webp | /img/ilustracoes/lucia-sm.webp, /img/ilustracoes/nascido-do-silencio.webp | /img/ilustracoes/nascido-do-silencio-sm.webp, /img/ilustracoes/shelby.webp | /img/ilustracoes/shelby-sm.webp, /img/ilustracoes/shelby-processo.webp | /img/ilustracoes/shelby-processo-sm.webp, /img/ilustracoes/chester.webp | /img/ilustracoes/chester-sm.webp, /img/ilustracoes/shelby-speedpaint.mp4 | /img/ilustracoes/shelby-speedpaint-sm.webp | /img/ilustracoes/shelby-speedpaint.webp"
+                     data-modal-desc="Coleção de ilustrações desenvolvidas em diferentes estilos e técnicas, explorando composição, cor e narrativa visual. Cada trabalho representa uma oportunidade de experimentar novas formas de transformar ideias em imagens."
+                     data-modal-desc-en="A collection of illustrations in different styles and techniques, exploring composition, color and visual storytelling. Each piece is an opportunity to experiment with new ways of turning ideas into images.">
+
+                    <div class="project-thumb">
+                        <img src="/img/ilustracoes/capa.webp" alt="" width="900" height="506" loading="lazy" decoding="async">
+                    </div>
+                    <div class="project-info">
+                        <span class="proj-cat">DESIGN</span>
+                        <h4 class="translate" data-pt="Ilustrações" data-en="Illustrations">Ilustrações</h4>
+                        <span class="proj-techs">Photoshop</span>
+                    </div>
+                </div>
+
+                <!-- Animações -->
+                <div class="project-card" role="button" tabindex="0" aria-haspopup="dialog" data-category="video"
+                     data-modal-title="Animações"
+                     data-modal-title-en="Animations"
+                     data-modal-cat="MOTION E ANIMAÇÃO"
+                     data-modal-cat-en="MOTION & ANIMATION"
+                     data-modal-tech="Premiere Pro | After Effects | Photoshop | Blender"
+                     data-modal-gallery="/img/anim/100k.mp4 | /img/anim/100k-sm.webp | /img/anim/100k.webp, /img/anim/motion-cafe-caioba.mp4 | /img/anim/motion-cafe-caioba-sm.webp | /img/anim/motion-cafe-caioba.webp, /img/anim/capital.mp4 | /img/anim/capital-sm.webp | /img/anim/capital.webp, /img/anim/blender.mp4 | /img/anim/blender-sm.webp | /img/anim/blender.webp, /img/anim/visualizer.mp4 | /img/anim/visualizer-sm.webp | /img/anim/visualizer.webp, /img/anim/tipo-gringa.mp4 | /img/anim/tipo-gringa-sm.webp | /img/anim/tipo-gringa.webp, /img/anim/wallpaper-cowboy.mp4 | /img/anim/wallpaper-cowboy-sm.webp | /img/anim/wallpaper-cowboy.webp"
+                     data-modal-desc="Exploração de animação 2D, 3D e motion design através de diferentes projetos e experimentos visuais. Trabalhos que exploram movimento, ritmo, composição e narrativa para transformar ideias em experiências dinâmicas."
+                     data-modal-desc-en="Exploring 2D and 3D animation and motion design through different projects and visual experiments. Work that explores movement, rhythm, composition and storytelling to turn ideas into dynamic experiences.">
+
+                    <div class="project-thumb">
+                        <video class="thumb-video" autoplay muted loop playsinline preload="none" poster="/img/anim/sweet.webp" aria-hidden="true">
+                            <source src="/img/anim/sweet.mp4" type="video/mp4">
+                        </video>
+                    </div>
+                    <div class="project-info">
+                        <span class="proj-cat translate" data-pt="MOTION E ANIMAÇÃO" data-en="MOTION & ANIMATION">MOTION E ANIMAÇÃO</span>
+                        <h4 class="translate" data-pt="Animações" data-en="Animations">Animações</h4>
+                        <span class="proj-techs">Premiere Pro | After Effects | Photoshop | Blender</span>
+                    </div>
+                </div>
+
+                <!-- PS5 em 3D -->
+                <div class="project-card" role="button" tabindex="0" aria-haspopup="dialog" data-category="design"
+                     data-modal-title="PS5 em 3D"
+                     data-modal-title-en="PS5 in 3D"
+                     data-modal-cat="MODELAGEM E ANIMAÇÃO"
+                     data-modal-cat-en="MODELING &amp; ANIMATION"
+                     data-modal-tech="Blender"
+                     data-modal-gallery="/img/ps5/ps5.mp4 | /img/ps5/ps5-sm.webp | /img/ps5/ps5.webp"
+                     data-modal-desc="Animação de produto do PlayStation 5 modelada e renderizada no Blender, com iluminação de estúdio e movimentos de câmera em estilo de comercial."
+                     data-modal-desc-en="A PlayStation 5 product animation modeled and rendered in Blender, with studio lighting and commercial-style camera moves.">
+
+                    <div class="project-thumb">
+                        <img src="/img/ps5/capa.webp" alt="" width="900" height="506" loading="lazy" decoding="async">
+                    </div>
+                    <div class="project-info">
+                        <span class="proj-cat translate" data-pt="MODELAGEM E ANIMAÇÃO" data-en="MODELING &amp; ANIMATION">MODELAGEM E ANIMAÇÃO</span>
+                        <h4 class="translate" data-pt="PS5 em 3D" data-en="PS5 in 3D">PS5 em 3D</h4>
+                        <span class="proj-techs">Blender</span>
+                    </div>
+                </div>
+
+                <!-- Renders 3D -->
+                <div class="project-card" role="button" tabindex="0" aria-haspopup="dialog" data-category="design"
+                     data-modal-title="Renders 3D"
+                     data-modal-title-en="3D Renders"
+                     data-modal-cat="MODELAGEM E COMPOSIÇÃO"
+                     data-modal-cat-en="MODELING & COMPOSITION"
+                     data-modal-tech="Blender"
+                     data-modal-gallery="/img/3d/amp.webp | /img/3d/amp-sm.webp, /img/3d/blender.webp | /img/3d/blender-sm.webp, /img/3d/cd.webp | /img/3d/cd-sm.webp, /img/3d/noite.webp | /img/3d/noite-sm.webp"
+                     data-modal-desc="Exploração de modelagem e composição 3D, desenvolvida no Blender, explorando iluminação, materiais, texturas e movimento para criar cenas e experiências visuais. Um projeto experimental voltado à exploração de novas possibilidades entre design, tecnologia e audiovisual."
+                     data-modal-desc-en="3D modeling and composition in Blender, exploring lighting, materials, textures and movement to create scenes and visual experiences. An experimental project exploring new possibilities between design, technology and audiovisual.">
+
+                    <div class="project-thumb">
+                        <img src="/img/3d/capa.webp" alt="" width="900" height="506" loading="lazy" decoding="async">
+                    </div>
+                    <div class="project-info">
+                        <span class="proj-cat translate" data-pt="MODELAGEM E COMPOSIÇÃO" data-en="MODELING & COMPOSITION">MODELAGEM E COMPOSIÇÃO</span>
+                        <h4 class="translate" data-pt="Renders 3D" data-en="3D Renders">Renders 3D</h4>
+                        <span class="proj-techs">Blender</span>
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="projects-more-wrap">
+                <button type="button" id="projectsMore" class="projects-more translate" aria-expanded="false" data-pt="Ver todos os projetos" data-en="See all projects">Ver todos os projetos</button>
+
+                <!-- UberSplit -->
+                <div class="project-card" role="button" tabindex="0" aria-haspopup="dialog" data-category="dev"
+                     data-modal-title="UberSplit"
+                     data-modal-title-en="UberSplit"
+                     data-modal-cat="DESENVOLVIMENTO"
+                     data-modal-cat-en="DEVELOPMENT"
+                     data-modal-tech="HTML | CSS | JavaScript"
+                     data-modal-gallery="/img/uber/login.webp | /img/uber/login-sm.webp, /img/uber/aba1.webp | /img/uber/aba1-sm.webp, /img/uber/relatorio.webp | /img/uber/relatorio-sm.webp"
+                     data-modal-desc="Desenvolvimento de uma interface digital para o UberSplit, com foco na criação de uma experiência visual clara, intuitiva e funcional. O projeto envolveu a estruturação de fluxos, organização das informações e criação das interfaces, buscando tornar o uso da plataforma mais simples e eficiente."
+                     data-modal-desc-en="Design and development of a digital interface for UberSplit, focused on a clear, intuitive and functional experience. The project covered user flows, information architecture and interface design, making the platform simpler and more efficient to use.">
+
+                    <div class="project-thumb">
+                        <img src="/img/uber/capa.webp" alt="" width="900" height="506" loading="lazy" decoding="async">
+                    </div>
+                    <div class="project-info">
+                        <span class="proj-cat translate" data-pt="DESENVOLVIMENTO" data-en="DEVELOPMENT">DESENVOLVIMENTO</span>
+                        <h4>UberSplit</h4>
+                        <span class="proj-techs">HTML | CSS | JavaScript</span>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- ================= CONTATO (Fundo Claro) ================= -->
+        <section id="contato" class="contact-section reveal">
+            <div class="contact-container">
+                <span class="contact-badge translate" data-pt="CONTATO" data-en="CONTACT">CONTATO</span>
+                <h2 class="contact-title translate" data-pt="Vamos trabalhar juntos?" data-en="Let's work together!">Vamos trabalhar juntos?</h2>
+                <p class="contact-subtitle translate" data-pt="Fale comigo!" data-en="Get in touch!">Fale comigo!</p>
+
+                <div class="contact-socials">
+                    <a href="mailto:dandesignerr.fx@gmail.com" class="social-icon email" aria-label="E-mail" title="E-mail">
+                        <svg viewBox="0 0 24 24" width="22" height="22" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
+                    </a>
+                    <a href="https://wa.me/5571994124971?text=Ol%C3%A1%2C%20vi%20seu%20portf%C3%B3lio%20e%20gostaria%20de%20conversar%20sobre%20um%20projeto!" class="social-icon whatsapp" aria-label="WhatsApp" title="WhatsApp" target="_blank" rel="noopener">
+                        <svg viewBox="0 0 24 24" width="22" height="22" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path></svg>
+                    </a>
+                    <a href="https://www.instagram.com/dandesignerr.f/" class="social-icon instagram" aria-label="Instagram" title="Instagram" target="_blank" rel="noopener">
+                        <svg viewBox="0 0 24 24" width="22" height="22" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg>
+                    </a>
+                    <a href="https://www.linkedin.com/in/danilo-pereira-aa735233b/" class="social-icon linkedin" aria-label="LinkedIn" title="LinkedIn" target="_blank" rel="noopener">
+                        <svg viewBox="0 0 24 24" width="22" height="22" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path><rect x="2" y="9" width="4" height="12"></rect><circle cx="4" cy="4" r="2"></circle></svg>
+                    </a>
+                </div>
+
+                <a href="mailto:dandesignerr.fx@gmail.com" class="contact-email">dandesignerr.fx@gmail.com</a>
+
+                <footer class="footer-copyright translate" data-pt="© 2026 Danilo Pereira. Todos os direitos reservados." data-en="© 2026 Danilo Pereira. All rights reserved.">
+                    © 2026 Danilo Pereira. Todos os direitos reservados.
+                </footer>
+            </div>
+        </section>
+    </main>
+
+    <!-- ================= MODAL DINÂMICO ================= -->
+    <div id="projectModal" class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" aria-hidden="true">
+        <div class="modal-content">
+            <button type="button" class="close-modal" aria-label="Fechar">&times;</button>
+
+            <!-- Galeria -->
+            <div class="modal-gallery-section">
+                <div id="modalMainMedia" class="modal-main-media"></div>
+                <div id="modalThumbnails" class="modal-thumbnails"></div>
+            </div>
+
+            <!-- Textos e Tags -->
+            <div class="modal-body">
+                <span id="modalCategory" class="proj-cat"></span>
+                <h3 id="modalTitle"></h3>
+                <p id="modalDesc"></p>
+                <div id="modalTags" class="modal-tags"></div>
+                <a id="modalLink" class="modal-link" href="#" target="_blank" rel="noopener" hidden><span class="translate" data-pt="Acessar site" data-en="Visit website">Acessar site</span> <span aria-hidden="true">↗</span></a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Notificação de E-mail Copiado -->
+    <div id="toast-copiado" class="toast translate" role="status" aria-live="polite" data-pt="E-mail copiado para a área de transferência!" data-en="E-mail copied to clipboard!">E-mail copiado para a área de transferência!</div>
+
+    <script src="/js/main.js"></script>
+</body>
+</html>

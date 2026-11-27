@@ -1,369 +1,375 @@
+// Preferências do usuário/dispositivo
+const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+const hasFinePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
 
-// ================= LUZ DE FUNDO (GLOW EFFECT COM DELAY) =================
+// localStorage pode falhar (aba anônima, bloqueio de cookies) — nunca deixa o site quebrar
+const storage = {
+    get(key) { try { return localStorage.getItem(key); } catch { return null; } },
+    set(key, value) { try { localStorage.setItem(key, value); } catch { /* ignora */ } }
+};
+
+const isVideo = (src) => /\.(mp4|webm|mov)$/i.test(src);
+
+// ================= LUZ DE FUNDO (GLOW QUE SEGUE O MOUSE) =================
+// Só roda em computador com mouse; no celular não existe cursor.
 const cursorGlow = document.getElementById('cursor-glow');
 
-// Posição alvo (onde o mouse está)
-let mouseX = window.innerWidth / 2;
-let mouseY = window.innerHeight / 2;
+if (cursorGlow && hasFinePointer && !prefersReducedMotion) {
+    let mouseX = window.innerWidth / 2;
+    let mouseY = window.innerHeight / 2;
+    let glowX = mouseX;
+    let glowY = mouseY;
+    let rafId = null;
 
-// Posição atual da luz
-let glowX = mouseX;
-let glowY = mouseY;
+    // '0.03' controla o atraso: menor = mais lento/pesado, maior = mais grudado no mouse
+    const EASE = 0.03;
 
-// Apenas capta a posição do mouse
-document.addEventListener('mousemove', (e) => {
-    mouseX = e.clientX;
-    mouseY = e.clientY;
-});
+    const animateGlow = () => {
+        glowX += (mouseX - glowX) * EASE;
+        glowY += (mouseY - glowY) * EASE;
+        cursorGlow.style.transform = `translate(${glowX}px, ${glowY}px) translate(-50%, -50%)`;
 
-// Cria a animação orgânica com delay
-function animateGlow() {
-    // O valor '0.08' controla o delay. 
-    // Quanto menor (ex: 0.05), mais "pesada" e lenta a luz fica. 
-    // Quanto maior (ex: 0.2), mais rápida e grudada no mouse ela fica.
-    glowX += (mouseX - glowX) * 0.03;
-    glowY += (mouseY - glowY) * 0.03;
-    
-    cursorGlow.style.left = `${glowX}px`;
-    cursorGlow.style.top = `${glowY}px`;
-    
-    requestAnimationFrame(animateGlow);
+        // Para o loop quando a luz alcança o mouse (economiza bateria/CPU)
+        if (Math.abs(mouseX - glowX) > 0.5 || Math.abs(mouseY - glowY) > 0.5) {
+            rafId = requestAnimationFrame(animateGlow);
+        } else {
+            rafId = null;
+        }
+    };
+
+    document.addEventListener('mousemove', (e) => {
+        mouseX = e.clientX;
+        mouseY = e.clientY;
+        if (!rafId) rafId = requestAnimationFrame(animateGlow);
+    });
+
+    // A luz cresce ao passar o mouse em links e botões
+    document.querySelectorAll('a, button, [role="button"]').forEach(el => {
+        el.addEventListener('mouseenter', () => cursorGlow.classList.add('is-hover'));
+        el.addEventListener('mouseleave', () => cursorGlow.classList.remove('is-hover'));
+    });
+
+    animateGlow();
+} else if (cursorGlow) {
+    cursorGlow.remove();
 }
-// Inicia o loop de animação
-animateGlow();
-
-// Efeito bônus: a luz fica mais forte e maior ao passar o mouse em links e botões
-const links = document.querySelectorAll('a, button');
-links.forEach(link => {
-    link.addEventListener('mouseenter', () => {
-        cursorGlow.style.width = '800px';
-        cursorGlow.style.height = '800px';
-        cursorGlow.style.background = 'radial-gradient(circle, rgba(0, 255, 65, 0.18) 0%, rgba(0, 255, 65, 0) 60%)';
-    });
-    link.addEventListener('mouseleave', () => {
-        cursorGlow.style.width = '600px';
-        cursorGlow.style.height = '600px';
-        cursorGlow.style.background = 'radial-gradient(circle, rgba(0, 255, 65, 0.12) 0%, rgba(0, 255, 65, 0) 60%)';
-    });
-});
 
 // ================= FILTRO DE PROJETOS =================
 const filterBtns = document.querySelectorAll('.filter-btn');
 const projectCards = document.querySelectorAll('.project-card');
+const moreBtn = document.getElementById('projectsMore');
+
+// Em "Todos", mostra só os primeiros cards até a pessoa pedir o resto.
+// Nos filtros de categoria aparece tudo daquela categoria.
+const PROJECTS_LIMIT = 9;
+let currentFilter = 'todos';
+let showAll = false;
+
+const applyProjectFilter = (animate) => {
+    let visibleIndex = 0;
+    projectCards.forEach(card => {
+        const inFilter = currentFilter === 'todos' || currentFilter === card.dataset.category;
+        const withinLimit = currentFilter !== 'todos' || showAll || visibleIndex < PROJECTS_LIMIT;
+        const show = inFilter && withinLimit;
+        const wasHidden = card.hidden;
+        if (inFilter) visibleIndex++;
+        card.hidden = !show;
+        if (show && animate && wasHidden !== false && !prefersReducedMotion) {
+            card.animate([
+                { opacity: 0, transform: 'scale(0.95)' },
+                { opacity: 1, transform: 'scale(1)' }
+            ], { duration: 400, easing: 'ease-out' });
+        }
+    });
+    if (moreBtn) {
+        moreBtn.parentElement.hidden = currentFilter !== 'todos' || showAll || projectCards.length <= PROJECTS_LIMIT;
+        moreBtn.setAttribute('aria-expanded', String(showAll));
+    }
+};
 
 filterBtns.forEach(btn => {
     btn.addEventListener('click', () => {
-        // 1. Remove a classe active de todos os botões e adiciona no clicado
-        filterBtns.forEach(b => b.classList.remove('active'));
-        btn.classList.add('active');
-
-        // 2. Pega o valor do filtro selecionado
-        const filterValue = btn.getAttribute('data-filter');
-
-        // 3. Mostra ou esconde os cards baseado na categoria
-        projectCards.forEach(card => {
-            const category = card.getAttribute('data-category');
-            
-            if (filterValue === 'todos' || filterValue === category) {
-                card.style.display = 'flex';
-                // Pequena animação para os cards que aparecem
-                card.animate([
-                    { opacity: 0, transform: 'scale(0.95)' },
-                    { opacity: 1, transform: 'scale(1)' }
-                ], { duration: 400, fill: 'forwards', easing: 'ease-out' });
-            } else {
-                card.style.display = 'none';
-            }
+        filterBtns.forEach(b => {
+            b.classList.remove('active');
+            b.setAttribute('aria-pressed', 'false');
         });
+        btn.classList.add('active');
+        btn.setAttribute('aria-pressed', 'true');
+
+        currentFilter = btn.dataset.filter;
+        projectCards.forEach(card => { card.hidden = true; }); // re-anima os que voltarem
+        applyProjectFilter(true);
     });
 });
 
+if (moreBtn) {
+    moreBtn.addEventListener('click', () => {
+        showAll = true;
+        applyProjectFilter(true);
+    });
+}
+
+applyProjectFilter(false);
+
 // ================= MODAL DINÂMICO DE PROJETOS =================
 const modal = document.getElementById('projectModal');
-const closeModalBtn = document.querySelector('.close-modal');
-
-// Elementos dentro do modal que serão alterados
-const modalMainImage = document.getElementById('modalMainImage'); // Atualizado para a imagem principal
-const modalThumbnails = document.getElementById('modalThumbnails'); // Novo container de miniaturas
+const closeModalBtn = modal.querySelector('.close-modal');
+const modalMainMedia = document.getElementById('modalMainMedia');
+const modalThumbnails = document.getElementById('modalThumbnails');
 const modalCat = document.getElementById('modalCategory');
 const modalTitle = document.getElementById('modalTitle');
 const modalDesc = document.getElementById('modalDesc');
 const modalTagsContainer = document.getElementById('modalTags');
+const modalLink = document.getElementById('modalLink');
 
-projectCards.forEach(card => {
-    card.addEventListener('click', () => {
-        // Verifica qual idioma está ativo no momento do clique
-        const lang = localStorage.getItem('siteLanguage') || 'pt';
-        
-        // 1. Extrai as informações puxando a versão correta (PT ou EN)
-        // Se o idioma for 'en' e existir o atributo em inglês, ele usa. Se não, usa o padrão em português.
-        const title = (lang === 'en' && card.getAttribute('data-modal-title-en')) ? card.getAttribute('data-modal-title-en') : card.getAttribute('data-modal-title');
-        const cat = (lang === 'en' && card.getAttribute('data-modal-cat-en')) ? card.getAttribute('data-modal-cat-en') : card.getAttribute('data-modal-cat');
-        const desc = (lang === 'en' && card.getAttribute('data-modal-desc-en')) ? card.getAttribute('data-modal-desc-en') : card.getAttribute('data-modal-desc');
-        
-        const techString = card.getAttribute('data-modal-tech');
-        const galleryString = card.getAttribute('data-modal-gallery');
+let lastFocusedCard = null;
 
-        // 2. Injeta essas informações de texto no HTML do Modal
-        modalTitle.textContent = title;
-        modalCat.textContent = cat;
-        modalDesc.textContent = desc;
-
-  // ================= 3. Lógica da Galeria com Thumbnails Personalizadas =================
-modalThumbnails.innerHTML = ''; // Limpa as miniaturas do projeto anterior
-
-if (galleryString) {
-    const rawItems = galleryString.split(',').map(item => item.trim());
-    
-    if (rawItems.length > 0) {
-        // Função inteligente para separar o Vídeo da Imagem de Capa
-        const extractMedia = (str) => {
-            if (str.includes('|')) {
-                const parts = str.split('|');
-                return { src: parts[0].trim(), thumb: parts[1].trim() };
-            }
-            return { src: str, thumb: null };
-        };
-
-        const firstMedia = extractMedia(rawItems[0]);
-        const isFirstVideo = firstMedia.src.endsWith('.mp4') || firstMedia.src.endsWith('.mov') || firstMedia.src.endsWith('.webm');
-
-        let modalMainMedia = document.getElementById('modalMainMedia');
-        if (!modalMainMedia) {
-            modalMainMedia = document.createElement('div');
-            modalMainMedia.id = 'modalMainMedia';
-            if (modalMainImage && modalMainImage.parentNode) {
-                modalMainImage.parentNode.replaceChild(modalMainMedia, modalMainImage);
-            }
-        }
-
-        const renderMedia = (mediaObj, videoCheck) => {
-            modalMainMedia.innerHTML = '';
-            if (videoCheck) {
-                const video = document.createElement('video');
-                video.src = mediaObj.src;
-                if (mediaObj.thumb) video.poster = mediaObj.thumb; // Coloca a capa no player principal
-                video.controls = true;
-                video.autoplay = true;
-                video.style.width = '100%';
-                video.style.height = 'auto';
-                video.style.maxHeight = '60vh';
-                video.style.display = 'block';
-                video.style.backgroundColor = '#000';
-                modalMainMedia.appendChild(video);
-            } else {
-                const img = document.createElement('img');
-                img.src = mediaObj.src;
-                img.id = 'modalMainImage';
-                img.style.width = '100%';
-                img.style.height = 'auto';
-                img.style.maxHeight = '65vh';
-                img.style.objectFit = 'contain';
-                img.style.display = 'block';
-                modalMainMedia.appendChild(img);
-            }
-        };
-
-        renderMedia(firstMedia, isFirstVideo);
-
-        // Cria as miniaturas dinamicamente
-        rawItems.forEach((itemStr, index) => {
-            const mediaObj = extractMedia(itemStr);
-            const isItemVideo = mediaObj.src.endsWith('.mp4') || mediaObj.src.endsWith('.mov') || mediaObj.src.endsWith('.webm');
-            
-            const thumb = document.createElement('div');
-            
-            // Estilos estruturais da miniatura
-            thumb.style.width = '70px';
-            thumb.style.height = '70px';
-            thumb.style.borderRadius = '12px';
-            thumb.style.cursor = 'pointer';
-            thumb.style.opacity = '0.4';
-            thumb.style.border = '2px solid transparent';
-            thumb.style.overflow = 'hidden';
-            thumb.style.display = 'flex';
-            thumb.style.alignItems = 'center';
-            thumb.style.justifyContent = 'center';
-            thumb.style.transition = 'all 0.3s ease';
-            
-            // A CORREÇÃO DA BORDA PRETA AQUI 👇
-            thumb.style.backgroundColor = 'transparent';
-
-            // Aplica a capa correta baseada no que foi passado no HTML
-            if (mediaObj.thumb) {
-                thumb.style.backgroundImage = `url('${mediaObj.thumb}')`;
-                thumb.style.backgroundSize = 'cover';
-                thumb.style.backgroundPosition = 'center';
-                
-                // Adiciona um ícone de play translúcido em cima da foto
-                if (isItemVideo) {
-                    thumb.innerHTML = '<span style="color: rgba(255,255,255,0.8); font-size: 24px; text-shadow: 0 2px 4px rgba(0,0,0,0.8);">▶</span>';
-                }
-            } else if (isItemVideo) {
-                // Se esqueceu de colocar o | no HTML, usa o botão cinza como "fallback"
-                thumb.style.color = '#fff';
-                thumb.style.fontSize = '0.75rem';
-                thumb.style.fontWeight = 'bold';
-                thumb.innerText = '▶ Vídeo';
-            } else {
-                // Se for uma imagem normal
-                thumb.style.backgroundImage = `url('${mediaObj.src}')`;
-                thumb.style.backgroundSize = 'cover';
-                thumb.style.backgroundPosition = 'center';
-            }
-
-            if (index === 0) thumb.classList.add('active');
-
-            thumb.addEventListener('click', () => {
-                renderMedia(mediaObj, isItemVideo);
-                document.querySelectorAll('.modal-thumbnails div').forEach(t => t.classList.remove('active'));
-                thumb.classList.add('active');
-            });
-
-            modalThumbnails.appendChild(thumb);
-        });
-    }
-}
-
-        // 4. Cria as tags separadamente baseadas no texto (separado por |)
-        modalTagsContainer.innerHTML = ''; // Limpa as tags antigas
-        techString.split('|').forEach(tech => {
-            const span = document.createElement('span');
-            span.textContent = tech.trim();
-            modalTagsContainer.appendChild(span);
-        });
-
-        // 5. Abre o modal
-        modal.classList.add('active');
+// Lê "arquivo | miniatura | capa" (miniatura e capa são opcionais)
+const parseGallery = (str) => (str || '')
+    .split(',')
+    .map(item => item.trim())
+    .filter(Boolean)
+    .map(item => {
+        const [src, thumb, poster] = item.split('|').map(p => p.trim());
+        return { src, thumb: thumb || null, poster: poster || thumb || null, video: isVideo(src) };
     });
-});
 
-// ================= FUNÇÃO PARA FECHAR E PARAR O VÍDEO =================
-const fecharModal = () => {
-    modal.classList.remove('active'); // Esconde o modal
-    
-    // Procura se tem algum vídeo rodando dentro do modal e pausa
-    const videoPrincipal = document.querySelector('#modalMainMedia video');
-    if (videoPrincipal) {
-        videoPrincipal.pause();
-        videoPrincipal.currentTime = 0; // Zera o vídeo para quando abrir de novo
+const renderMedia = (media, autoplay) => {
+    modalMainMedia.innerHTML = '';
+
+    if (media.video) {
+        const video = document.createElement('video');
+        video.src = media.src;
+        if (media.poster) video.poster = media.poster;
+        video.controls = true;
+        video.playsInline = true;
+        video.preload = 'metadata';
+        // A capa aparece primeiro; o vídeo só toca quando a pessoa der play
+        // (ou ao trocar de vídeo pelas miniaturas, que já é um clique explícito)
+        video.autoplay = autoplay;
+        modalMainMedia.appendChild(video);
+    } else {
+        const img = document.createElement('img');
+        img.src = media.src;
+        img.alt = modalTitle.textContent;
+        img.decoding = 'async';
+        modalMainMedia.appendChild(img);
     }
 };
 
-// Lógica para fechar o modal no botão "X"
-closeModalBtn.addEventListener('click', fecharModal);
+const pauseModalVideo = () => {
+    const video = modalMainMedia.querySelector('video');
+    if (video) {
+        video.pause();
+        video.removeAttribute('src');
+        video.load(); // interrompe o download do vídeo
+    }
+};
 
-// Lógica para fechar o modal clicando fora da caixa
+const openModal = (card) => {
+    const lang = storage.get('siteLanguage') || 'pt';
+    const pick = (key) => (lang === 'en' && card.dataset[key + 'En']) || card.dataset[key];
+
+    modalTitle.textContent = pick('modalTitle');
+    modalCat.textContent = pick('modalCat');
+    modalDesc.textContent = pick('modalDesc');
+
+    // Galeria
+    const items = parseGallery(card.dataset.modalGallery);
+    modalThumbnails.innerHTML = '';
+
+    if (items.length) {
+        renderMedia(items[0], false);
+
+        if (items.length > 1) {
+            items.forEach((media, index) => {
+                const thumb = document.createElement('button');
+                thumb.type = 'button';
+                thumb.className = 'modal-thumb' + (index === 0 ? ' active' : '');
+                thumb.setAttribute('aria-label', `${media.video ? 'Vídeo' : 'Imagem'} ${index + 1}`);
+
+                const preview = media.thumb || (!media.video ? media.src : null);
+                if (preview) {
+                    thumb.style.backgroundImage = `url("${preview}")`;
+                } else {
+                    thumb.classList.add('no-preview');
+                }
+                if (media.video) thumb.classList.add('is-video');
+
+                thumb.addEventListener('click', () => {
+                    pauseModalVideo();
+                    renderMedia(media, true);
+                    modalThumbnails.querySelectorAll('.modal-thumb').forEach(t => t.classList.remove('active'));
+                    thumb.classList.add('active');
+                });
+
+                modalThumbnails.appendChild(thumb);
+            });
+        }
+    }
+
+    // Tags
+    modalTagsContainer.innerHTML = '';
+    (card.dataset.modalTech || '').split('|').forEach(tech => {
+        const span = document.createElement('span');
+        span.textContent = tech.trim();
+        modalTagsContainer.appendChild(span);
+    });
+
+    // Link do projeto (só aparece quando o card tem data-modal-link)
+    if (modalLink) {
+        const url = card.dataset.modalLink;
+        modalLink.hidden = !url;
+        if (url) {
+            modalLink.href = url;
+            // Rótulo do botão: padrão "Acessar site", ou o do card (ex.: "Ver no Instagram")
+            const label = modalLink.querySelector('.translate');
+            label.dataset.pt = card.dataset.modalLinkPt || 'Acessar site';
+            label.dataset.en = card.dataset.modalLinkEn || 'Visit website';
+            label.textContent = lang === 'en' ? label.dataset.en : label.dataset.pt;
+        }
+    }
+
+    lastFocusedCard = card;
+    modal.classList.add('active');
+    modal.setAttribute('aria-hidden', 'false');
+    document.body.classList.add('modal-open');
+    modal.querySelector('.modal-content').scrollTop = 0;
+    closeModalBtn.focus({ preventScroll: true });
+};
+
+const closeModal = () => {
+    if (!modal.classList.contains('active')) return;
+    modal.classList.remove('active');
+    modal.setAttribute('aria-hidden', 'true');
+    document.body.classList.remove('modal-open');
+    pauseModalVideo();
+    if (lastFocusedCard) lastFocusedCard.focus({ preventScroll: true });
+};
+
+projectCards.forEach(card => {
+    card.addEventListener('click', () => openModal(card));
+    // Abre também pelo teclado (Enter ou Espaço)
+    card.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            openModal(card);
+        }
+    });
+});
+
+closeModalBtn.addEventListener('click', closeModal);
+
+// Fecha clicando fora da caixa
 modal.addEventListener('click', (e) => {
-    if (e.target === modal) {
-        fecharModal();
+    if (e.target === modal) closeModal();
+});
+
+// Fecha com Esc e mantém o foco do Tab dentro do modal
+document.addEventListener('keydown', (e) => {
+    if (!modal.classList.contains('active')) return;
+
+    if (e.key === 'Escape') {
+        closeModal();
+    } else if (e.key === 'Tab') {
+        const focusables = modal.querySelectorAll('button, video[controls], a[href]');
+        if (!focusables.length) return;
+        const first = focusables[0];
+        const last = focusables[focusables.length - 1];
+        if (e.shiftKey && document.activeElement === first) {
+            e.preventDefault();
+            last.focus();
+        } else if (!e.shiftKey && document.activeElement === last) {
+            e.preventDefault();
+            first.focus();
+        }
     }
 });
 
 // ================= REVEAL AO SCROLL (FADE IN CAINDO) =================
 const revealElements = document.querySelectorAll('.reveal');
 
-const revealObserver = new IntersectionObserver((entries) => {
-    entries.forEach(entry => {
-        // Quando o elemento entra na tela
-        if (entry.isIntersecting) {
-            entry.target.classList.add('active');
-        } 
-        // Quando o elemento sai da tela (anima novamente ao voltar)
-        else {
-            entry.target.classList.remove('active');
-        }
+if (prefersReducedMotion || !('IntersectionObserver' in window)) {
+    revealElements.forEach(el => el.classList.add('active'));
+} else {
+    const revealObserver = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            // Anima ao entrar e "reseta" ao sair, para animar de novo ao voltar
+            entry.target.classList.toggle('active', entry.isIntersecting);
+        });
+    }, {
+        threshold: 0.1,
+        rootMargin: '0px 0px -50px 0px'
     });
-}, { 
-    threshold: 0.1, // Dispara quando 10% do elemento estiver visível
-    rootMargin: "0px 0px -50px 0px" // Dá um pequeno atraso para a animação começar
-});
 
-// Observa todos os elementos com a classe .reveal
-revealElements.forEach(el => {
-    revealObserver.observe(el);
-});
+    revealElements.forEach(el => revealObserver.observe(el));
+}
 
-// ================= EFEITO SPOTLIGHT (GLOW SEGUINDO O MOUSE) =================
-const cards = document.querySelectorAll('.edu-item, .exp-card, .project-card');
-
-cards.forEach(card => {
-    card.addEventListener('mousemove', (e) => {
-        const rect = card.getBoundingClientRect();
-        const x = e.clientX - rect.left; // Posição X dentro do card
-        const y = e.clientY - rect.top;  // Posição Y dentro do card
-        
-        // Passa as posições para as variáveis do CSS
-        card.style.setProperty('--mouse-x', `${x}px`);
-        card.style.setProperty('--mouse-y', `${y}px`);
-    });
-});
-
-// ================= LÓGICA DO BOTÃO DE E-MAIL =================
-const emailBtn = document.querySelector('.social-icon.email');
-const toast = document.getElementById('toast-copiado');
-
-if (emailBtn && toast) {
-    emailBtn.addEventListener('click', () => {
-        // Copia o e-mail para a área de transferência
-        navigator.clipboard.writeText('dandesignerr.fx@gmail.com').then(() => {
-            // Mostra o aviso
-            toast.classList.add('show');
-            
-            // Tira o aviso depois de 3 segundos
-            setTimeout(() => {
-                toast.classList.remove('show');
-            }, 3000);
+// ================= EFEITO SPOTLIGHT (BORDA ACENDE ONDE O MOUSE ESTÁ) =================
+if (hasFinePointer) {
+    document.querySelectorAll('.edu-card, .exp-card, .project-card').forEach(card => {
+        card.addEventListener('mousemove', (e) => {
+            const rect = card.getBoundingClientRect();
+            card.style.setProperty('--mouse-x', `${e.clientX - rect.left}px`);
+            card.style.setProperty('--mouse-y', `${e.clientY - rect.top}px`);
         });
     });
 }
-// ================= SISTEMA DE TRADUÇÃO =================
-const langToggleDesktop = document.getElementById('lang-toggle');
-const langToggleMobile = document.getElementById('lang-toggle-mobile');
-const elementsToTranslate = document.querySelectorAll('.translate');
 
-// Pega tanto as bandeiras do PC quanto as do Mobile
+// ================= BOTÃO DE E-MAIL (COPIA + ABRE O APP DE E-MAIL) =================
+const EMAIL = 'dandesignerr.fx@gmail.com';
+const toast = document.getElementById('toast-copiado');
+let toastTimer = null;
+
+document.querySelectorAll('a[href^="mailto:"]').forEach(link => {
+    link.addEventListener('click', () => {
+        if (!navigator.clipboard || !toast) return;
+        navigator.clipboard.writeText(EMAIL).then(() => {
+            toast.classList.add('show');
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => toast.classList.remove('show'), 3000);
+        }).catch(() => { /* sem permissão de copiar: o mailto ainda funciona */ });
+    });
+});
+
+// ================= SISTEMA DE TRADUÇÃO =================
+const langToggles = document.querySelectorAll('#lang-toggle, #lang-toggle-mobile');
+const elementsToTranslate = document.querySelectorAll('.translate');
 const labelsPt = document.querySelectorAll('.lang-pt, .lang-pt-mobile');
 const labelsEn = document.querySelectorAll('.lang-en, .lang-en-mobile');
 
-const currentLang = localStorage.getItem('siteLanguage') || 'pt';
-
 const setLanguage = (lang) => {
-    // Traduz os textos
     elementsToTranslate.forEach(el => {
-        if (el.dataset[lang]) {
-            el.innerHTML = el.dataset[lang];
-        }
+        if (el.dataset[lang]) el.innerHTML = el.dataset[lang];
     });
 
-    // Ajusta o visual de ambos os botões (PC e Mobile)
-    if (lang === 'en') {
-        if(langToggleDesktop) langToggleDesktop.checked = true;
-        if(langToggleMobile) langToggleMobile.checked = true;
-        labelsEn.forEach(l => l.classList.add('active'));
-        labelsPt.forEach(l => l.classList.remove('active'));
-    } else {
-        if(langToggleDesktop) langToggleDesktop.checked = false;
-        if(langToggleMobile) langToggleMobile.checked = false;
-        labelsPt.forEach(l => l.classList.add('active'));
-        labelsEn.forEach(l => l.classList.remove('active'));
-    }
-    
-    localStorage.setItem('siteLanguage', lang);
+    const isEn = lang === 'en';
+    document.documentElement.lang = isEn ? 'en' : 'pt-BR';
+    langToggles.forEach(t => { t.checked = isEn; });
+    labelsEn.forEach(l => l.classList.toggle('active', isEn));
+    labelsPt.forEach(l => l.classList.toggle('active', !isEn));
+    closeModalBtn.setAttribute('aria-label', isEn ? 'Close' : 'Fechar');
+
+    storage.set('siteLanguage', lang);
 };
 
-setLanguage(currentLang);
+setLanguage(storage.get('siteLanguage') || 'pt');
 
-// Ouve o clique no botão do Desktop
-if (langToggleDesktop) {
-    langToggleDesktop.addEventListener('change', (e) => {
-        setLanguage(e.target.checked ? 'en' : 'pt');
-    });
-}
+langToggles.forEach(toggle => {
+    toggle.addEventListener('change', (e) => setLanguage(e.target.checked ? 'en' : 'pt'));
+});
 
-// Ouve o clique no botão do Mobile
-if (langToggleMobile) {
-    langToggleMobile.addEventListener('change', (e) => {
-        setLanguage(e.target.checked ? 'en' : 'pt');
-    });
-}
+// ================= BARRAS DE SKILL (geradas a partir de data-level) =================
+document.querySelectorAll('.skill-item[data-level]').forEach(item => {
+    const level = Math.max(0, Math.min(5, parseInt(item.dataset.level, 10) || 0));
+    const bar = document.createElement('div');
+    bar.className = 'bar-container';
+    bar.setAttribute('role', 'img');
+    bar.setAttribute('aria-label', `${level}/5`);
+    for (let i = 0; i < 5; i++) {
+        const block = document.createElement('div');
+        block.className = 'bar-block' + (i < level ? ' filled' : '');
+        bar.appendChild(block);
+    }
+    item.appendChild(bar);
+});

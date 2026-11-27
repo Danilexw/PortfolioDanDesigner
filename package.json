@@ -1,5 +1,10 @@
 {
-  "dependencies": {
-    "express": "^5.2.1"
+  "name": "portfolio-dan-designer",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Portfólio de Danilo Pereira — site estático (pasta public/)",
+  "scripts": {
+    "dev": "node server.js",
+    "start": "node server.js"
   }
 }

@@ -1,0 +1,12 @@
+# Dependências e sistema
+node_modules/
+.DS_Store
+Thumbs.db
+.vscode/
+
+# Originais em alta resolução (fora do site publicado)
+_originais/
+
+# Backups locais
+backup/
+*.bak
