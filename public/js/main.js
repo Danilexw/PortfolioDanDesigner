@@ -298,8 +298,10 @@ if (prefersReducedMotion || !('IntersectionObserver' in window)) {
             entry.target.classList.toggle('active', entry.isIntersecting);
         });
     }, {
-        threshold: 0.1,
-        rootMargin: '0px 0px -50px 0px'
+        // Limite por posição na tela (e não por % do elemento): seções muito altas,
+        // como #projetos aberta no celular, nunca chegam a 10% visíveis e sumiam.
+        threshold: 0,
+        rootMargin: '0px 0px -10% 0px'
     });
 
     revealElements.forEach(el => revealObserver.observe(el));
