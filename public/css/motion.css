@@ -1,0 +1,263 @@
+/* ==========================================================================
+   MOVIMENTO E AJUSTES DE TOPO (carrega depois do style.css)
+   ========================================================================== */
+:root {
+    --mola: linear(0, 0.009, 0.035 2.1%, 0.141, 0.281 6.7%, 0.723 12.9%, 0.938 16.7%, 1.017, 1.077, 1.121, 1.149 24.3%, 1.159, 1.163, 1.161, 1.154 29.9%, 1.129 32.8%, 1.051 39.6%, 1.017 43.1%, 0.991, 0.977 51%, 0.974 53.8%, 0.975 57.1%, 0.997 69.8%, 1.003 76.9%, 1);
+    --suave: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* ---------- Cabeçalho: baixo e ainda menor ao rolar ---------- */
+.liquid-nav {
+    padding-block: 12px;
+    transition: padding 0.5s var(--suave), background-color 0.5s ease;
+}
+.liquid-nav .logo img { height: 60px; transition: height 0.5s var(--suave); }
+.liquid-nav.compacto { padding-block: 8px; background: rgba(18, 18, 18, 0.72); }
+.liquid-nav.compacto .logo img { height: 44px; }
+.liquid-nav .nav-links > a { position: relative; }
+.liquid-nav .nav-links > a::after {
+    content: ""; position: absolute; left: 0; right: 0; bottom: -7px; height: 2px;
+    border-radius: 2px; background: var(--neon-green);
+    transform: scaleX(0); transition: transform 0.5s var(--suave);
+}
+.liquid-nav .nav-links > a.atual { color: var(--text-white); }
+.liquid-nav .nav-links > a.atual::after { transform: scaleX(1); }
+
+/* ---------- Topo: cabe em telas baixas ---------- */
+@media screen and (min-width: 769px) {
+    .hero { padding-top: 112px; min-height: 100svh; }
+    .hero-avatar-box { flex: none; width: min(420px, 50svh, 34vw); height: min(420px, 50svh, 34vw); }
+}
+@media screen and (min-width: 769px) and (max-height: 720px) {
+    .hero { padding-bottom: 90px; }
+    .hero-container { margin-bottom: 20px; }
+    .hero-title { font-size: 3.2rem; }
+    .hero-desc { margin-bottom: 28px; }
+    .scroll-indicator { bottom: 14px; }
+}
+
+/* ---------- Educação ---------- */
+.edu-title { display: flex; align-items: center; justify-content: center; gap: 14px; }
+.edu-tassel { transform-origin: 42px 20px; animation: borla 3.2s ease-in-out infinite; }
+@keyframes borla { 0%, 100% { transform: rotate(-9deg); } 50% { transform: rotate(9deg); } }
+.education { padding-block: 76px; }
+.edu-grid { grid-template-columns: 1.15fr 1fr; grid-template-rows: 1fr 1fr; gap: 18px; }
+.edu-card { flex-direction: row; justify-content: flex-start; align-items: stretch; padding: 10px; border: 0; border-radius: 28px; background: #141414; }
+.edu-logo { flex: 0 0 40%; display: flex; align-items: center; justify-content: center; padding: 22px; border-radius: 20px; background: #f4f7f5; }
+.edu-logo img { width: 100%; max-width: 170px; height: auto; display: block; }
+.edu-icone img { max-width: 84px; }
+.edu-info { flex: 1; display: flex; flex-direction: column; justify-content: center; padding: 18px 20px 18px 26px; }
+.edu-info h3 { font-size: 1.25rem; line-height: 1.2; letter-spacing: -0.3px; text-wrap: balance; }
+.edu-inst { color: var(--text-gray); font-size: 0.95rem; margin-top: 6px; }
+.edu-ok { display: flex; align-items: center; gap: 7px; margin-top: 18px; color: var(--neon-green); font-size: 0.95rem; font-weight: 600; }
+
+.edu-destaque { grid-row: 1 / 3; flex-direction: column; }
+.edu-destaque .edu-logo { flex: 1 1 190px; }
+.edu-destaque .edu-logo img { max-width: 300px; }
+.edu-destaque .edu-info { flex: none; padding: 26px 20px 18px; }
+.edu-destaque h3 { font-size: 2.1rem; letter-spacing: -1px; }
+.edu-destaque .edu-inst { font-size: 1.05rem; }
+.edu-semestres { display: grid; grid-template-columns: repeat(6, 1fr); gap: 6px; margin-top: 26px; }
+.edu-semestres i { height: 8px; border-radius: 8px; background: rgba(255, 255, 255, 0.14); }
+.edu-semestres .feito, .edu-semestres .agora { background: var(--neon-green); }
+.edu-semestres .agora { animation: agora 1.8s ease-in-out infinite; }
+@keyframes agora { 50% { opacity: 0.35; } }
+.edu-rodape { display: flex; justify-content: space-between; gap: 12px; margin-top: 12px; color: var(--text-gray); font-size: 0.95rem; }
+.edu-rodape span:first-child { color: var(--text-white); font-weight: 600; }
+
+@media screen and (max-width: 1024px) {
+    .edu-grid { grid-template-columns: 1fr; grid-template-rows: none; }
+    .edu-destaque { grid-row: auto; }
+}
+
+/* ---------- Fundo vivo ---------- */
+.aurora { position: fixed; inset: 0; z-index: 0; overflow: hidden; pointer-events: none; }
+.aurora i { position: absolute; width: 75vmax; height: 75vmax; border-radius: 50%; will-change: transform; }
+.aurora i:nth-child(1) { left: -30vmax; top: -30vmax; background: radial-gradient(circle, rgba(0, 255, 65, 0.13), transparent 62%); animation: deriva1 26s ease-in-out infinite alternate; }
+.aurora i:nth-child(2) { right: -34vmax; top: 10vmax; background: radial-gradient(circle, rgba(0, 190, 150, 0.12), transparent 62%); animation: deriva2 34s ease-in-out infinite alternate; }
+.aurora i:nth-child(3) { left: 10vmax; bottom: -48vmax; background: radial-gradient(circle, rgba(170, 255, 90, 0.08), transparent 62%); animation: deriva3 30s ease-in-out infinite alternate; }
+@keyframes deriva1 { to { transform: translate(34vmax, 20vmax) scale(1.2); } }
+@keyframes deriva2 { to { transform: translate(-36vmax, 14vmax) scale(0.85); } }
+@keyframes deriva3 { to { transform: translate(20vmax, -30vmax) scale(1.25); } }
+
+/* ---------- Entrada: cada item no seu tempo (motion.js), não a seção inteira ---------- */
+.js .reveal, .js .reveal.active { opacity: 1; transform: none; transition: none; will-change: auto; }
+.mv-espera { opacity: 0; }
+
+/* Texto do "Quem sou eu?" que acende conforme a rolagem */
+.about-text .pl { opacity: var(--o, 1); }
+
+/* ---------- Interações ---------- */
+.btn, .social-icon, .filter-btn, .projects-more, .modal-link { transition: transform 0.6s var(--mola), scale 0.6s var(--mola), background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease; }
+.btn:active, .social-icon:active, .filter-btn:active, .projects-more:active, .modal-link:active { scale: 0.94; transition-duration: 0.12s; }
+
+@media (hover: hover) and (pointer: fine) {
+    .project-card, .edu-card { transition: transform 0.5s var(--suave), box-shadow 0.6s ease; }
+    .project-card:hover, .edu-card:hover {
+        transform: perspective(900px) translateY(-8px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) scale(1.02);
+    }
+    .project-card:active { scale: 0.98; }
+}
+.project-card, .edu-card { scale: 1; }
+
+/* Filtro com a pílula verde que desliza */
+.project-filters { position: relative; }
+.pilula {
+    position: absolute; left: 0; top: 0; z-index: 0; border-radius: 30px; background: var(--neon-green);
+    transition: transform 0.6s var(--suave), width 0.6s var(--suave), height 0.6s var(--suave);
+}
+.com-pilula .filter-btn { position: relative; z-index: 1; background-color: transparent; }
+.com-pilula .filter-btn:hover { color: var(--text-white); border-color: rgba(255, 255, 255, 0.35); }
+.com-pilula .filter-btn.active { color: #000; border-color: transparent; }
+
+/* Barras de skill enchem em sequência */
+.bar-block { border-radius: 3px; overflow: hidden; }
+
+@media (prefers-reduced-motion: reduce) {
+    .aurora i, .edu-tassel, .edu-semestres .agora { animation: none; }
+    .project-card:hover, .edu-card:hover { transform: none; }
+}
+
+.edu-title span { font-family: inherit; }
+
+/* ---------- Próximo projeto (dentro do modal) ---------- */
+.modal-next {
+    display: flex; align-items: center; gap: 10px; width: 100%; margin-top: 28px; padding: 16px 20px;
+    border: 0; border-radius: 14px; background: #111; color: #fff; font-size: 0.95rem; text-align: left; cursor: pointer;
+    transition: scale 0.6s var(--mola), background-color 0.3s ease;
+}
+.modal-next:hover { background: #262626; }
+.modal-next:active { scale: 0.97; }
+.modal-next span { color: #b5b5b5; white-space: nowrap; }
+.modal-next b { flex: 1; font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.modal-next i { color: var(--neon-green); font-style: normal; font-size: 1.2rem; }
+
+.guia, .convite { display: none; }
+
+/* ---------- Carreira em carrossel (computador; o celular tem as medidas dele abaixo) ---------- */
+.exp-cards-container { overflow-x: auto; scrollbar-width: none; scroll-snap-type: x mandatory; overscroll-behavior-x: contain; }
+.exp-cards-container::-webkit-scrollbar { display: none; }
+.exp-cards-container.puxando { scroll-snap-type: none; cursor: grabbing; user-select: none; }
+.guia-linha { display: flex; align-items: center; justify-content: center; gap: 22px; }
+.guia-linha .guia { display: flex; }
+.guia { align-items: center; justify-content: center; gap: 14px; color: var(--text-gray); font-size: 0.85rem; font-variant-numeric: tabular-nums; }
+.guia i { width: 96px; height: 4px; border-radius: 4px; background: rgba(255, 255, 255, 0.14); overflow: hidden; }
+.guia b { display: block; height: 100%; border-radius: 4px; background: var(--neon-green); transform-origin: left; transform: scaleX(0); transition: transform 0.5s var(--suave); }
+.seta {
+    display: grid; place-items: center; width: 48px; height: 48px; border-radius: 50%; cursor: pointer;
+    border: 1px solid var(--border-dark); background: rgba(20, 20, 20, 0.7); color: var(--text-white);
+    transition: scale 0.6s var(--mola), background-color 0.3s ease, color 0.3s ease, opacity 0.3s ease;
+}
+.seta:hover:not(:disabled) { background: var(--neon-green); color: #000; }
+.seta:active:not(:disabled) { scale: 0.9; }
+.seta:disabled { opacity: 0.3; cursor: default; }
+
+@media screen and (min-width: 769px) {
+    .exp-cards-container {
+        --borda: 9.5238%; /* 8% da tela, medido dentro da seção */
+        flex-direction: row; align-items: stretch; gap: 26px; cursor: grab;
+        margin: 20px calc(var(--borda) * -1) 0; padding: 28px 8vw 56px; scroll-padding-inline: 8vw;
+    }
+    .exp-card { flex: 0 0 min(72vw, 1120px); scroll-snap-align: start; display: flex; flex-direction: column; justify-content: center; }
+    .exp-image img { max-width: 88%; }
+}
+@media screen and (min-width: 769px) and (max-width: 1024px) {
+    .exp-cards-container { --borda: 5.5556%; padding-inline: 5vw; scroll-padding-inline: 5vw; }
+    .exp-card { flex-basis: 84vw; padding: 36px; }
+    .exp-info h3 { font-size: 2.2rem; }
+}
+
+/* ==========================================================================
+   CELULAR
+   ========================================================================== */
+@media screen and (max-width: 768px) {
+    .scroll-indicator { display: none; }
+    .hero { min-height: 0; padding-bottom: 60px; }
+    .hero-container { margin-bottom: 20px; }
+
+    /* Carrosséis: um card por vez, com o próximo aparecendo na borda */
+    .projects-grid, .exp-cards-container {
+        display: flex; flex-direction: row; gap: 14px;
+        margin-inline: -5vw; padding: 12px 8vw 34px;
+        overflow-x: auto; overscroll-behavior-x: contain;
+        scroll-snap-type: x mandatory; scrollbar-width: none;
+    }
+    .projects-grid::-webkit-scrollbar, .exp-cards-container::-webkit-scrollbar { display: none; }
+    .project-card, .exp-card { flex: 0 0 84vw; scroll-snap-align: center; scroll-snap-stop: always; }
+    .exp-cards-container { margin-top: 10px; align-items: stretch; }
+    .exp-card { display: flex; flex-direction: column; }
+    .exp-main { flex: 1; justify-content: flex-start; }
+    .exp-info { flex: none; }
+    .exp-image { margin-block: auto; padding-bottom: 14px; }
+    .project-thumb { height: 52vw; }
+    .projects-more-wrap { margin-top: 26px; }
+
+    .guia { display: flex; }
+    .seta { display: none; }
+
+    /* Filtros em uma linha só, que rola */
+    .project-filters { flex-wrap: nowrap; justify-content: flex-start; gap: 8px; margin-inline: -5vw; padding-inline: 5vw; margin-bottom: 14px; overflow-x: auto; scrollbar-width: none; }
+    .project-filters::-webkit-scrollbar { display: none; }
+    .filter-btn { flex: none; min-height: 44px; }
+
+    /* Resposta ao toque */
+    .project-card, .edu-card { transition: transform 0.5s var(--mola); -webkit-tap-highlight-color: transparent; }
+    .project-card:active { transform: scale(0.97); transition-duration: 0.12s; }
+
+    /* Menu de baixo: onde a pessoa está */
+    .nav-item { position: relative; padding: 8px 0; -webkit-tap-highlight-color: transparent; }
+    .nav-item.atual { color: var(--neon-green); }
+    .nav-item::after { content: ""; position: absolute; left: 50%; bottom: 0; width: 16px; height: 3px; margin-left: -8px; border-radius: 3px; background: var(--neon-green); scale: 0 1; transition: scale 0.5s var(--suave); }
+    .nav-item.atual::after { scale: 1 1; }
+    .mobile-pill-nav { padding-block: 6px; background: rgba(28, 28, 28, 0.88); }
+
+    .mobile-lang-pill { transition: transform 0.5s var(--suave), opacity 0.3s ease, visibility 0.3s; }
+    .mobile-lang-pill.some { transform: translate(-50%, -90px); opacity: 0; visibility: hidden; }
+
+    /* Convite: último cartão do carrossel */
+    .convite {
+        flex: 0 0 84vw; scroll-snap-align: center; display: flex; flex-direction: column; justify-content: flex-end; gap: 6px;
+        padding: 28px; border-radius: 16px; background: var(--neon-green); color: #000; text-decoration: none;
+    }
+    .convite strong { font-family: var(--font-display); font-size: 2rem; line-height: 1.05; letter-spacing: -1px; }
+    .convite span { font-weight: 500; }
+    .convite i { font-style: normal; font-size: 2rem; line-height: 1; margin-top: 14px; }
+
+    .education { padding-block: 48px; margin-inline: 3%; }
+    .edu-title { margin-bottom: 26px; }
+    .edu-logo { flex-basis: 36%; padding: 14px; }
+    .edu-icone img { max-width: 62px; }
+    .edu-info { padding: 14px 10px 14px 18px; }
+    .edu-info h3 { font-size: 1.08rem; }
+    .edu-ok { margin-top: 12px; }
+    .edu-destaque .edu-logo { flex-basis: 130px; }
+    .edu-destaque .edu-logo img { max-width: 210px; }
+    .edu-destaque h3 { font-size: 1.6rem; }
+    .edu-destaque .edu-info { padding: 20px 12px 14px; }
+
+    /* Skills: grade de ícones, tudo em cerca de uma tela */
+    .skills-header-wrapper { margin-bottom: 24px; }
+    .skills-grid-container { row-gap: 12px; }
+    .skills-grid-container > * { padding: 16px 10px 18px; border-radius: 22px; background: rgba(20, 20, 20, 0.55); border: 1px solid var(--border-dark); }
+    .category-title { margin: 0 8px 14px; font-size: 1.05rem; letter-spacing: -0.2px; text-align: left; }
+    .skills-list { grid-template-columns: repeat(4, 1fr); gap: 4px; }
+    .skill-item { align-items: center; gap: 8px; }
+    .skill-name { flex: 1; flex-direction: column; justify-content: flex-start; gap: 8px; font-size: 0.75rem; line-height: 1.2; text-align: center; }
+    .skill-icon-svg { width: 54px; height: 54px; padding: 12px; border-radius: 16px; background: #262626; }
+    .skill-item .bar-container { width: 46px; gap: 3px; }
+    .skill-item .bar-block { height: 4px; }
+
+    /* Projeto aberto: folha que sobe */
+    .modal { align-items: flex-end; }
+    .modal-content {
+        width: 100%; max-width: none; margin: 0; max-height: 92svh; border-radius: 24px 24px 0 0;
+        transform: translateY(100%); transition: transform 0.55s var(--suave); overscroll-behavior: contain;
+    }
+    .modal-content::before {
+        content: ""; position: sticky; top: 8px; z-index: 101; display: block; width: 40px; height: 5px;
+        margin: 0 auto -5px; border-radius: 5px; background: rgba(140, 140, 140, 0.85);
+    }
+    .modal-main-media img, .modal-main-media video { max-height: 56svh; }
+    .close-modal { width: 44px; height: 44px; }
+    .modal-body { padding-bottom: calc(24px + env(safe-area-inset-bottom)); }
+}

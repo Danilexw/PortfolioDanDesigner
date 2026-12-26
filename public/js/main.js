@@ -56,7 +56,7 @@ if (cursorGlow && hasFinePointer && !prefersReducedMotion) {
 
 // ================= FILTRO DE PROJETOS =================
 const filterBtns = document.querySelectorAll('.filter-btn');
-const projectCards = document.querySelectorAll('.project-card');
+const projectCards = document.querySelectorAll('.project-card:not([data-oculto])');
 const moreBtn = document.getElementById('projectsMore');
 
 // Em "Todos", mostra só os primeiros cards até a pessoa pedir o resto.
@@ -353,6 +353,7 @@ const setLanguage = (lang) => {
     closeModalBtn.setAttribute('aria-label', isEn ? 'Close' : 'Fechar');
 
     storage.set('siteLanguage', lang);
+    document.dispatchEvent(new Event('idioma')); // motion.js refaz o texto palavra por palavra
 };
 
 setLanguage(storage.get('siteLanguage') || 'pt');

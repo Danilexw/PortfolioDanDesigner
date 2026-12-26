@@ -790,6 +790,7 @@ main, nav {
 }
 
 /* Cards escondidos pelo filtro */
+.exp-card[hidden],
 .project-card[hidden] {
     display: none;
 }
