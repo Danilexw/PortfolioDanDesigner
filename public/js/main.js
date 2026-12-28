@@ -143,6 +143,9 @@ const renderMedia = (media, autoplay) => {
     modalCaption.hidden = !media.caption;
     // Pranchas com legenda são todas horizontais: ocupam a largura toda, sem faixas nas laterais
     modalMainMedia.classList.toggle('largura-total', !!media.caption);
+    // Vídeo vertical: a própria capa, desfocada, preenche as laterais no lugar do preto
+    modalMainMedia.classList.toggle('com-fundo', media.video && !!media.poster);
+    modalMainMedia.style.setProperty('--capa', media.video && media.poster ? `url("${media.poster}")` : 'none');
 
     if (media.video) {
         const video = document.createElement('video');

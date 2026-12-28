@@ -315,6 +315,7 @@
     // ---------- Movimento ligado à rolagem ----------
     const hero = $('.hero');
     const heroCx = $('.hero-container');
+    const empilhado = matchMedia('(max-width: 1024px)');
     const texto = $('.about-text');
     const edu = $('.education');
     const fotos = $$('.exp-image img');
@@ -325,7 +326,10 @@
         const vh = innerHeight;
         pintaNav();
 
-        if (scrollY < hero.offsetHeight) {
+        // Topo empilhado (celular e tablet): as artes ficam embaixo, então não some ao rolar
+        if (empilhado.matches) {
+            heroCx.style.scale = heroCx.style.translate = heroCx.style.opacity = '';
+        } else if (scrollY < hero.offsetHeight) {
             const p = limita(scrollY / (hero.offsetHeight * 0.85));
             heroCx.style.scale = 1 - p * 0.12;
             heroCx.style.translate = `0 ${p * 70}px`;

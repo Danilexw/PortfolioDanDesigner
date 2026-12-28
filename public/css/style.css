@@ -1464,6 +1464,26 @@ main, nav {
     background-color: #000;
 }
 
+/* Laterais do vídeo vertical: a capa ampliada e desfocada, sem faixa preta */
+.modal-main-media.com-fundo {
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+}
+
+.modal-main-media.com-fundo::before {
+    content: '';
+    position: absolute;
+    inset: -40px;
+    z-index: -1;
+    background: var(--capa) center / cover;
+    filter: blur(26px) saturate(1.15);
+}
+
+.modal-main-media.com-fundo video {
+    background-color: transparent;
+}
+
 /* Prancha horizontal: borda a borda, sem faixa cinza dos lados */
 .modal-main-media.largura-total img,
 .modal-main-media.largura-total video {

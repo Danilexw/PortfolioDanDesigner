@@ -11,12 +11,13 @@
     if (matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) return;
 
     // Peças que se revezam em cada face, depois da que já está no HTML.
-    // [arquivo em /img/capas/topo, pasta do projeto que abre no clique, 'video' ou 'desliza']
+    // [arquivo em /img/capas/topo, pasta do projeto que abre no clique, 'video', 'desliza' ou 'motion']
     // 'desliza': arte mais larga que a face, passeia de um lado ao outro para aparecer inteira
+    // 'motion': vídeo que também desliza, para o texto do motion não ficar cortado
     const PECAS = [
-        [['natal-joias', 'adriana', 'video'], ['atta', 'reels', 'video'], ['juliana', 'juliana', 'video'], ['bate-bola', 'reels', 'video'], ['presentes', 'adriana', 'video'], ['medico', 'medico', 'video'], ['look', 'reels', 'video'], ['adriana', 'adriana', 'video'], ['gabriel', 'reels', 'video'], ['lounge', 'lounge', 'video'], ['sergio', 'sergio', 'video']],
-        [['historia-carnaval', 'galaxia', 'desliza'], ['lounge-tbt', 'social', 'desliza'], ['fidelis', 'social', 'desliza'], ['paroquia', 'paroquia', 'desliza'], ['verao071', 'social', 'desliza'], ['duo', 'social', 'desliza'], ['fazae', 'fazae'], ['galaxia-natal', 'social', 'desliza'], ['caio', 'caiotips', 'desliza']],
-        [['gps', 'gps', 'video'], ['ps5', 'ps5', 'desliza'], ['nescau', 'nescau', 'video'], ['sala', '3d', 'desliza'], ['cd', '3d', 'desliza']],
+        [['natal-joias', 'adriana', 'video'], ['atta', 'reels', 'video'], ['juliana', 'juliana', 'video'], ['m-play', 'anim', 'motion'], ['bate-bola', 'reels', 'video'], ['presentes', 'adriana', 'video'], ['medico', 'medico', 'video'], ['m-volume', 'anim', 'motion'], ['look', 'reels', 'video'], ['adriana', 'adriana', 'video'], ['gabriel', 'reels', 'video'], ['sergio', 'sergio', 'video']],
+        [['m-petiscos', 'lounge', 'motion'], ['point-bebidas', 'social', 'desliza'], ['historia-carnaval', 'galaxia', 'desliza'], ['m-trio', 'gps', 'motion'], ['big-baile', 'gps', 'desliza'], ['m-heineken', 'lounge', 'motion'], ['afterzinho-27', 'social', 'desliza'], ['paroquia', 'paroquia', 'desliza'], ['point-burger', 'social', 'desliza'], ['m-marca', 'lounge', 'motion'], ['pago-trap', 'gps', 'desliza'], ['rainha-promo', 'social', 'desliza'], ['lounge-tbt', 'social', 'desliza'], ['fidelis', 'social', 'desliza'], ['verao071', 'social', 'desliza'], ['duo', 'social', 'desliza'], ['fazae', 'fazae'], ['galaxia-natal', 'social', 'desliza'], ['caio', 'caiotips', 'desliza']],
+        [['gps', 'gps', 'video'], ['m-emojis', 'gps', 'motion'], ['m-ps5', 'ps5', 'motion'], ['nescau', 'nescau', 'video'], ['m-sala', '3d', 'motion'], ['m-cd', '3d', 'motion']],
         [['lucia', 'ilustracoes'], ['james', 'concept'], ['shelby', 'ilustracoes'], ['biker', 'ilustracoes']]
     ];
     const RITMO = 1500; // troca uma face por vez; cada peça fica 4 x isso na tela
@@ -51,12 +52,12 @@
             p.className = 'peca';
             p.dataset.abre = pasta;
             p.style.setProperty('--pos', '50%');
-            if (tipo === 'desliza') p.classList.add('desliza');
+            if (tipo === 'desliza' || tipo === 'motion') p.classList.add('desliza');
             const img = new Image();
             img.alt = '';
             img.src = `/img/capas/topo/${arq}.webp`;
             p.append(img);
-            if (tipo === 'video') {
+            if (tipo === 'video' || tipo === 'motion') {
                 const v = document.createElement('video');
                 v.muted = v.loop = v.playsInline = true;
                 v.dataset.src = `/img/capas/topo/${arq}.mp4`;
