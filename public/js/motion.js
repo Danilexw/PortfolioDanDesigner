@@ -288,7 +288,6 @@
         { opacity: 0, transform: 'translateY(30px)', filter: 'blur(12px)' },
         { opacity: 1, transform: 'none', filter: 'blur(0)' }
     ], { duration: 1200, delay: 120 + i * 130, easing: SUAVE, fill: 'backwards' }));
-    $('.avatar-img').animate([{ transform: 'scale(0.86)' }, { transform: 'none' }], { duration: 1500, easing: SUAVE });
 
     // ---------- Texto que acende palavra por palavra ----------
     let palavras = [];
@@ -316,7 +315,6 @@
     // ---------- Movimento ligado à rolagem ----------
     const hero = $('.hero');
     const heroCx = $('.hero-container');
-    const seta = $('.scroll-indicator');
     const texto = $('.about-text');
     const edu = $('.education');
     const fotos = $$('.exp-image img');
@@ -332,7 +330,6 @@
             heroCx.style.scale = 1 - p * 0.12;
             heroCx.style.translate = `0 ${p * 70}px`;
             heroCx.style.opacity = 1 - p;
-            seta.style.opacity = limita(1 - p * 5);
         }
 
         const t = texto.getBoundingClientRect();

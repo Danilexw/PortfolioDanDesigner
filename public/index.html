@@ -73,17 +73,15 @@
     <!-- Fontes: Inter e Space Grotesk -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Space+Grotesk:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Anybody:wdth,wght@75..150,500..900&family=Instrument+Sans:wght@500;600&family=Inter:wght@300;400;500;600&family=Space+Grotesk:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
     <link rel="stylesheet" href="/css/style.css">
     <link rel="stylesheet" href="/css/motion.css">
+    <link rel="stylesheet" href="/css/hero.css">
 
     <!-- Ícone da aba do navegador (Favicon) -->
     <link rel="icon" type="image/png" href="/img/favicon.png">
     <link rel="apple-touch-icon" href="/img/favicon.png">
-
-    <!-- A foto do topo aparece primeiro: pede pro navegador baixar com prioridade -->
-    <link rel="preload" as="image" href="/img/minhafoto.webp" type="image/webp">
 </head>
 <body>
 
@@ -114,6 +112,7 @@
                 </label>
                 <img src="https://flagcdn.com/us.svg" alt="" class="flag lang-en" width="24" height="18">
             </div>
+            <a href="https://wa.me/5571994124971?text=Ol%C3%A1%2C%20vi%20seu%20portf%C3%B3lio%20e%20gostaria%20de%20conversar%20sobre%20um%20projeto!" class="nav-wa" target="_blank" rel="noopener">WhatsApp</a>
         </div>
     </nav>
 
@@ -155,54 +154,35 @@
 
     <main>
         <!-- ================= HERO SECTION ================= -->
-        <section id="home" class="hero section-spacing reveal">
-            <!-- Grafismos Decorativos de Fundo -->
-            <div class="hero-decor-dots" aria-hidden="true"></div>
-            <div class="hero-decor-lines" aria-hidden="true"></div>
-
+        <section id="home" class="hero reveal">
             <div class="hero-container">
-                <!-- Lado Esquerdo (Avatar) -->
-                <div class="hero-avatar-box">
-                    <img src="/img/minhafoto.webp" alt="Foto de Danilo Pereira" class="avatar-img" width="572" height="859" fetchpriority="high">
-                    <!-- Efeito de Ondas Sonoras / Frequência -->
-                    <div class="waveform-container" aria-hidden="true">
-                        <div class="wave-ring"></div>
-                        <div class="wave-ring"></div>
-                        <div class="wave-ring"></div>
-                        <div class="wave-ring"></div>
-                    </div>
-                </div>
-
-                <!-- Lado Direito (Textos) -->
                 <div class="hero-content">
-                    <h1 class="hero-title translate" data-pt="Bem-vindo!<br>Eu sou <span>Danilo</span>" data-en="Welcome!<br>I'm <span>Danilo</span>">Bem-vindo!<br>Eu sou <span>Danilo</span></h1>
-                    <p class="hero-desc translate" data-pt="Designer e editor de vídeo em Salvador, Bahia. Crio marcas, sites, motion, 3D e vídeos para redes sociais, do conceito ao arquivo final." data-en="Designer and video editor based in Salvador, Brazil. I create brands, websites, motion, 3D and social media videos, from concept to final file.">Designer e editor de vídeo em Salvador, Bahia. Crio marcas, sites, motion, 3D e vídeos para redes sociais, do conceito ao arquivo final.</p>
+                    <h1 class="hero-title translate" data-pt="Designer e editor de vídeo em Salvador" data-en="Designer and video editor in Salvador, Brazil">Designer e editor de vídeo em Salvador</h1>
+                    <p class="hero-desc translate" data-pt="Sou o Danilo. Crio marcas, sites, motion, 3D e vídeos para redes sociais, do conceito ao arquivo final." data-en="I'm Danilo. I create brands, websites, motion, 3D and social media videos, from concept to final file.">Sou o Danilo. Crio marcas, sites, motion, 3D e vídeos para redes sociais, do conceito ao arquivo final.</p>
                     <div class="hero-buttons">
-                        <a href="#projetos" class="btn btn-solid-green">
-                            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                                <path d="M4 20h16a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.93a2 2 0 0 1-1.66-.9l-.82-1.2A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13c0 1.1.9 2 2 2Z"/>
-                            </svg>
-                            <span class="translate" data-pt="Ver Projetos" data-en="View Projects">Ver Projetos</span>
-                        </a>
-                        <a href="#contato" class="btn btn-outline">
-                            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                                <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
-                                <line x1="9" x2="15" y1="10" y2="10"/>
-                                <line x1="9" x2="15" y1="14" y2="14"/>
-                            </svg>
-                            <span class="translate" data-pt="Contato" data-en="Contact">Contato</span>
-                        </a>
+                        <a href="#projetos" class="btn hero-cheio translate" data-pt="Ver projetos" data-en="See my work">Ver projetos</a>
+                        <a href="https://wa.me/5571994124971?text=Ol%C3%A1%2C%20vi%20seu%20portf%C3%B3lio%20e%20gostaria%20de%20conversar%20sobre%20um%20projeto!" class="btn hero-vazado translate" target="_blank" rel="noopener" data-pt="Falar no WhatsApp" data-en="Message me on WhatsApp">Falar no WhatsApp</a>
                     </div>
                 </div>
+                <div class="faces">
+                <a class="face" href="#projetos" data-abre="priscilla" style="--i:0;--pos:50%" aria-label="Natal Priscilla Diniz">
+                    <span class="face-corte"><img src="/img/capas/priscilla.webp" alt="" fetchpriority="high"><video muted loop playsinline preload="none" data-src="/img/capas/priscilla.mp4" aria-hidden="true"></video></span>
+                    <span class="translate face-nome" data-pt="Vídeo" data-en="Video">Vídeo</span>
+                </a>
+                <a class="face" href="#projetos" data-abre="afro" data-desliza style="--i:1;--pos:0%" aria-label="Afro Galáxia">
+                    <span class="face-corte"><img src="/img/capas/hero-afro-2.webp" alt="" fetchpriority="high"></span>
+                    <span class="translate face-nome" data-pt="Design" data-en="Design">Design</span>
+                </a>
+                <a class="face" href="#projetos" data-abre="3d" data-desliza style="--i:2;--pos:0%" aria-label="Renders 3D">
+                    <span class="face-corte"><img src="/img/capas/hero-amp.webp" alt="" fetchpriority="high"></span>
+                    <span class="translate face-nome" data-pt="3D" data-en="3D">3D</span>
+                </a>
+                <a class="face" href="#projetos" data-abre="concept" style="--i:3;--pos:50%" aria-label="Concept Art">
+                    <span class="face-corte"><img src="/img/capas/hero-anao.webp" alt="" fetchpriority="high"></span>
+                    <span class="translate face-nome" data-pt="Ilustração" data-en="Illustration">Ilustração</span>
+                </a>
             </div>
-
-            <!-- Indicador de Scroll -->
-            <a href="#sobre" class="scroll-indicator">
-                <span class="scroll-text translate" data-pt="Role para explorar" data-en="Scroll to explore">Role para explorar</span>
-                <svg class="scroll-arrow" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                    <path d="M12 5v14M19 12l-7 7-7-7"/>
-                </svg>
-            </a>
+            </div>
         </section>
 
         <!-- ================= SOBRE ================= -->
@@ -502,6 +482,7 @@
                 <button type="button" class="filter-btn translate" aria-pressed="false" data-filter="design" data-pt="Design" data-en="Design">Design</button>
                 <button type="button" class="filter-btn translate" aria-pressed="false" data-filter="dev" data-pt="Desenvolvimento" data-en="Development">Desenvolvimento</button>
                 <button type="button" class="filter-btn translate" aria-pressed="false" data-filter="video" data-pt="Edição de Vídeo" data-en="Video Editing">Edição de Vídeo</button>
+                <button type="button" class="filter-btn translate" aria-pressed="false" data-filter="motion" data-pt="Motion" data-en="Motion">Motion</button>
             </div>
 
             <!-- Grid de Projetos -->
@@ -513,20 +494,64 @@
                      data-modal-title-en="Afro Galáxia"
                      data-modal-cat="BRANDING"
                      data-modal-cat-en="BRANDING"
-                     data-modal-tech="Photoshop | Illustrator"
+                     data-modal-tech="Photoshop | Illustrator | After Effects"
                      data-modal-link="https://www.instagram.com/afrogalaxia/"
                      data-modal-link-pt="Ver no Instagram" data-modal-link-en="See on Instagram"
-                     data-modal-gallery="/img/afro/save-the-date.webp | /img/afro/save-the-date-sm.webp, /img/afro/comunicacao.webp | /img/afro/comunicacao-sm.webp, /img/afro/posts.webp | /img/afro/posts-sm.webp, /img/afro/identidade.webp | /img/afro/identidade-sm.webp, /img/afro/manual.webp | /img/afro/manual-sm.webp"
-                     data-modal-desc="Identidade visual completa de um evento sobre comunicação e identidade negra, da qual fui o principal responsável. Entreguei logotipo, manual de marca, padrões inspirados em estampas africanas e as peças de divulgação para redes sociais."
-                     data-modal-desc-en="Complete visual identity for an event on communication and Black identity, which I led. I delivered the logo, brand manual, patterns inspired by African prints and the social media promotion pieces.">
+                     data-modal-gallery="/img/afro/id-painel.webp | /img/afro/id-painel-sm.webp, /img/afro/id-conceito.webp | /img/afro/id-conceito-sm.webp, /img/afro/id-construcao.webp | /img/afro/id-construcao-sm.webp, /img/afro/id-simbolo.webp | /img/afro/id-simbolo-sm.webp, /img/afro/id-motion.mp4 | /img/afro/id-motion-sm.webp | /img/afro/id-motion.webp, /img/afro/id-versoes.webp | /img/afro/id-versoes-sm.webp, /img/afro/id-paleta.webp | /img/afro/id-paleta-sm.webp, /img/afro/id-tipografia.webp | /img/afro/id-tipografia-sm.webp, /img/afro/id-padrao.webp | /img/afro/id-padrao-sm.webp, /img/afro/id-elementos.webp | /img/afro/id-elementos-sm.webp, /img/afro/id-manual.webp | /img/afro/id-manual-sm.webp, /img/afro/save-the-date-2.webp | /img/afro/save-the-date-2-sm.webp, /img/afro/id-feed.webp | /img/afro/id-feed-sm.webp, /img/afro/tiago-banha.webp | /img/afro/tiago-banha-sm.webp, /img/afro/larissa-rodrigues.webp | /img/afro/larissa-rodrigues-sm.webp, /img/afro/vem-conhecer.webp | /img/afro/vem-conhecer-sm.webp"
+                     data-modal-captions="A marca inteira em um só painel: logotipo, símbolo, cores, letras e grafismos. | O ponto de partida: dois símbolos ancestrais, o atabaque e o Sankofa, o pássaro que olha para o passado para construir o futuro. | Do texto ao logotipo: letras em Remah Pro, encaixe das palavras em curva e versão final, com cortes e o Sankofa dentro do O. | O O do logotipo vira símbolo e funciona sozinho, como no avatar do perfil. | A assinatura animada: o símbolo recebe a coroa e abre o logotipo. | Logotipo e símbolo testados sobre as cores da marca. | Paleta terrosa com amarelo, laranja e azul para dar energia às peças. | Naughty Monster nos títulos, Remah Pro em momentos pontuais e SF Pro Display nos textos. | Padrão geométrico inspirado em estampas africanas, com uma versão para cada cor. | Formas de apoio: sóis, flores e geometrias que montam cada peça. | Tudo documentado no manual de marca. | A identidade em uso: os cartazes do save the date. | A identidade em uso: o feed de divulgação do evento."
+                     data-modal-captions-en="The whole brand on one board: logo, symbol, colors, type and graphics. | The starting point: two ancestral symbols, the atabaque drum and the Sankofa, the bird that looks to the past to build the future. | From type to logo: letters in Remah Pro, words locked into a curve, and the final version, with cuts and the Sankofa inside the O. | The O becomes a standalone symbol, as in the profile avatar. | The animated signature: the symbol gets its crown and opens into the logo. | Logo and symbol tested on the brand colors. | An earthy palette, with yellow, orange and blue bringing energy to the pieces. | Naughty Monster for headlines, Remah Pro for special moments and SF Pro Display for body text. | Geometric pattern inspired by African prints, with one version for each color. | Supporting shapes: suns, flowers and geometric forms that build each piece. | Everything documented in the brand manual. | The identity in use: the save the date posters. | The identity in use: the event’s Instagram feed."
+                     data-modal-desc="Identidade visual completa de um evento sobre comunicação e identidade negra, da qual fui o principal responsável. O logotipo une letras customizadas a dois símbolos ancestrais, o atabaque e o Sankofa. Dele nasceram o símbolo, a paleta, o padrão gráfico, a assinatura animada, o manual de marca e as peças de divulgação."
+                     data-modal-desc-en="Complete visual identity for an event on communication and Black identity, which I led. The logo joins custom lettering with two ancestral symbols, the atabaque drum and the Sankofa. From it came the symbol, palette, graphic pattern, animated signature, brand manual and promotional pieces.">
 
                     <div class="project-thumb">
-                        <img src="/img/afro/capa.webp" alt="" width="900" height="506" loading="lazy" decoding="async">
+                        <img src="/img/afro/capa-feed.webp" alt="" width="1000" height="625" loading="lazy" decoding="async">
                     </div>
                     <div class="project-info">
                         <span class="proj-cat">BRANDING</span>
                         <h4>Afro Galáxia</h4>
-                        <span class="proj-techs">Photoshop | Illustrator</span>
+                        <span class="proj-techs">Photoshop | Illustrator | After Effects</span>
+                    </div>
+                </div>
+
+                <!-- Portal GPS -->
+                <div class="project-card" role="button" tabindex="0" aria-haspopup="dialog" data-category="motion"
+                     data-modal-title="Portal GPS"
+                     data-modal-title-en="Portal GPS"
+                     data-modal-cat="MOTION E 3D"
+                     data-modal-cat-en="MOTION &amp; 3D"
+                     data-modal-tech="Blender | After Effects"
+                     data-modal-gallery="/img/gps/carnaval.mp4 | /img/gps/carnaval-sm.webp | /img/gps/carnaval.webp, /img/gps/logo.mp4 | /img/gps/logo-sm.webp | /img/gps/logo.webp"
+                     data-modal-desc="Vinheta de Carnaval 2027 em 3D, com a marca montada como carro alegórico: penas, lantejoulas e pandeiro. E a assinatura animada, em que emojis caem sobre as letras e o símbolo suga tudo de volta."
+                     data-modal-desc-en="3D Carnival 2027 ident, with the logo built like a parade float: feathers, sequins and a tambourine. Plus the animated signature, where emojis fall onto the letters and the symbol pulls everything back in.">
+
+                    <div class="project-thumb">
+                        <img src="/img/gps/capa.webp" alt="" width="1200" height="774" loading="lazy" decoding="async">
+                    </div>
+                    <div class="project-info">
+                        <span class="proj-cat translate" data-pt="MOTION E 3D" data-en="MOTION &amp; 3D">MOTION E 3D</span>
+                        <h4 class="translate" data-pt="Portal GPS" data-en="Portal GPS">Portal GPS</h4>
+                        <span class="proj-techs">Blender | After Effects</span>
+                    </div>
+                </div>
+
+                <!-- Eventos -->
+                <div class="project-card" role="button" tabindex="0" aria-haspopup="dialog" data-category="video"
+                     data-modal-title="Aftermovies e eventos"
+                     data-modal-title-en="Aftermovies and events"
+                     data-modal-cat="EDIÇÃO DE VÍDEO"
+                     data-modal-cat-en="VIDEO EDITING"
+                     data-modal-tech="Premiere Pro | After Effects"
+                     data-modal-gallery="/img/eventos/aftermovie-dj.mp4 | /img/eventos/aftermovie-dj-sm.webp | /img/eventos/aftermovie-dj.webp, /img/eventos/casamento.mp4 | /img/eventos/casamento-sm.webp | /img/eventos/casamento.webp, /img/eventos/runt.mp4 | /img/eventos/runt-sm.webp | /img/eventos/runt.webp, /img/eventos/natal-doces.mp4 | /img/eventos/natal-doces-sm.webp | /img/eventos/natal-doces.webp"
+                     data-modal-desc="Festa com DJ, casamento, corrida e Natal das crianças. Cada corte acompanha a música, e a cor muda com o clima de cada momento."
+                     data-modal-desc-en="A DJ party, a wedding, a running event and a children&#x27;s Christmas. Every cut follows the music, and the color shifts with the mood of each moment.">
+
+                    <div class="project-thumb">
+                        <img src="/img/eventos/capa.webp" alt="" width="1200" height="774" loading="lazy" decoding="async">
+                    </div>
+                    <div class="project-info">
+                        <span class="proj-cat translate" data-pt="EDIÇÃO DE VÍDEO" data-en="VIDEO EDITING">EDIÇÃO DE VÍDEO</span>
+                        <h4 class="translate" data-pt="Aftermovies e eventos" data-en="Aftermovies and events">Aftermovies e eventos</h4>
+                        <span class="proj-techs">Premiere Pro | After Effects</span>
                     </div>
                 </div>
 
@@ -553,16 +578,37 @@
                     </div>
                 </div>
 
-                <!-- Bate-bola Adriana Mota -->
+                <!-- Lounge do Japa -->
+                <div class="project-card" role="button" tabindex="0" aria-haspopup="dialog" data-category="motion"
+                     data-modal-title="Lounge do Japa"
+                     data-modal-title-en="Lounge do Japa"
+                     data-modal-cat="MOTION"
+                     data-modal-cat-en="MOTION"
+                     data-modal-tech="After Effects | Illustrator | Photoshop"
+                     data-modal-gallery="/img/lounge/marca.mp4 | /img/lounge/marca-sm.webp | /img/lounge/marca.webp, /img/lounge/petiscos.mp4 | /img/lounge/petiscos-sm.webp | /img/lounge/petiscos.webp, /img/lounge/verao-071.mp4 | /img/lounge/verao-071-sm.webp | /img/lounge/verao-071.webp, /img/lounge/heineken.mp4 | /img/lounge/heineken-sm.webp | /img/lounge/heineken.webp, /img/lounge/agenda.mp4 | /img/lounge/agenda-sm.webp | /img/lounge/agenda.webp"
+                     data-modal-desc="Motions para um bar em Salvador: a marca acendendo como letreiro de neon e as peças de promoção e agenda para stories."
+                     data-modal-desc-en="Motion pieces for a bar in Salvador: the logo lighting up as a neon sign, plus promo and weekly schedule stories.">
+
+                    <div class="project-thumb">
+                        <img src="/img/lounge/capa.webp" alt="" width="1200" height="774" loading="lazy" decoding="async">
+                    </div>
+                    <div class="project-info">
+                        <span class="proj-cat translate" data-pt="MOTION" data-en="MOTION">MOTION</span>
+                        <h4 class="translate" data-pt="Lounge do Japa" data-en="Lounge do Japa">Lounge do Japa</h4>
+                        <span class="proj-techs">After Effects | Illustrator | Photoshop</span>
+                    </div>
+                </div>
+
+                <!-- Adriana Mota Joalheria -->
                 <div class="project-card" role="button" tabindex="0" aria-haspopup="dialog" data-category="video"
-                     data-modal-title="Bate-bola Adriana Mota"
-                     data-modal-title-en="Adriana Mota Q&amp;A"
+                     data-modal-title="Adriana Mota Joalheria"
+                     data-modal-title-en="Adriana Mota Jewelry"
                      data-modal-cat="EDIÇÃO DE VÍDEO"
                      data-modal-cat-en="VIDEO EDITING"
                      data-modal-tech="Premiere Pro | After Effects"
-                     data-modal-gallery="/img/adriana/bate-bola.mp4 | /img/adriana/bate-bola-sm.webp | /img/adriana/bate-bola.webp"
-                     data-modal-desc="Reels de perguntas e respostas entre mãe e filha para a joalheria. Cards na identidade da marca separam cada pergunta e mantêm a conversa leve e sofisticada."
-                     data-modal-desc-en="Mother-and-daughter Q&amp;A Reels for the jewelry store. Cards in the brand identity separate each question and keep the conversation light and sophisticated.">
+                     data-modal-gallery="/img/adriana/bate-bola.mp4 | /img/adriana/bate-bola-sm.webp | /img/adriana/bate-bola.webp, /img/adriana/natal-joias.mp4 | /img/adriana/natal-joias-sm.webp | /img/adriana/natal-joias.webp, /img/adriana/presentes-500.mp4 | /img/adriana/presentes-500-sm.webp | /img/adriana/presentes-500.webp, /img/adriana/natal-magia.mp4 | /img/adriana/natal-magia-sm.webp | /img/adriana/natal-magia.webp, /img/adriana/natal-evento.mp4 | /img/adriana/natal-evento-sm.webp | /img/adriana/natal-evento.webp"
+                     data-modal-desc="Vídeos de fim de ano para a joalheria: bate-bola entre mãe e filha, mensagem de Natal, presentes de até R$ 500 e a cobertura do evento na loja. Legendas e cards acompanham o tom sofisticado da marca."
+                     data-modal-desc-en="Holiday videos for the jewelry store: a mother-and-daughter Q&amp;A, a Christmas message, gifts up to R$ 500 and coverage of the in-store event. Captions and cards follow the brand&#x27;s sophisticated tone.">
 
                     <div class="project-thumb">
                         <video class="thumb-video" autoplay muted loop playsinline preload="none" poster="/img/adriana/capa.webp" aria-hidden="true">
@@ -571,31 +617,8 @@
                     </div>
                     <div class="project-info">
                         <span class="proj-cat translate" data-pt="EDIÇÃO DE VÍDEO" data-en="VIDEO EDITING">EDIÇÃO DE VÍDEO</span>
-                        <h4 class="translate" data-pt="Bate-bola Adriana Mota" data-en="Adriana Mota Q&amp;A">Bate-bola Adriana Mota</h4>
+                        <h4 class="translate" data-pt="Adriana Mota Joalheria" data-en="Adriana Mota Jewelry">Adriana Mota Joalheria</h4>
                         <span class="proj-techs">Premiere Pro | After Effects</span>
-                    </div>
-                </div>
-
-                <!-- Conteúdo Médico -->
-                <div class="project-card" role="button" tabindex="0" aria-haspopup="dialog" data-category="video"
-                     data-modal-title="Conteúdo Médico"
-                     data-modal-title-en="Medical Content"
-                     data-modal-cat="EDIÇÃO DE VÍDEO"
-                     data-modal-cat-en="VIDEO EDITING"
-                     data-modal-tech="Premiere Pro | Caption PRO"
-                     data-modal-gallery="/img/medico/coffee.mp4 | /img/medico/coffee-sm.webp | /img/medico/coffee.webp, /img/medico/wpath.mp4 | /img/medico/wpath-sm.webp | /img/medico/wpath.webp"
-                     data-modal-desc="Vídeos que explicam temas técnicos, como suplementação e atualizações científicas, de um jeito fácil de acompanhar. A palavra-chave ganha destaque na legenda e as imagens de apoio ilustram a fala."
-                     data-modal-desc-en="Videos that explain technical topics, such as supplementation and scientific updates, in an easy-to-follow way. Captions highlight the key word and B-roll illustrates what is being said.">
-
-                    <div class="project-thumb">
-                        <video class="thumb-video" autoplay muted loop playsinline preload="none" poster="/img/medico/capa.webp" aria-hidden="true">
-                            <source src="/img/medico/capa.mp4" type="video/mp4">
-                        </video>
-                    </div>
-                    <div class="project-info">
-                        <span class="proj-cat translate" data-pt="EDIÇÃO DE VÍDEO" data-en="VIDEO EDITING">EDIÇÃO DE VÍDEO</span>
-                        <h4 class="translate" data-pt="Conteúdo Médico" data-en="Medical Content">Conteúdo Médico</h4>
-                        <span class="proj-techs">Premiere Pro | Caption PRO</span>
                     </div>
                 </div>
 
@@ -606,9 +629,9 @@
                      data-modal-cat="EDIÇÃO DE VÍDEO"
                      data-modal-cat-en="VIDEO EDITING"
                      data-modal-tech="Premiere Pro | Caption PRO"
-                     data-modal-gallery="/img/reels/gabriel-feed.mp4 | /img/reels/gabriel-feed-sm.webp | /img/reels/gabriel-feed.webp, /img/reels/gabriel-story.mp4 | /img/reels/gabriel-story-sm.webp | /img/reels/gabriel-story.webp, /img/reels/look.mp4 | /img/reels/look-sm.webp | /img/reels/look.webp, /img/reels/tecnologia.mp4 | /img/reels/tecnologia-sm.webp | /img/reels/tecnologia.webp"
-                     data-modal-desc="Reels e Stories para perfis de saúde, moda e tecnologia. Legendas estilizadas e cortes no ritmo da fala, com foco em prender a atenção nos primeiros segundos."
-                     data-modal-desc-en="Reels and Stories for health, fashion and tech profiles. Styled captions and cuts that follow the speech, focused on hooking viewers in the first seconds.">
+                     data-modal-gallery="/img/reels/atta.mp4 | /img/reels/atta-sm.webp | /img/reels/atta.webp, /img/reels/bate-bola.mp4 | /img/reels/bate-bola-sm.webp | /img/reels/bate-bola.webp, /img/reels/hot-yoga.mp4 | /img/reels/hot-yoga-sm.webp | /img/reels/hot-yoga.webp, /img/reels/gabriel-feed.mp4 | /img/reels/gabriel-feed-sm.webp | /img/reels/gabriel-feed.webp, /img/reels/gabriel-story.mp4 | /img/reels/gabriel-story-sm.webp | /img/reels/gabriel-story.webp, /img/reels/look.mp4 | /img/reels/look-sm.webp | /img/reels/look.webp, /img/reels/tecnologia.mp4 | /img/reels/tecnologia-sm.webp | /img/reels/tecnologia.webp"
+                     data-modal-desc="Reels e Stories para perfis de saúde, bem-estar, moda e tecnologia. Legendas estilizadas e cortes no ritmo da fala, com foco em prender a atenção nos primeiros segundos."
+                     data-modal-desc-en="Reels and Stories for health, wellness, fashion and tech profiles. Styled captions and cuts that follow the speech, focused on hooking viewers in the first seconds.">
 
                     <div class="project-thumb">
                         <video class="thumb-video" autoplay muted loop playsinline preload="none" poster="/img/reels/capa.webp" aria-hidden="true">
@@ -729,6 +752,50 @@
                     </div>
                 </div>
 
+                <!-- Dra. Juliana Varão -->
+                <div class="project-card" role="button" tabindex="0" aria-haspopup="dialog" data-category="video"
+                     data-modal-title="Dra. Juliana Varão"
+                     data-modal-title-en="Dr. Juliana Varão"
+                     data-modal-cat="EDIÇÃO DE VÍDEO"
+                     data-modal-cat-en="VIDEO EDITING"
+                     data-modal-tech="Premiere Pro | After Effects"
+                     data-modal-gallery="/img/juliana/massa-muscular.mp4 | /img/juliana/massa-muscular-sm.webp | /img/juliana/massa-muscular.webp, /img/juliana/treino.mp4 | /img/juliana/treino-sm.webp | /img/juliana/treino.webp"
+                     data-modal-desc="Reels para médica em Salvador: um vídeo falado, com legendas que destacam as palavras-chave, e um treino montado na batida da música."
+                     data-modal-desc-en="Reels for a doctor in Salvador: a talking video, with captions that highlight the key words, and a workout cut to the beat.">
+
+                    <div class="project-thumb">
+                        <img src="/img/juliana/capa.webp" alt="" width="1200" height="774" loading="lazy" decoding="async">
+                    </div>
+                    <div class="project-info">
+                        <span class="proj-cat translate" data-pt="EDIÇÃO DE VÍDEO" data-en="VIDEO EDITING">EDIÇÃO DE VÍDEO</span>
+                        <h4 class="translate" data-pt="Dra. Juliana Varão" data-en="Dr. Juliana Varão">Dra. Juliana Varão</h4>
+                        <span class="proj-techs">Premiere Pro | After Effects</span>
+                    </div>
+                </div>
+
+                <!-- Conteúdo Médico -->
+                <div class="project-card" role="button" tabindex="0" aria-haspopup="dialog" data-category="video"
+                     data-modal-title="Conteúdo Médico"
+                     data-modal-title-en="Medical Content"
+                     data-modal-cat="EDIÇÃO DE VÍDEO"
+                     data-modal-cat-en="VIDEO EDITING"
+                     data-modal-tech="Premiere Pro | Caption PRO"
+                     data-modal-gallery="/img/medico/coffee.mp4 | /img/medico/coffee-sm.webp | /img/medico/coffee.webp, /img/medico/wpath.mp4 | /img/medico/wpath-sm.webp | /img/medico/wpath.webp, /img/medico/linearz.mp4 | /img/medico/linearz-sm.webp | /img/medico/linearz.webp, /img/medico/cafeina.mp4 | /img/medico/cafeina-sm.webp | /img/medico/cafeina.webp"
+                     data-modal-desc="Vídeos que explicam temas técnicos, como suplementação e atualizações científicas, de um jeito fácil de acompanhar. A palavra-chave ganha destaque na legenda e as imagens de apoio ilustram a fala."
+                     data-modal-desc-en="Videos that explain technical topics, such as supplementation and scientific updates, in an easy-to-follow way. Captions highlight the key word and B-roll illustrates what is being said.">
+
+                    <div class="project-thumb">
+                        <video class="thumb-video" autoplay muted loop playsinline preload="none" poster="/img/medico/capa.webp" aria-hidden="true">
+                            <source src="/img/medico/capa.mp4" type="video/mp4">
+                        </video>
+                    </div>
+                    <div class="project-info">
+                        <span class="proj-cat translate" data-pt="EDIÇÃO DE VÍDEO" data-en="VIDEO EDITING">EDIÇÃO DE VÍDEO</span>
+                        <h4 class="translate" data-pt="Conteúdo Médico" data-en="Medical Content">Conteúdo Médico</h4>
+                        <span class="proj-techs">Premiere Pro | Caption PRO</span>
+                    </div>
+                </div>
+
                 <!-- Dr. Sérgio Possidio -->
                 <div class="project-card" role="button" tabindex="0" aria-haspopup="dialog" data-category="video"
                      data-modal-title="Dr. Sérgio Possidio"
@@ -778,9 +845,9 @@
                      data-modal-cat="SOCIAL MEDIA"
                      data-modal-cat-en="SOCIAL MEDIA"
                      data-modal-tech="Photoshop | Illustrator | Premiere Pro"
-                     data-modal-gallery="/img/social/optlaser-qsfp28.webp | /img/social/optlaser-qsfp28-sm.webp, /img/social/optlaser-zr4.webp | /img/social/optlaser-zr4-sm.webp, /img/social/optlaser-qsfpdd.webp | /img/social/optlaser-qsfpdd-sm.webp, /img/social/optlaser-consciencia.webp | /img/social/optlaser-consciencia-sm.webp, /img/social/optlaser-black-november.mp4 | /img/social/optlaser-black-november-sm.webp | /img/social/optlaser-black-november.webp, /img/social/consulti-outubro-rosa.webp | /img/social/consulti-outubro-rosa-sm.webp, /img/social/consulti-economia.webp | /img/social/consulti-economia-sm.webp, /img/social/consulti-conta.webp | /img/social/consulti-conta-sm.webp, /img/social/duo-vendas.webp | /img/social/duo-vendas-sm.webp, /img/social/duo-futuro.webp | /img/social/duo-futuro-sm.webp, /img/social/duo-resultados.webp | /img/social/duo-resultados-sm.webp, /img/social/duo-parceiros.webp | /img/social/duo-parceiros-sm.webp, /img/social/servicos-limpeza.webp | /img/social/servicos-limpeza-sm.webp, /img/social/servicos-tv.webp | /img/social/servicos-tv-sm.webp, /img/social/servicos-reparos.webp | /img/social/servicos-reparos-sm.webp"
-                     data-modal-desc="Posts, stories e vídeos para marcas de fibra óptica (Optlaser), energia solar (Consulti), marketing digital (DUO) e serviços residenciais. Leitura rápida e chamada para ação, na identidade de cada marca."
-                     data-modal-desc-en="Posts, stories and videos for brands in fiber optics (Optlaser), solar energy (Consulti), digital marketing (DUO) and home services. Quick to read, with a clear call to action, in each brand&#x27;s identity.">
+                     data-modal-gallery="/img/social/lounge-tbt.webp | /img/social/lounge-tbt-sm.webp, /img/social/fidelis-desktop.webp | /img/social/fidelis-desktop-sm.webp, /img/social/fidelis-celular.webp | /img/social/fidelis-celular-sm.webp, /img/social/posto116.webp | /img/social/posto116-sm.webp, /img/social/afterzinho.webp | /img/social/afterzinho-sm.webp, /img/social/verao071.webp | /img/social/verao071-sm.webp, /img/social/lounge-vinil.webp | /img/social/lounge-vinil-sm.webp, /img/social/lounge-heineken.webp | /img/social/lounge-heineken-sm.webp, /img/social/lounge-metal.webp | /img/social/lounge-metal-sm.webp, /img/social/galaxia-natal.webp | /img/social/galaxia-natal-sm.webp, /img/social/rainha-couro.webp | /img/social/rainha-couro-sm.webp, /img/social/optlaser-novo-produto.webp | /img/social/optlaser-novo-produto-sm.webp, /img/social/optlaser-qsfp-plus.webp | /img/social/optlaser-qsfp-plus-sm.webp, /img/social/optlaser-qsfp28.webp | /img/social/optlaser-qsfp28-sm.webp, /img/social/optlaser-zr4.webp | /img/social/optlaser-zr4-sm.webp, /img/social/optlaser-qsfpdd.webp | /img/social/optlaser-qsfpdd-sm.webp, /img/social/optlaser-consciencia.webp | /img/social/optlaser-consciencia-sm.webp, /img/social/optlaser-black-november.mp4 | /img/social/optlaser-black-november-sm.webp | /img/social/optlaser-black-november.webp, /img/social/consulti-outubro-rosa.webp | /img/social/consulti-outubro-rosa-sm.webp, /img/social/consulti-economia.webp | /img/social/consulti-economia-sm.webp, /img/social/consulti-conta.webp | /img/social/consulti-conta-sm.webp, /img/social/duo-vendas.webp | /img/social/duo-vendas-sm.webp, /img/social/duo-futuro.webp | /img/social/duo-futuro-sm.webp, /img/social/duo-resultados.webp | /img/social/duo-resultados-sm.webp, /img/social/duo-parceiros.webp | /img/social/duo-parceiros-sm.webp, /img/social/servicos-limpeza.webp | /img/social/servicos-limpeza-sm.webp, /img/social/servicos-tv.webp | /img/social/servicos-tv-sm.webp, /img/social/servicos-reparos.webp | /img/social/servicos-reparos-sm.webp"
+                     data-modal-desc="Flyers de festa e promoções para bares (Lounge e Point do Japa), capa de Natal da Galáxia Comunicação, campanha de óculos da Fidelis, anúncio da Rainha Bancos de Couro e posts, stories e vídeos para marcas de fibra óptica (Optlaser), energia solar (Consulti), marketing digital (DUO) e serviços residenciais. Leitura rápida e chamada para ação, na identidade de cada marca."
+                     data-modal-desc-en="Party flyers and promotions for bars (Lounge and Point do Japa), a Christmas cover for Galáxia Comunicação, an eyewear campaign for Fidelis, an ad for Rainha Bancos de Couro, and posts, stories and videos for brands in fiber optics (Optlaser), solar energy (Consulti), digital marketing (DUO) and home services. Quick to read, with a clear call to action, in each brand&#x27;s identity.">
 
                     <div class="project-thumb">
                         <img src="/img/social/capa.webp" alt="" width="900" height="506" loading="lazy" decoding="async">
@@ -793,7 +860,7 @@
                 </div>
 
                 <!-- Galáxia Comunicação -->
-                <div class="project-card" role="button" tabindex="0" aria-haspopup="dialog" data-category="video"
+                <div class="project-card" role="button" tabindex="0" aria-haspopup="dialog" data-category="motion"
                      data-modal-title="Galáxia Comunicação"
                      data-modal-title-en="Galáxia Comunicação"
                      data-modal-cat="MOTION E DESIGN"
@@ -801,12 +868,12 @@
                      data-modal-tech="Premiere Pro | After Effects | Photoshop"
                      data-modal-link="https://www.instagram.com/galaxiacomunicacao/"
                      data-modal-link-pt="Ver no Instagram" data-modal-link-en="See on Instagram"
-                     data-modal-gallery="/img/galaxia/reel-bastidores-afropunk.mp4 | /img/galaxia/reel-bastidores-afropunk-sm.webp | /img/galaxia/reel-bastidores-afropunk.webp, /img/galaxia/reel-eles-venceram-1.mp4 | /img/galaxia/reel-eles-venceram-1-sm.webp | /img/galaxia/reel-eles-venceram-1.webp, /img/galaxia/reel-eles-venceram-2.mp4 | /img/galaxia/reel-eles-venceram-2-sm.webp | /img/galaxia/reel-eles-venceram-2.webp, /img/galaxia/reel-afrogalaxia-23-out.mp4 | /img/galaxia/reel-afrogalaxia-23-out-sm.webp | /img/galaxia/reel-afrogalaxia-23-out.webp, /img/galaxia/reel-vem-conhecer-2.mp4 | /img/galaxia/reel-vem-conhecer-2-sm.webp | /img/galaxia/reel-vem-conhecer-2.webp, /img/galaxia/motion-foguete.mp4 | /img/galaxia/motion-foguete-sm.webp | /img/galaxia/motion-foguete.webp, /img/galaxia/motion-celular.mp4 | /img/galaxia/motion-celular-sm.webp | /img/galaxia/motion-celular.webp, /img/galaxia/motion-rapido.mp4 | /img/galaxia/motion-rapido-sm.webp | /img/galaxia/motion-rapido.webp, /img/galaxia/crachas.webp | /img/galaxia/crachas-sm.webp"
-                     data-modal-desc="Reels dos bastidores do Afropunk, da série &quot;Eles venceram!&quot; e da divulgação do Afro Galáxia, além da animação do mascote e dos crachás com foto da equipe."
-                     data-modal-desc-en="Reels covering Afropunk behind the scenes, the &quot;Eles venceram!&quot; series and the Afro Galáxia promotion, plus the mascot animation and the team&#x27;s photo badges.">
+                     data-modal-gallery="/img/galaxia/motion-foguete.mp4 | /img/galaxia/motion-foguete-sm.webp | /img/galaxia/motion-foguete.webp, /img/galaxia/motion-celular.mp4 | /img/galaxia/motion-celular-sm.webp | /img/galaxia/motion-celular.webp, /img/galaxia/motion-rapido.mp4 | /img/galaxia/motion-rapido-sm.webp | /img/galaxia/motion-rapido.webp, /img/galaxia/crachas.webp | /img/galaxia/crachas-sm.webp, /img/galaxia/historia-carnaval.webp | /img/galaxia/historia-carnaval-sm.webp"
+                     data-modal-desc="Assinaturas animadas da agência, com o símbolo se montando em três versões, os crachás com foto da equipe e a capa do Reels sobre a história do Carnaval."
+                     data-modal-desc-en="Animated signatures for the agency, with the symbol assembling itself in three versions, plus the team’s photo badges and the cover for the Reel on the history of Carnival.">
 
                     <div class="project-thumb">
-                        <img src="/img/galaxia/capa.webp" alt="" width="900" height="506" loading="lazy" decoding="async">
+                        <img src="/img/galaxia/capa-motion.webp" alt="" width="1200" height="774" loading="lazy" decoding="async">
                     </div>
                     <div class="project-info">
                         <span class="proj-cat translate" data-pt="MOTION E DESIGN" data-en="MOTION &amp; DESIGN">MOTION E DESIGN</span>
@@ -822,7 +889,7 @@
                      data-modal-cat="BRANDING"
                      data-modal-cat-en="BRANDING"
                      data-modal-tech="Photoshop | Illustrator"
-                     data-modal-gallery="/img/paroquia/identidade.webp | /img/paroquia/identidade-sm.webp, /img/paroquia/postagens.webp | /img/paroquia/postagens-sm.webp, /img/paroquia/sao-francisco.webp | /img/paroquia/sao-francisco-sm.webp, /img/paroquia/15-anos.webp | /img/paroquia/15-anos-sm.webp, /img/paroquia/santa-terezinha.webp | /img/paroquia/santa-terezinha-sm.webp, /img/paroquia/programacao.webp | /img/paroquia/programacao-sm.webp, /img/paroquia/save-the-date.webp | /img/paroquia/save-the-date-sm.webp, /img/paroquia/rcc.webp | /img/paroquia/rcc-sm.webp"
+                     data-modal-gallery="/img/paroquia/identidade.webp | /img/paroquia/identidade-sm.webp, /img/paroquia/postagens.webp | /img/paroquia/postagens-sm.webp, /img/paroquia/sao-francisco.webp | /img/paroquia/sao-francisco-sm.webp, /img/paroquia/15-anos.webp | /img/paroquia/15-anos-sm.webp, /img/paroquia/santa-terezinha.webp | /img/paroquia/santa-terezinha-sm.webp, /img/paroquia/programacao.webp | /img/paroquia/programacao-sm.webp, /img/paroquia/save-the-date.webp | /img/paroquia/save-the-date-sm.webp, /img/paroquia/rcc.webp | /img/paroquia/rcc-sm.webp, /img/paroquia/padre-paulo.webp | /img/paroquia/padre-paulo-sm.webp, /img/paroquia/santissimo.webp | /img/paroquia/santissimo-sm.webp"
                      data-modal-desc="Brasão, padrão de postagens e peças para festas, celebrações e programação da paróquia em Stella Maris, sempre na mesma paleta azul."
                      data-modal-desc-en="Coat of arms, post templates and pieces for festivities, celebrations and schedules of the parish in Stella Maris, always in the same blue palette.">
 
@@ -885,7 +952,7 @@
                      data-modal-cat="EDIÇÃO DE VÍDEO"
                      data-modal-cat-en="VIDEO EDITING"
                      data-modal-tech="CapCut | After Effects | Photoshop"
-                     data-modal-gallery="/img/video/casa-das-perolas.mp4 | /img/video/perolas-capa-sm.webp | /img/video/perolas-capa.webp"
+                     data-modal-gallery="/img/video/casa-das-perolas.mp4 | /img/video/perolas-capa-sm.webp | /img/video/perolas-capa.webp, /img/video/perolas-documentario.webp | /img/video/perolas-documentario-sm.webp"
                      data-modal-desc="Vídeo da Casa das Pérolas feito do início ao fim: concepção, captação e edição. Conta a história, o propósito e o impacto da organização."
                      data-modal-desc-en="Casa das Pérolas video made from start to finish: concept, filming and editing. It tells the organization&#x27;s story, purpose and impact.">
 
@@ -962,8 +1029,29 @@
                     </div>
                 </div>
 
+                <!-- Nescau em 3D -->
+                <div class="project-card" role="button" tabindex="0" aria-haspopup="dialog" data-category="motion"
+                     data-modal-title="Nescau em 3D"
+                     data-modal-title-en="Nescau in 3D"
+                     data-modal-cat="ESTUDO AUTORAL"
+                     data-modal-cat-en="PERSONAL STUDY"
+                     data-modal-tech="Blender"
+                     data-modal-gallery="/img/nescau/nescau.mp4 | /img/nescau/nescau-sm.webp | /img/nescau/nescau.webp"
+                     data-modal-desc="Estudo pessoal de produto em 3D: lata, rótulo e chocolate feitos no Blender, com animação em loop. Sem vínculo com a marca."
+                     data-modal-desc-en="Personal 3D product study: can, label and chocolate made in Blender, animated as a loop. Not affiliated with the brand.">
+
+                    <div class="project-thumb">
+                        <img src="/img/nescau/capa.webp" alt="" width="1200" height="774" loading="lazy" decoding="async">
+                    </div>
+                    <div class="project-info">
+                        <span class="proj-cat translate" data-pt="ESTUDO AUTORAL" data-en="PERSONAL STUDY">ESTUDO AUTORAL</span>
+                        <h4 class="translate" data-pt="Nescau em 3D" data-en="Nescau in 3D">Nescau em 3D</h4>
+                        <span class="proj-techs">Blender</span>
+                    </div>
+                </div>
+
                 <!-- Animações -->
-                <div class="project-card" role="button" tabindex="0" aria-haspopup="dialog" data-category="video"
+                <div class="project-card" role="button" tabindex="0" aria-haspopup="dialog" data-category="motion"
                      data-modal-title="Animações"
                      data-modal-title-en="Animations"
                      data-modal-cat="MOTION E ANIMAÇÃO"
@@ -1101,6 +1189,7 @@
             <!-- Galeria -->
             <div class="modal-gallery-section">
                 <div id="modalMainMedia" class="modal-main-media"></div>
+                <p id="modalCaption" class="modal-caption" aria-live="polite" hidden></p>
                 <div id="modalThumbnails" class="modal-thumbnails"></div>
             </div>
 
@@ -1121,5 +1210,6 @@
 
     <script src="/js/main.js"></script>
     <script src="/js/motion.js"></script>
+    <script src="/js/hero.js"></script>
 </body>
 </html>

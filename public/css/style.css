@@ -1464,6 +1464,34 @@ main, nav {
     background-color: #000;
 }
 
+/* Prancha horizontal: borda a borda, sem faixa cinza dos lados */
+.modal-main-media.largura-total img,
+.modal-main-media.largura-total video {
+    max-height: none;
+}
+
+/* Legenda da imagem aberta */
+.modal-caption {
+    padding: 18px 40px 0;
+    background: #fff;
+    color: #333;
+    font-size: 1rem;
+    line-height: 1.5;
+    min-height: calc(3em + 18px); /* reserva 2 linhas: as miniaturas não pulam ao trocar */
+}
+
+.modal-caption[hidden] {
+    display: none;
+}
+
+@media (max-width: 768px) {
+    .modal-caption {
+        padding: 14px 20px 0;
+        font-size: 0.95rem;
+        min-height: calc(4.5em + 14px);
+    }
+}
+
 /* Container das miniaturas */
 .modal-thumbnails {
     display: flex;

@@ -1,0 +1,65 @@
+/* ==========================================================================
+   TOPO VERDE (carrega por último). O resto do site segue em style.css e motion.css.
+   As faces são o paralelogramo do logo; o corte é na moldura, a imagem não entorta.
+   ========================================================================== */
+.hero { padding: 124px 8% 56px; min-height: min(100svh, 900px); background: var(--neon-green); color: #0a0f0b; }
+.hero-container { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.02fr); gap: clamp(28px, 4vw, 72px); align-items: center; margin: 0; }
+.hero-content { max-width: none; }
+.hero-title { font-family: 'Anybody', var(--font-display); font-stretch: 118%; font-weight: 900; font-size: clamp(2.4rem, 4.7vw, 5rem); line-height: 0.95; letter-spacing: -0.03em; margin: 0; text-wrap: balance; }
+.hero-desc { max-width: 30em; margin: 26px 0 32px; color: #0a0f0b; font-size: 1.125rem; font-weight: 500; line-height: 1.55; }
+.hero-buttons { flex-wrap: wrap; gap: 12px; }
+.hero-desc, .hero-buttons .btn, .face-nome { font-family: 'Instrument Sans', var(--font-body); }
+.hero-buttons .btn { justify-content: center; border-radius: 0; font-size: 1.0625rem; min-height: 52px; border: 2px solid #0a0f0b; }
+.hero-cheio, .hero-vazado:hover { background: #0a0f0b; color: #fff; }
+.hero-vazado, .hero-cheio:hover { background: transparent; color: #0a0f0b; }
+.hero :focus-visible { outline-color: #0a0f0b; }
+
+/* O cabeçalho é o mesmo; só fica mais fechado para o verde não vazar por trás */
+.liquid-nav, .liquid-nav.compacto { background: rgba(18, 18, 18, 0.94); }
+
+.liquid-nav .nav-links > a.nav-wa { padding: 11px 20px; background: var(--neon-green); color: #0a0f0b; font-weight: 600; transition: background-color 0.2s; }
+.liquid-nav .nav-links > a.nav-wa::after { content: none; }
+.liquid-nav .nav-links > a.nav-wa:hover { background: #fff; color: #0a0f0b; }
+
+.faces { display: flex; gap: 12px; height: min(70svh, 620px); container-type: size; }
+.face { position: relative; flex: 1 1 0; min-width: 0; color: #0a0f0b; text-decoration: none; transition: flex-grow 0.55s var(--suave); }
+.face-corte {
+    --queda: calc((25cqw - 9px) * 0.78);
+    position: absolute; inset: 0; overflow: hidden; background: #0a0f0b;
+    clip-path: polygon(0 0, 100% var(--queda), 100% 100%, 0 calc(100% - var(--queda)));
+    animation: face 0.9s var(--suave) backwards; animation-delay: calc(var(--i) * 90ms + 80ms);
+}
+.peca { position: absolute; inset: 0; background: #0a0f0b; }
+.face img, .face video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: var(--pos) 50%; }
+.face video { opacity: 0; transition: opacity 0.25s; }
+.face video.tocando { opacity: 1; }
+.face-nome { position: absolute; left: 0; bottom: 0; font-weight: 600; line-height: 1.2; }
+/* Artes de social media: passeiam na moldura para aparecer inteiras */
+.peca.desliza { container-type: size; }
+.peca.desliza img { inset: 0 auto 0 0; width: auto; max-width: none; animation: desliza 5.2s cubic-bezier(0.45, 0, 0.55, 1) 0.35s infinite alternate both; }
+@keyframes desliza { from { transform: none; } to { transform: translateX(calc(100cqw - 100%)); } }
+@keyframes face { from { translate: 0 60px; clip-path: polygon(0 0, 100% var(--queda), 100% var(--queda), 0 0); } }
+@media (hover: hover) { .face:hover { flex-grow: 1.7; } }
+
+@media (max-width: 1024px) {
+    .liquid-nav { padding-inline: 5%; }
+    .liquid-nav .nav-links { gap: 16px; }
+    .liquid-nav .nav-links > a.nav-wa { padding-inline: 14px; }
+    .hero { padding-inline: 5%; min-height: 0; }
+    .hero-container { grid-template-columns: minmax(0, 1fr); text-align: left; }
+    .hero-content { width: 100%; text-align: left; }
+    .hero-buttons { justify-content: flex-start; }
+    .faces { width: 100%; height: 460px; }
+}
+@media (max-width: 768px) {
+    .hero { padding: 92px 5vw 44px; }
+    .hero-title { font-size: clamp(2.1rem, 10.4vw, 3.4rem); font-stretch: 104%; }
+    .hero-desc { margin: 16px 0 22px; font-size: 1.0625rem; }
+    .hero-buttons { flex-direction: row; width: 100%; max-width: none; margin: 0; padding: 0; }
+    .mobile-lang-pill { top: 16px; background: rgba(18, 18, 18, 0.9); box-shadow: none; }
+    .hero-buttons .btn { flex: 1 1 auto; width: auto; max-width: none; margin: 0; padding-inline: 14px; font-size: 1rem; }
+    .faces { height: 300px; gap: 7px; }
+    .face-corte { --queda: calc((25cqw - 6px) * 0.78); bottom: 28px; }
+    .face-nome { font-size: 0.9375rem; }
+}
+@media (prefers-reduced-motion: reduce) { .face, .face-corte { animation: none; transition: none; } }

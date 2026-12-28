@@ -134,8 +134,15 @@ const parseGallery = (str) => (str || '')
         return { src, thumb: thumb || null, poster: poster || thumb || null, video: isVideo(src) };
     });
 
+// Legenda da mídia aberta (só nos cards com data-modal-captions, uma por item, separadas por |)
+const modalCaption = document.getElementById('modalCaption');
+
 const renderMedia = (media, autoplay) => {
     modalMainMedia.innerHTML = '';
+    modalCaption.textContent = media.caption || '';
+    modalCaption.hidden = !media.caption;
+    // Pranchas com legenda são todas horizontais: ocupam a largura toda, sem faixas nas laterais
+    modalMainMedia.classList.toggle('largura-total', !!media.caption);
 
     if (media.video) {
         const video = document.createElement('video');
@@ -151,7 +158,7 @@ const renderMedia = (media, autoplay) => {
     } else {
         const img = document.createElement('img');
         img.src = media.src;
-        img.alt = modalTitle.textContent;
+        img.alt = media.caption || modalTitle.textContent;
         img.decoding = 'async';
         modalMainMedia.appendChild(img);
     }
@@ -176,6 +183,9 @@ const openModal = (card) => {
 
     // Galeria
     const items = parseGallery(card.dataset.modalGallery);
+    const captions = (pick('modalCaptions') || '').split('|');
+    items.forEach((media, i) => { media.caption = (captions[i] || '').trim(); });
+    if (!items.length) modalCaption.hidden = true;
     modalThumbnails.innerHTML = '';
 
     if (items.length) {
@@ -201,6 +211,8 @@ const openModal = (card) => {
                     renderMedia(media, true);
                     modalThumbnails.querySelectorAll('.modal-thumb').forEach(t => t.classList.remove('active'));
                     thumb.classList.add('active');
+                    // Traz as próximas miniaturas para dentro da fita
+                    modalThumbnails.scrollTo({ left: thumb.offsetLeft - modalThumbnails.offsetLeft - (modalThumbnails.clientWidth - thumb.offsetWidth) / 2, behavior: prefersReducedMotion ? 'auto' : 'smooth' });
                 });
 
                 modalThumbnails.appendChild(thumb);
