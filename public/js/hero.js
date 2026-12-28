@@ -15,7 +15,7 @@
     // 'desliza': arte mais larga que a face, passeia de um lado ao outro para aparecer inteira
     const PECAS = [
         [['natal-joias', 'adriana', 'video'], ['atta', 'reels', 'video'], ['juliana', 'juliana', 'video'], ['bate-bola', 'reels', 'video'], ['presentes', 'adriana', 'video'], ['medico', 'medico', 'video'], ['look', 'reels', 'video'], ['adriana', 'adriana', 'video'], ['gabriel', 'reels', 'video'], ['lounge', 'lounge', 'video'], ['sergio', 'sergio', 'video']],
-        [['historia-carnaval', 'galaxia', 'desliza'], ['lounge-tbt', 'social', 'desliza'], ['fidelis', 'social', 'desliza'], ['posto116', 'social', 'desliza'], ['afterzinho', 'social', 'desliza'], ['paroquia', 'paroquia', 'desliza'], ['verao071', 'social', 'desliza'], ['lounge-vinil', 'social', 'desliza'], ['duo', 'social', 'desliza'], ['lounge-heineken', 'social', 'desliza'], ['fazae', 'fazae'], ['lounge-metal', 'social', 'desliza'], ['galaxia-natal', 'social', 'desliza'], ['caio', 'caiotips', 'desliza']],
+        [['historia-carnaval', 'galaxia', 'desliza'], ['lounge-tbt', 'social', 'desliza'], ['fidelis', 'social', 'desliza'], ['paroquia', 'paroquia', 'desliza'], ['verao071', 'social', 'desliza'], ['duo', 'social', 'desliza'], ['fazae', 'fazae'], ['galaxia-natal', 'social', 'desliza'], ['caio', 'caiotips', 'desliza']],
         [['gps', 'gps', 'video'], ['ps5', 'ps5', 'desliza'], ['nescau', 'nescau', 'video'], ['sala', '3d', 'desliza'], ['cd', '3d', 'desliza']],
         [['lucia', 'ilustracoes'], ['james', 'concept'], ['shelby', 'ilustracoes'], ['biker', 'ilustracoes']]
     ];
