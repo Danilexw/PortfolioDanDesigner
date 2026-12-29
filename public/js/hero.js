@@ -22,6 +22,8 @@
     ];
     const RITMO = 1500; // troca uma face por vez; cada peça fica 4 x isso na tela
 
+    // No celular as faces são pequenas: usa as versões leves da pasta /cel
+    const PASTA = matchMedia('(max-width: 768px)').matches ? '/img/capas/topo/cel' : '/img/capas/topo';
     const area = document.querySelector('.faces');
     const faces = [...area.querySelectorAll('.face')].map((el, i) => {
         const base = document.createElement('span');
@@ -37,7 +39,7 @@
     const toca = (v) => {
         if (!v) return;
         if (!v.src) {
-            v.src = v.dataset.src;
+            v.src = PASTA.endsWith('/cel') ? `${PASTA}/${v.dataset.src.split('/').pop()}` : v.dataset.src;
             v.addEventListener('playing', () => v.classList.add('tocando'), { once: true });
         }
         v.play().catch(() => { /* fica a imagem */ });
@@ -55,12 +57,12 @@
             if (tipo === 'desliza' || tipo === 'motion') p.classList.add('desliza');
             const img = new Image();
             img.alt = '';
-            img.src = `/img/capas/topo/${arq}.webp`;
+            img.src = `${PASTA}/${arq}.webp`;
             p.append(img);
             if (tipo === 'video' || tipo === 'motion') {
                 const v = document.createElement('video');
                 v.muted = v.loop = v.playsInline = true;
-                v.dataset.src = `/img/capas/topo/${arq}.mp4`;
+                v.dataset.src = `${PASTA}/${arq}.mp4`;
                 p.append(v);
             }
             f.pecas[k] = p;
@@ -114,4 +116,50 @@
     area.addEventListener('focusin', (e) => { foco = e.target.matches(':focus-visible'); confere(); });
     area.addEventListener('focusout', () => { foco = false; confere(); });
     new MutationObserver(confere).observe(document.body, { attributes: true, attributeFilter: ['class'] });
+})();
+
+// ================= NOME QUE TROCA DE FONTE =================
+(() => {
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches || !document.fonts || !('IntersectionObserver' in window)) return;
+    const FONTES = [
+        ['UnifrakturCook', 700, 'normal'], ['Press Start 2P', 400, 'normal'], ['Yellowtail', 400, 'normal'], ['Rubik Wet Paint', 400, 'normal'], ['Limelight', 400, 'normal'], ['Bangers', 400, 'normal'], ['Metal Mania', 400, 'normal'], ['Shrikhand', 400, 'normal'], ['Sedgwick Ave Display', 400, 'normal'],
+        null // null = a fonte do site
+    ];
+    let k = -1, relogio = 0, visivel = false;
+    const pinta = () => {
+        const nome = document.querySelector('.hero-desc .nome');
+        if (!nome) return;
+        const f = FONTES[k];
+        let i = nome.querySelector('i');
+        if (!f) { nome.classList.remove('troca'); if (i) i.remove(); return; }
+        if (!i) {
+            i = document.createElement('i');
+            i.setAttribute('aria-hidden', 'true');
+            i.textContent = 'Danilo';
+            nome.append(i);
+        }
+        nome.classList.add('troca');
+        const base = parseFloat(getComputedStyle(nome).fontSize);
+        i.style.cssText = `font: ${f[2]} ${f[1]} ${base}px/1 "${f[0]}"; transform: none`;
+        // Mesma largura em todas as fontes, com limite para nenhuma ficar enorme
+        const t = Math.min(base * 1.5, base * nome.offsetWidth / i.offsetWidth);
+        i.style.fontSize = `${t}px`;
+        // Assenta as letras na mesma linha de base do texto
+        const linha = document.createElement('b');
+        linha.style.cssText = 'display:inline-block;width:0;height:0';
+        const chao = (el) => { el.append(linha); const y = linha.getBoundingClientRect().bottom; linha.remove(); return y; };
+        const dy = chao(nome) - chao(i);
+        i.style.transform = `translate(-50%, ${dy}px)`;
+    };
+    const passo = () => { k = (k + 1) % FONTES.length; pinta(); };
+    const confere = () => {
+        const roda = visivel && !document.hidden;
+        if (roda && !relogio) relogio = setInterval(passo, 320);
+        if (!roda && relogio) { clearInterval(relogio); relogio = 0; }
+    };
+    Promise.all(FONTES.filter(Boolean).map(([n, p, e]) => document.fonts.load(`${e} ${p} 20px "${n}"`, 'Danilo'))).then(() => {
+        new IntersectionObserver(([e]) => { visivel = e.isIntersecting; confere(); }).observe(document.querySelector('.hero-desc'));
+        document.addEventListener('visibilitychange', confere);
+        document.addEventListener('idioma', () => { if (k >= 0) pinta(); });
+    }).catch(() => { /* sem as fontes, fica o nome normal */ });
 })();

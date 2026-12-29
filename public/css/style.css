@@ -74,26 +74,23 @@ body.modal-open {
     width: 600px;
     height: 600px;
     /* Gradiente radial verde que some nas bordas */
-    background: radial-gradient(circle, rgba(0, 255, 65, 0.12) 0%, rgba(0, 255, 65, 0) 60%);
+    background: radial-gradient(circle, rgba(0, 255, 65, 0.11) 0%, rgba(0, 255, 65, 0.045) 35%, rgba(0, 255, 65, 0) 68%);
     position: fixed;
     top: 0;
     left: 0;
     border-radius: 50%;
-    /* Desfoque pesado para espalhar a luz */
-    filter: blur(40px);
+    /* Sem filter: blur: o gradiente já é suave e o desfoque pesava na rolagem */
     pointer-events: none; /* Garante que não vai atrapalhar os cliques */
     /* Fica atrás de todo o conteúdo do site (o JS move via transform) */
     z-index: 0;
     transform: translate(50vw, 50vh) translate(-50%, -50%);
     will-change: transform;
-    transition: width 0.4s ease, height 0.4s ease, background 0.4s ease;
+    transition: scale 0.4s ease;
 }
 
 /* Luz maior e mais forte ao passar em links e botões */
 .cursor-glow.is-hover {
-    width: 800px;
-    height: 800px;
-    background: radial-gradient(circle, rgba(0, 255, 65, 0.18) 0%, rgba(0, 255, 65, 0) 60%);
+    scale: 1.33;
 }
 
 /* Garante que o conteúdo do site (textos, cards) fique na frente da luz */
@@ -113,9 +110,7 @@ main, nav {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    background: rgba(18, 18, 18, 0.5);
-    backdrop-filter: blur(16px);
-    -webkit-backdrop-filter: blur(16px);
+    background: rgba(18, 18, 18, 0.93); /* sem vidro fosco: era recalculado a cada quadro da rolagem */
     border-bottom: 1px solid var(--border-dark);
     z-index: 1000;
 }
@@ -642,10 +637,7 @@ main, nav {
 .exp-card {
     position: relative;
     /* Fundo semi-transparente para criar o vidro fosco */
-    background: rgba(20, 20, 20, 0.45); 
-    /* Efeito de desfoque (Liquid Glass) do fundo quadriculado */
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
+    background: rgba(20, 20, 20, 0.8);
     border-radius: 40px;
     padding: 50px;
 }
@@ -1238,9 +1230,7 @@ main, nav {
         max-width: 400px;
         
         /* Efeito Vidro Fosco (Glassmorphism) idêntico à referência */
-        background: rgba(36, 36, 36, 0.4); 
-        backdrop-filter: blur(15px);
-        -webkit-backdrop-filter: blur(15px);
+        background: rgba(32, 32, 32, 0.98);
         border: 1px solid rgba(255, 255, 255, 0.2);
         border-radius: 50px;
         padding: 12px 18px;
@@ -1712,9 +1702,7 @@ input:checked + .slider:before {
         top: 25px;
         left: 50%;
         transform: translateX(-50%);
-        background: rgba(36, 36, 36, 0.4);
-        backdrop-filter: blur(15px);
-        -webkit-backdrop-filter: blur(15px);
+        background: rgba(32, 32, 32, 0.98);
         border: 1px solid rgba(255, 255, 255, 0.2);
         border-radius: 50px;
         padding: 10px 20px;
@@ -1741,3 +1729,6 @@ input:checked + .slider:before {
         transform: none;
     }
 }
+
+/* Secoes e links ocultos (ex.: Carreira) */
+section[hidden], nav a[hidden] { display: none !important; }

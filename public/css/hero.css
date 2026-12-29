@@ -5,6 +5,7 @@
 .hero { padding: 124px 8% 56px; min-height: min(100svh, 900px); background: var(--neon-green); color: #0a0f0b; }
 .hero-container { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.02fr); gap: clamp(28px, 4vw, 72px); align-items: center; margin: 0; }
 .hero-content { max-width: none; }
+.hero-marca { display: none; }
 .hero-title { font-family: 'Anybody', var(--font-display); font-stretch: 118%; font-weight: 900; font-size: clamp(2.4rem, 4.7vw, 5rem); line-height: 0.95; letter-spacing: -0.03em; margin: 0; text-wrap: balance; }
 .hero-desc { max-width: 30em; margin: 26px 0 32px; color: #0a0f0b; font-size: 1.125rem; font-weight: 500; line-height: 1.55; }
 .hero-buttons { flex-wrap: wrap; gap: 12px; }
@@ -49,17 +50,30 @@
     .hero-container { grid-template-columns: minmax(0, 1fr); text-align: left; }
     .hero-content { width: 100%; text-align: left; }
     .hero-buttons { justify-content: flex-start; }
-    .faces { width: 100%; height: 460px; }
+    .faces { order: -1; width: 100%; height: 460px; } /* os trabalhos vêm antes do texto */
 }
 @media (max-width: 768px) {
-    .hero { padding: 92px 5vw 44px; }
-    .hero-title { font-size: clamp(2.1rem, 10.4vw, 3.4rem); font-stretch: 104%; }
-    .hero-desc { margin: 16px 0 22px; font-size: 1.0625rem; }
+    /* Molduras grandes primeiro (pedido dele); em tela baixa os botões ficam logo abaixo da dobra */
+    .hero { display: flex; flex-direction: column; padding: 78px 5vw 26px; min-height: 100svh; }
+    .hero-marca { display: block; position: absolute; top: 18px; left: 5vw; width: auto; height: 46px; filter: brightness(0); }
+    .hero-container { flex: 1; display: flex; flex-direction: column; align-items: stretch; gap: 22px; }
+    .hero-title { font-size: clamp(2.1rem, 11.9vw, 4.4rem); font-stretch: 104%; line-height: 0.92; }
+    .hero-desc { margin: 14px 0 18px; font-size: 1.0625rem; line-height: 1.45; }
     .hero-buttons { flex-direction: row; width: 100%; max-width: none; margin: 0; padding: 0; }
-    .mobile-lang-pill { top: 16px; background: rgba(18, 18, 18, 0.9); box-shadow: none; }
+    .mobile-lang-pill { top: 20px; left: auto; right: 5vw; transform: none; gap: 8px; padding: 9px 13px; background: #0a0f0b; border: 0; box-shadow: none; }
+    .mobile-lang-pill.some { transform: translateY(-90px); }
+    .mobile-lang-pill .flag { width: 20px; height: 15px; }
+    /* O menu de baixo entra quando a pessoa começa a descer, para não tampar os trabalhos */
+    .mobile-pill-nav { transition: transform 0.55s var(--suave), opacity 0.3s ease, visibility 0.3s; }
+    .js .mobile-pill-nav.espera { transform: translate(-50%, 110px); opacity: 0; visibility: hidden; }
     .hero-buttons .btn { flex: 1 1 auto; width: auto; max-width: none; margin: 0; padding-inline: 14px; font-size: 1rem; }
-    .faces { height: 300px; gap: 7px; }
+    .faces { flex: 1 1 auto; height: auto; min-height: clamp(310px, 97vw, 540px); max-height: 600px; gap: 7px; }
     .face-corte { --queda: calc((25cqw - 6px) * 0.78); bottom: 28px; }
-    .face-nome { font-size: 0.9375rem; }
+    .face-nome { font-size: clamp(0.8rem, 4vw, 0.9375rem); }
 }
 @media (prefers-reduced-motion: reduce) { .face, .face-corte { animation: none; transition: none; } }
+
+/* Nome que troca de fonte (hero.js): a caixa tem o tamanho da fonte normal, então o texto em volta não se mexe */
+.nome { position: relative; display: inline-block; white-space: nowrap; }
+.nome.troca { color: transparent; }
+.nome i { position: absolute; left: 50%; bottom: 0; font-style: normal; line-height: 1; color: #0a0f0a; transform-origin: 50% 100%; }

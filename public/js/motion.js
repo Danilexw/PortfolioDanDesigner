@@ -29,9 +29,25 @@
         mover();
     }
 
+    // ---------- Vídeos das capas: só tocam à vista e com a rolagem parada ----------
+    if ('IntersectionObserver' in window) {
+        const naTela = new Set();
+        let parou = 0;
+        const toca = () => { parou = 0; naTela.forEach(v => { if (!reduzir) v.play().catch(() => { /* fica a capa */ }); }); };
+        const obs = new IntersectionObserver((l) => l.forEach(({ isIntersecting, target: v }) => {
+            if (isIntersecting) { naTela.add(v); clearTimeout(parou); parou = setTimeout(toca, 180); } else { naTela.delete(v); v.pause(); }
+        }));
+        $$('.thumb-video').forEach(v => { v.autoplay = false; v.pause(); obs.observe(v); });
+        addEventListener('scroll', () => {
+            if (!parou) naTela.forEach(v => v.pause());
+            clearTimeout(parou);
+            parou = setTimeout(toca, 180);
+        }, { passive: true });
+    }
+
     // ---------- Cabeçalho: compacto ao rolar e seção atual marcada ----------
     const nav = $('.liquid-nav');
-    const links = $$('.nav-links > a[href^="#"]', nav);
+    const links = $$('.nav-links > a[href^="#"]:not([hidden])', nav);
     const secoes = links.map(a => $(a.getAttribute('href')));
     const pintaNav = () => {
         nav.classList.toggle('compacto', scrollY > 40);
@@ -154,11 +170,13 @@
     });
 
     // Menu de baixo mostra onde a pessoa está; idioma some ao descer
-    const dock = $$('.mobile-pill-nav .nav-item');
+    const dock = $$('.mobile-pill-nav .nav-item:not([hidden])');
     const idioma = $('.mobile-lang-pill');
     let antes = scrollY;
+    const menu = $('.mobile-pill-nav');
     const pintaCelular = () => {
         if (!cel.matches) return;
+        menu.classList.toggle('espera', scrollY < innerHeight * 0.3);
         const meio = innerHeight * 0.5;
         let atual = null;
         dock.forEach(a => { if ($(a.getAttribute('href')).getBoundingClientRect().top <= meio) atual = a; });
@@ -257,9 +275,9 @@
                 el.classList.remove('mv-espera');
                 const atraso = Math.min(n++, 8) * 70;
                 el.animate([
-                    { opacity: 0, transform: 'translateY(44px) scale(0.97)', filter: 'blur(10px)' },
-                    { opacity: 1, transform: 'none', filter: 'blur(0)' }
-                ], { duration: 1000, delay: atraso, easing: SUAVE, fill: 'backwards' });
+                    { opacity: 0, transform: 'translateY(44px) scale(0.97)' },
+                    { opacity: 1, transform: 'none' }
+                ], { duration: 900, delay: atraso, easing: SUAVE, fill: 'backwards' });
                 if (el.classList.contains('stat-box')) conta($('h3', el), atraso);
                 $$('.bar-block.filled, .edu-semestres .feito, .edu-semestres .agora', el).forEach((b, i) => b.animate(
                     [{ transform: 'scaleX(0)', transformOrigin: 'left' }, { transform: 'none', transformOrigin: 'left' }],
@@ -324,30 +342,36 @@
     const quadro = () => {
         pedido = 0;
         const vh = innerHeight;
+        // Primeiro lê todas as posições, depois escreve: misturar os dois obriga o navegador a recalcular a página várias vezes por quadro
+        const t = texto.getBoundingClientRect();
+        const e = edu.getBoundingClientRect();
+        const alturaHero = hero.offsetHeight;
+        const rFotos = fotos.map(img => img.parentElement.getBoundingClientRect());
         pintaNav();
 
         // Topo empilhado (celular e tablet): as artes ficam embaixo, então não some ao rolar
         if (empilhado.matches) {
             heroCx.style.scale = heroCx.style.translate = heroCx.style.opacity = '';
-        } else if (scrollY < hero.offsetHeight) {
-            const p = limita(scrollY / (hero.offsetHeight * 0.85));
+        } else if (scrollY < alturaHero) {
+            const p = limita(scrollY / (alturaHero * 0.85));
             heroCx.style.scale = 1 - p * 0.12;
             heroCx.style.translate = `0 ${p * 70}px`;
             heroCx.style.opacity = 1 - p;
         }
 
-        const t = texto.getBoundingClientRect();
         if (palavras.length && t.top < vh * 1.2 && t.bottom > -vh) {
             const p = limita((vh * 0.88 - t.top) / (t.height + vh * 0.28));
             const n = p * (palavras.length + 8);
-            palavras.forEach((s, i) => s.style.setProperty('--o', 0.22 + 0.78 * limita((n - i) / 8)));
+            palavras.forEach((s, i) => {
+                const o = (0.22 + 0.78 * limita((n - i) / 8)).toFixed(2);
+                if (s._o !== o) { s._o = o; s.style.setProperty('--o', o); } // só mexe na palavra que mudou
+            });
         }
 
-        const e = edu.getBoundingClientRect();
         if (e.top < vh && e.bottom > 0) edu.style.scale = 0.9 + 0.1 * limita((vh - e.top) / (vh * 0.6));
 
-        fotos.forEach(img => {
-            const r = img.parentElement.getBoundingClientRect();
+        fotos.forEach((img, i) => {
+            const r = rFotos[i];
             if (r.top < vh && r.bottom > 0) img.style.translate = `0 ${((r.top + r.height / 2) / vh - 0.5) * 44}px`;
         });
     };

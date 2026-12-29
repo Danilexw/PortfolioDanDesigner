@@ -70,11 +70,9 @@
     <meta name="twitter:description" content="Designer e editor de vídeo em Salvador. Marcas, sites, motion, 3D e vídeos para redes sociais, do conceito ao arquivo final.">
     <meta name="twitter:image" content="https://portfolio-dan-designer.vercel.app/img/og-image.png">
 
-    <!-- Fontes: Inter e Space Grotesk -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Anybody:wdth,wght@75..150,500..900&family=Instrument+Sans:wght@500;600&family=Inter:wght@300;400;500;600&family=Space+Grotesk:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-
+    <!-- Fontes guardadas no site: sem ida ao Google -->
+    <link rel="preload" href="/fonts/anybody.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="/css/fontes.css">
     <link rel="stylesheet" href="/css/style.css">
     <link rel="stylesheet" href="/css/motion.css">
     <link rel="stylesheet" href="/css/hero.css">
@@ -100,24 +98,24 @@
             <a href="#sobre" class="translate" data-pt="Sobre" data-en="About">Sobre</a>
             <a href="#educacao" class="translate" data-pt="Educação" data-en="Education">Educação</a>
             <a href="#skills" class="translate" data-pt="Skills" data-en="Skills">Skills</a>
-            <a href="#experiencia" class="translate" data-pt="Experiência" data-en="Experience">Experiência</a>
+            <a href="#experiencia" hidden class="translate" data-pt="Experiência" data-en="Experience">Experiência</a>
             <a href="#projetos" class="translate" data-pt="Projetos" data-en="Projects">Projetos</a>
 
             <!-- ================= SWITCH DE IDIOMA ================= -->
             <div class="lang-switch">
-                <img src="https://flagcdn.com/br.svg" alt="" class="flag lang-pt active" width="24" height="18">
+                <img src="/img/br.svg" alt="" class="flag lang-pt active" width="24" height="18">
                 <label class="switch" for="lang-toggle">
                     <input type="checkbox" id="lang-toggle" aria-label="Mudar idioma para inglês / Switch language to English">
                     <span class="slider"></span>
                 </label>
-                <img src="https://flagcdn.com/us.svg" alt="" class="flag lang-en" width="24" height="18">
+                <img src="/img/us.svg" alt="" class="flag lang-en" width="24" height="18">
             </div>
             <a href="https://wa.me/5571994124971?text=Ol%C3%A1%2C%20vi%20seu%20portf%C3%B3lio%20e%20gostaria%20de%20conversar%20sobre%20um%20projeto!" class="nav-wa" target="_blank" rel="noopener">WhatsApp</a>
         </div>
     </nav>
 
     <!-- ================= NAVEGAÇÃO PÍLULA (MOBILE DOCK) ================= -->
-    <nav class="mobile-pill-nav" aria-label="Principal (mobile)">
+    <nav class="mobile-pill-nav espera" aria-label="Principal (mobile)">
         <a href="#sobre" class="nav-item">
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
             <span class="translate" data-pt="Sobre" data-en="About">Sobre</span>
@@ -132,7 +130,7 @@
             <img src="/img/logo.webp" alt="" width="21" height="26">
         </a>
 
-        <a href="#experiencia" class="nav-item">
+        <a href="#experiencia" hidden class="nav-item">
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="2" y="7" width="20" height="14" rx="2" ry="2"></rect><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"></path></svg>
             <span class="translate" data-pt="Exp" data-en="Exp">Exp</span>
         </a>
@@ -144,21 +142,22 @@
 
     <!-- ================= PÍLULA DE IDIOMA (APENAS MOBILE) ================= -->
     <div class="mobile-lang-pill">
-        <img src="https://flagcdn.com/br.svg" alt="" class="flag lang-pt-mobile active" width="24" height="18">
+        <img src="/img/br.svg" alt="" class="flag lang-pt-mobile active" width="24" height="18">
         <label class="switch" for="lang-toggle-mobile">
             <input type="checkbox" id="lang-toggle-mobile" aria-label="Mudar idioma para inglês / Switch language to English">
             <span class="slider"></span>
         </label>
-        <img src="https://flagcdn.com/us.svg" alt="" class="flag lang-en-mobile" width="24" height="18">
+        <img src="/img/us.svg" alt="" class="flag lang-en-mobile" width="24" height="18">
     </div>
 
     <main>
         <!-- ================= HERO SECTION ================= -->
         <section id="home" class="hero reveal">
+            <img class="hero-marca" src="/img/logo.webp" alt="" width="80" height="100">
             <div class="hero-container">
                 <div class="hero-content">
                     <h1 class="hero-title translate" data-pt="Designer e editor de vídeo em Salvador" data-en="Designer and video editor in Salvador, Brazil">Designer e editor de vídeo em Salvador</h1>
-                    <p class="hero-desc translate" data-pt="Sou o Danilo. Crio marcas, sites, motion, 3D e vídeos para redes sociais, do conceito ao arquivo final." data-en="I'm Danilo. I create brands, websites, motion, 3D and social media videos, from concept to final file.">Sou o Danilo. Crio marcas, sites, motion, 3D e vídeos para redes sociais, do conceito ao arquivo final.</p>
+                    <p class="hero-desc translate" data-pt="Sou <span class=&quot;nome&quot;>Danilo</span>. Crio marcas, sites, motion, 3D e vídeos para redes sociais, do conceito ao arquivo final." data-en="I'm <span class=&quot;nome&quot;>Danilo</span>. I create brands, websites, motion, 3D and social media videos, from concept to final file.">Sou <span class="nome">Danilo</span>. Crio marcas, sites, motion, 3D e vídeos para redes sociais, do conceito ao arquivo final.</p>
                     <div class="hero-buttons">
                         <a href="#projetos" class="btn hero-cheio translate" data-pt="Ver projetos" data-en="See my work">Ver projetos</a>
                         <a href="https://wa.me/5571994124971?text=Ol%C3%A1%2C%20vi%20seu%20portf%C3%B3lio%20e%20gostaria%20de%20conversar%20sobre%20um%20projeto!" class="btn hero-vazado translate" target="_blank" rel="noopener" data-pt="Falar no WhatsApp" data-en="Message me on WhatsApp">Falar no WhatsApp</a>
@@ -166,19 +165,19 @@
                 </div>
                 <div class="faces">
                 <a class="face" href="#projetos" data-abre="priscilla" style="--i:0;--pos:50%" aria-label="Natal Priscilla Diniz">
-                    <span class="face-corte"><img src="/img/capas/priscilla.webp" alt="" fetchpriority="high"><video muted loop playsinline preload="none" data-src="/img/capas/priscilla.mp4" aria-hidden="true"></video></span>
+                    <span class="face-corte"><picture><source media="(max-width: 768px)" srcset="/img/capas/topo/cel/priscilla.webp"><img src="/img/capas/priscilla.webp" alt="" fetchpriority="high"></picture><video muted loop playsinline preload="none" data-src="/img/capas/priscilla.mp4" aria-hidden="true"></video></span>
                     <span class="translate face-nome" data-pt="Vídeo" data-en="Video">Vídeo</span>
                 </a>
                 <a class="face" href="#projetos" data-abre="afro" data-desliza style="--i:1;--pos:0%" aria-label="Afro Galáxia">
-                    <span class="face-corte"><img src="/img/capas/hero-afro-2.webp" alt="" fetchpriority="high"></span>
+                    <span class="face-corte"><picture><source media="(max-width: 768px)" srcset="/img/capas/topo/cel/hero-afro-2.webp"><img src="/img/capas/hero-afro-2.webp" alt="" fetchpriority="high"></picture></span>
                     <span class="translate face-nome" data-pt="Design" data-en="Design">Design</span>
                 </a>
                 <a class="face" href="#projetos" data-abre="3d" data-desliza style="--i:2;--pos:0%" aria-label="Renders 3D">
-                    <span class="face-corte"><img src="/img/capas/topo/m-amp.webp" alt="" fetchpriority="high"><video muted loop playsinline preload="none" data-src="/img/capas/topo/m-amp.mp4" aria-hidden="true"></video></span>
+                    <span class="face-corte"><picture><source media="(max-width: 768px)" srcset="/img/capas/topo/cel/m-amp.webp"><img src="/img/capas/topo/m-amp.webp" alt="" fetchpriority="high"></picture><video muted loop playsinline preload="none" data-src="/img/capas/topo/m-amp.mp4" aria-hidden="true"></video></span>
                     <span class="translate face-nome" data-pt="3D" data-en="3D">3D</span>
                 </a>
                 <a class="face" href="#projetos" data-abre="concept" style="--i:3;--pos:50%" aria-label="Concept Art">
-                    <span class="face-corte"><img src="/img/capas/hero-anao.webp" alt="" fetchpriority="high"></span>
+                    <span class="face-corte"><picture><source media="(max-width: 768px)" srcset="/img/capas/topo/cel/hero-anao.webp"><img src="/img/capas/hero-anao.webp" alt="" fetchpriority="high"></picture></span>
                     <span class="translate face-nome" data-pt="Ilustração" data-en="Illustration">Ilustração</span>
                 </a>
             </div>
@@ -262,16 +261,16 @@
                     <h3 class="category-title">Design</h3>
                     <div class="skills-list">
                         <div class="skill-item" data-level="5">
-                            <div class="skill-name"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/photoshop/photoshop-original.svg" alt="" class="skill-icon-svg" width="26" height="26" loading="lazy"> Adobe Photoshop</div>
+                            <div class="skill-name"><img src="/img/skills/photoshop.svg" alt="" class="skill-icon-svg" width="26" height="26" loading="lazy"> Adobe Photoshop</div>
                         </div>
                         <div class="skill-item" data-level="5">
-                            <div class="skill-name"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/canva/canva-original.svg" alt="" class="skill-icon-svg" width="26" height="26" loading="lazy"> Canva</div>
+                            <div class="skill-name"><img src="/img/skills/canva.svg" alt="" class="skill-icon-svg" width="26" height="26" loading="lazy"> Canva</div>
                         </div>
                         <div class="skill-item" data-level="4">
-                            <div class="skill-name"><img src="https://upload.wikimedia.org/wikipedia/commons/f/fb/Adobe_Illustrator_CC_icon.svg" alt="" class="skill-icon-svg" width="26" height="26" loading="lazy"> Adobe Illustrator</div>
+                            <div class="skill-name"><img src="/img/skills/adobe-illustrator.svg" alt="" class="skill-icon-svg" width="26" height="26" loading="lazy"> Adobe Illustrator</div>
                         </div>
                         <div class="skill-item" data-level="4">
-                            <div class="skill-name"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/figma/figma-original.svg" alt="" class="skill-icon-svg" width="26" height="26" loading="lazy"> Figma</div>
+                            <div class="skill-name"><img src="/img/skills/figma.svg" alt="" class="skill-icon-svg" width="26" height="26" loading="lazy"> Figma</div>
                         </div>
                     </div>
                 </div>
@@ -281,13 +280,13 @@
                     <h3 class="category-title translate" data-pt="Vídeo & Motion Graphics" data-en="Video & Motion Graphics">Vídeo & Motion Graphics</h3>
                     <div class="skills-list">
                         <div class="skill-item" data-level="5">
-                            <div class="skill-name"><img src="https://upload.wikimedia.org/wikipedia/commons/1/1c/Capcut-icon.svg" alt="" class="skill-icon-svg" width="26" height="26" loading="lazy"> CapCut</div>
+                            <div class="skill-name"><img src="/img/skills/capcut.svg" alt="" class="skill-icon-svg" width="26" height="26" loading="lazy"> CapCut</div>
                         </div>
                         <div class="skill-item" data-level="4">
-                            <div class="skill-name"><img src="https://upload.wikimedia.org/wikipedia/commons/c/cb/Adobe_After_Effects_CC_icon.svg" alt="" class="skill-icon-svg" width="26" height="26" loading="lazy"> Adobe After Effects</div>
+                            <div class="skill-name"><img src="/img/skills/adobe-after-effects.svg" alt="" class="skill-icon-svg" width="26" height="26" loading="lazy"> Adobe After Effects</div>
                         </div>
                         <div class="skill-item" data-level="4">
-                            <div class="skill-name"><img src="https://upload.wikimedia.org/wikipedia/commons/4/40/Adobe_Premiere_Pro_CC_icon.svg" alt="" class="skill-icon-svg" width="26" height="26" loading="lazy"> Adobe Premiere Pro</div>
+                            <div class="skill-name"><img src="/img/skills/adobe-premiere-pro.svg" alt="" class="skill-icon-svg" width="26" height="26" loading="lazy"> Adobe Premiere Pro</div>
                         </div>
                     </div>
                 </div>
@@ -297,16 +296,16 @@
                     <h3 class="category-title translate" data-pt="Desenvolvimento" data-en="Development">Desenvolvimento</h3>
                     <div class="skills-list">
                         <div class="skill-item" data-level="4">
-                            <div class="skill-name"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/html5/html5-original.svg" alt="" class="skill-icon-svg" width="26" height="26" loading="lazy"> HTML5</div>
+                            <div class="skill-name"><img src="/img/skills/html5.svg" alt="" class="skill-icon-svg" width="26" height="26" loading="lazy"> HTML5</div>
                         </div>
                         <div class="skill-item" data-level="3">
-                            <div class="skill-name"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/supabase/supabase-original.svg" alt="" class="skill-icon-svg" width="26" height="26" loading="lazy"> Supabase</div>
+                            <div class="skill-name"><img src="/img/skills/supabase.svg" alt="" class="skill-icon-svg" width="26" height="26" loading="lazy"> Supabase</div>
                         </div>
                         <div class="skill-item" data-level="4">
-                            <div class="skill-name"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/css3/css3-original.svg" alt="" class="skill-icon-svg" width="26" height="26" loading="lazy"> CSS</div>
+                            <div class="skill-name"><img src="/img/skills/css3.svg" alt="" class="skill-icon-svg" width="26" height="26" loading="lazy"> CSS</div>
                         </div>
                         <div class="skill-item" data-level="3">
-                            <div class="skill-name"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/javascript/javascript-original.svg" alt="" class="skill-icon-svg" width="26" height="26" loading="lazy"> JavaScript</div>
+                            <div class="skill-name"><img src="/img/skills/javascript.svg" alt="" class="skill-icon-svg" width="26" height="26" loading="lazy"> JavaScript</div>
                         </div>
                     </div>
                 </div>
@@ -316,13 +315,13 @@
                     <h3 class="category-title translate" data-pt="Outros..." data-en="Others...">Outros...</h3>
                     <div class="skills-list">
                         <div class="skill-item" data-level="3">
-                            <div class="skill-name"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/blender/blender-original.svg" alt="" class="skill-icon-svg" width="26" height="26" loading="lazy"> Blender</div>
+                            <div class="skill-name"><img src="/img/skills/blender.svg" alt="" class="skill-icon-svg" width="26" height="26" loading="lazy"> Blender</div>
                         </div>
                         <div class="skill-item" data-level="4">
-                            <div class="skill-name"><img src="https://upload.wikimedia.org/wikipedia/commons/3/30/Google_Sheets_logo_%282014-2020%29.svg" alt="" class="skill-icon-svg" width="26" height="26" loading="lazy"> <span class="translate" data-pt="Google Planilhas" data-en="Google Sheets">Google Planilhas</span></div>
+                            <div class="skill-name"><img src="/img/skills/google-sheets.svg" alt="" class="skill-icon-svg" width="26" height="26" loading="lazy"> <span class="translate" data-pt="Google Planilhas" data-en="Google Sheets">Google Planilhas</span></div>
                         </div>
                         <div class="skill-item" data-level="4">
-                            <div class="skill-name"><img src="https://upload.wikimedia.org/wikipedia/commons/0/01/Google_Docs_logo_%282014-2020%29.svg" alt="" class="skill-icon-svg" width="26" height="26" loading="lazy"> Google Docs</div>
+                            <div class="skill-name"><img src="/img/skills/google-docs.svg" alt="" class="skill-icon-svg" width="26" height="26" loading="lazy"> Google Docs</div>
                         </div>
                     </div>
                 </div>
@@ -333,7 +332,8 @@
         </section>
 
         <!-- ================= EXPERIÊNCIA ================= -->
-        <section id="experiencia" class="experience section-spacing reveal">
+        <!-- Carreira oculta a pedido (29/12/2026). Para voltar: tirar "hidden" daqui e dos dois links #experiencia -->
+        <section id="experiencia" hidden class="experience section-spacing reveal">
             <div class="section-header">
                 <span class="section-number translate" data-pt="experiência" data-en="experience">experiência</span>
                 <h2 class="section-title translate" data-pt="<span>Minha</span> Carreira" data-en="<span>My</span> Career"><span>Minha</span> Carreira</h2>
@@ -497,7 +497,7 @@
                      data-modal-tech="Photoshop | Illustrator | After Effects"
                      data-modal-link="https://www.instagram.com/afrogalaxia/"
                      data-modal-link-pt="Ver no Instagram" data-modal-link-en="See on Instagram"
-                     data-modal-gallery="/img/afro/id-painel.webp | /img/afro/id-painel-sm.webp, /img/afro/id-conceito.webp | /img/afro/id-conceito-sm.webp, /img/afro/id-construcao.webp | /img/afro/id-construcao-sm.webp, /img/afro/id-simbolo.webp | /img/afro/id-simbolo-sm.webp, /img/afro/id-motion.mp4 | /img/afro/id-motion-sm.webp | /img/afro/id-motion.webp, /img/afro/id-versoes.webp | /img/afro/id-versoes-sm.webp, /img/afro/id-paleta.webp | /img/afro/id-paleta-sm.webp, /img/afro/id-tipografia.webp | /img/afro/id-tipografia-sm.webp, /img/afro/id-padrao.webp | /img/afro/id-padrao-sm.webp, /img/afro/id-elementos.webp | /img/afro/id-elementos-sm.webp, /img/afro/id-manual.webp | /img/afro/id-manual-sm.webp, /img/afro/save-the-date-2.webp | /img/afro/save-the-date-2-sm.webp, /img/afro/id-feed.webp | /img/afro/id-feed-sm.webp, /img/afro/tiago-banha.webp | /img/afro/tiago-banha-sm.webp, /img/afro/larissa-rodrigues.webp | /img/afro/larissa-rodrigues-sm.webp, /img/afro/vem-conhecer.webp | /img/afro/vem-conhecer-sm.webp"
+                     data-modal-gallery="/img/afro/id-painel.webp | /img/afro/id-painel-sm.webp, /img/afro/id-conceito.webp | /img/afro/id-conceito-sm.webp, /img/afro/id-construcao.webp | /img/afro/id-construcao-sm.webp, /img/afro/id-simbolo.webp | /img/afro/id-simbolo-sm.webp, /img/afro/id-motion.mp4 | /img/afro/id-motion-sm.webp | /img/afro/id-motion.webp, /img/afro/id-versoes.webp | /img/afro/id-versoes-sm.webp, /img/afro/id-paleta.webp | /img/afro/id-paleta-sm.webp, /img/afro/id-tipografia.webp | /img/afro/id-tipografia-sm.webp, /img/afro/id-padrao.webp | /img/afro/id-padrao-sm.webp, /img/afro/id-elementos.webp | /img/afro/id-elementos-sm.webp, /img/afro/id-manual.webp | /img/afro/id-manual-sm.webp, /img/afro/save-the-date-2.webp | /img/afro/save-the-date-2-sm.webp, /img/afro/id-feed.webp | /img/afro/id-feed-sm.webp, /img/afro/tiago-banha.webp | /img/afro/tiago-banha-sm.webp, /img/afro/larissa-rodrigues.webp | /img/afro/larissa-rodrigues-sm.webp, /img/afro/vem-conhecer.webp | /img/afro/vem-conhecer-sm.webp, /img/afro/cartaz-23-out.webp | /img/afro/cartaz-23-out-sm.webp, /img/afro/comunicacao-br-1.webp | /img/afro/comunicacao-br-1-sm.webp, /img/afro/comunicacao-br-2.webp | /img/afro/comunicacao-br-2-sm.webp, /img/afro/comunicacao-br-3.webp | /img/afro/comunicacao-br-3-sm.webp, /img/afro/comunicacao-br-4.webp | /img/afro/comunicacao-br-4-sm.webp, /img/afro/comunicacao-br-5.webp | /img/afro/comunicacao-br-5-sm.webp, /img/afro/comunicacao-br-6.webp | /img/afro/comunicacao-br-6-sm.webp, /img/afro/motion-marrom.mp4 | /img/afro/motion-marrom-sm.webp | /img/afro/motion-marrom.webp"
                      data-modal-captions="A marca inteira em um só painel: logotipo, símbolo, cores, letras e grafismos. | O ponto de partida: dois símbolos ancestrais, o atabaque e o Sankofa, o pássaro que olha para o passado para construir o futuro. | Do texto ao logotipo: letras em Remah Pro, encaixe das palavras em curva e versão final, com cortes e o Sankofa dentro do O. | O O do logotipo vira símbolo e funciona sozinho, como no avatar do perfil. | A assinatura animada: o símbolo recebe a coroa e abre o logotipo. | Logotipo e símbolo testados sobre as cores da marca. | Paleta terrosa com amarelo, laranja e azul para dar energia às peças. | Naughty Monster nos títulos, Remah Pro em momentos pontuais e SF Pro Display nos textos. | Padrão geométrico inspirado em estampas africanas, com uma versão para cada cor. | Formas de apoio: sóis, flores e geometrias que montam cada peça. | Tudo documentado no manual de marca. | A identidade em uso: os cartazes do save the date. | A identidade em uso: o feed de divulgação do evento."
                      data-modal-captions-en="The whole brand on one board: logo, symbol, colors, type and graphics. | The starting point: two ancestral symbols, the atabaque drum and the Sankofa, the bird that looks to the past to build the future. | From type to logo: letters in Remah Pro, words locked into a curve, and the final version, with cuts and the Sankofa inside the O. | The O becomes a standalone symbol, as in the profile avatar. | The animated signature: the symbol gets its crown and opens into the logo. | Logo and symbol tested on the brand colors. | An earthy palette, with yellow, orange and blue bringing energy to the pieces. | Naughty Monster for headlines, Remah Pro for special moments and SF Pro Display for body text. | Geometric pattern inspired by African prints, with one version for each color. | Supporting shapes: suns, flowers and geometric forms that build each piece. | Everything documented in the brand manual. | The identity in use: the save the date posters. | The identity in use: the event’s Instagram feed."
                      data-modal-desc="Identidade visual completa de um evento sobre comunicação e identidade negra, da qual fui o principal responsável. O logotipo une letras customizadas a dois símbolos ancestrais, o atabaque e o Sankofa. Dele nasceram o símbolo, a paleta, o padrão gráfico, a assinatura animada, o manual de marca e as peças de divulgação."
@@ -541,9 +541,9 @@
                      data-modal-cat="EDIÇÃO DE VÍDEO"
                      data-modal-cat-en="VIDEO EDITING"
                      data-modal-tech="Premiere Pro | After Effects"
-                     data-modal-gallery="/img/eventos/aftermovie-dj.mp4 | /img/eventos/aftermovie-dj-sm.webp | /img/eventos/aftermovie-dj.webp, /img/eventos/casamento.mp4 | /img/eventos/casamento-sm.webp | /img/eventos/casamento.webp, /img/eventos/runt.mp4 | /img/eventos/runt-sm.webp | /img/eventos/runt.webp, /img/eventos/natal-doces.mp4 | /img/eventos/natal-doces-sm.webp | /img/eventos/natal-doces.webp"
-                     data-modal-desc="Festa com DJ, casamento, corrida e Natal das crianças. Cada corte acompanha a música, e a cor muda com o clima de cada momento."
-                     data-modal-desc-en="A DJ party, a wedding, a running event and a children&#x27;s Christmas. Every cut follows the music, and the color shifts with the mood of each moment.">
+                     data-modal-gallery="/img/eventos/aftermovie-dj.mp4 | /img/eventos/aftermovie-dj-sm.webp | /img/eventos/aftermovie-dj.webp, /img/eventos/casamento.mp4 | /img/eventos/casamento-sm.webp | /img/eventos/casamento.webp, /img/eventos/runt.mp4 | /img/eventos/runt-sm.webp | /img/eventos/runt.webp, /img/eventos/natal-doces.mp4 | /img/eventos/natal-doces-sm.webp | /img/eventos/natal-doces.webp, /img/eventos/agathos.mp4 | /img/eventos/agathos-sm.webp | /img/eventos/agathos.webp"
+                     data-modal-desc="Festa com DJ, casamento, corrida, Natal das crianças e um evento de beleza. Cada corte acompanha a música, e a cor muda com o clima de cada momento."
+                     data-modal-desc-en="A DJ party, a wedding, a running event, a children&#x27;s Christmas and a beauty event. Every cut follows the music, and the color shifts with the mood of each moment.">
 
                     <div class="project-thumb">
                         <img src="/img/eventos/capa.webp" alt="" width="1200" height="774" loading="lazy" decoding="async">
@@ -567,7 +567,7 @@
                      data-modal-desc-en="The bakery&#x27;s Christmas campaign in vertical videos: a compilation cut to the beat, table setting, a talking video and a butter cookie ad. Pace, color and captions made for Reels and Stories.">
 
                     <div class="project-thumb">
-                        <video class="thumb-video" autoplay muted loop playsinline preload="none" poster="/img/priscilla/capa.webp" aria-hidden="true">
+                        <video class="thumb-video" muted loop playsinline preload="none" poster="/img/priscilla/capa.webp" aria-hidden="true">
                             <source src="/img/priscilla/capa.mp4" type="video/mp4">
                         </video>
                     </div>
@@ -585,7 +585,7 @@
                      data-modal-cat="MOTION"
                      data-modal-cat-en="MOTION"
                      data-modal-tech="After Effects | Illustrator | Photoshop"
-                     data-modal-gallery="/img/lounge/marca.mp4 | /img/lounge/marca-sm.webp | /img/lounge/marca.webp, /img/lounge/petiscos-2.mp4 | /img/lounge/petiscos-2-sm.webp | /img/lounge/petiscos-2.webp, /img/lounge/verao-071.mp4 | /img/lounge/verao-071-sm.webp | /img/lounge/verao-071.webp, /img/lounge/heineken-10.mp4 | /img/lounge/heineken-10-sm.webp | /img/lounge/heineken-10.webp, /img/lounge/agenda.mp4 | /img/lounge/agenda-sm.webp | /img/lounge/agenda.webp"
+                     data-modal-gallery="/img/lounge/marca.mp4 | /img/lounge/marca-sm.webp | /img/lounge/marca.webp, /img/lounge/petiscos-2.mp4 | /img/lounge/petiscos-2-sm.webp | /img/lounge/petiscos-2.webp, /img/lounge/verao-071.mp4 | /img/lounge/verao-071-sm.webp | /img/lounge/verao-071.webp, /img/lounge/heineken-10.mp4 | /img/lounge/heineken-10-sm.webp | /img/lounge/heineken-10.webp, /img/lounge/agenda.mp4 | /img/lounge/agenda-sm.webp | /img/lounge/agenda.webp, /img/lounge/marca-2d.mp4 | /img/lounge/marca-2d-sm.webp | /img/lounge/marca-2d.webp, /img/lounge/petiscos-led.mp4 | /img/lounge/petiscos-led-sm.webp | /img/lounge/petiscos-led.webp, /img/lounge/heineken-arte.webp | /img/lounge/heineken-arte-sm.webp, /img/lounge/batata-led.webp | /img/lounge/batata-led-sm.webp, /img/lounge/coxinha-led.webp | /img/lounge/coxinha-led-sm.webp, /img/lounge/pastel-led.webp | /img/lounge/pastel-led-sm.webp, /img/lounge/verao-batata.webp | /img/lounge/verao-batata-sm.webp, /img/lounge/verao-coxinha.webp | /img/lounge/verao-coxinha-sm.webp, /img/lounge/verao-pastel.webp | /img/lounge/verao-pastel-sm.webp"
                      data-modal-desc="Motions para um bar em Salvador: a marca acendendo como letreiro de neon e as peças de promoção e agenda para stories."
                      data-modal-desc-en="Motion pieces for a bar in Salvador: the logo lighting up as a neon sign, plus promo and weekly schedule stories.">
 
@@ -606,12 +606,12 @@
                      data-modal-cat="EDIÇÃO DE VÍDEO"
                      data-modal-cat-en="VIDEO EDITING"
                      data-modal-tech="Premiere Pro | After Effects"
-                     data-modal-gallery="/img/adriana/bate-bola.mp4 | /img/adriana/bate-bola-sm.webp | /img/adriana/bate-bola.webp, /img/adriana/natal-joias.mp4 | /img/adriana/natal-joias-sm.webp | /img/adriana/natal-joias.webp, /img/adriana/presentes-500.mp4 | /img/adriana/presentes-500-sm.webp | /img/adriana/presentes-500.webp, /img/adriana/natal-magia.mp4 | /img/adriana/natal-magia-sm.webp | /img/adriana/natal-magia.webp, /img/adriana/natal-evento.mp4 | /img/adriana/natal-evento-sm.webp | /img/adriana/natal-evento.webp"
-                     data-modal-desc="Vídeos de fim de ano para a joalheria: bate-bola entre mãe e filha, mensagem de Natal, presentes de até R$ 500 e a cobertura do evento na loja. Legendas e cards acompanham o tom sofisticado da marca."
-                     data-modal-desc-en="Holiday videos for the jewelry store: a mother-and-daughter Q&amp;A, a Christmas message, gifts up to R$ 500 and coverage of the in-store event. Captions and cards follow the brand&#x27;s sophisticated tone.">
+                     data-modal-gallery="/img/adriana/bate-bola.mp4 | /img/adriana/bate-bola-sm.webp | /img/adriana/bate-bola.webp, /img/adriana/natal-joias.mp4 | /img/adriana/natal-joias-sm.webp | /img/adriana/natal-joias.webp, /img/adriana/presentes-500.mp4 | /img/adriana/presentes-500-sm.webp | /img/adriana/presentes-500.webp, /img/adriana/natal-magia.mp4 | /img/adriana/natal-magia-sm.webp | /img/adriana/natal-magia.webp, /img/adriana/natal-evento.mp4 | /img/adriana/natal-evento-sm.webp | /img/adriana/natal-evento.webp, /img/adriana/joias-1000.mp4 | /img/adriana/joias-1000-sm.webp | /img/adriana/joias-1000.webp"
+                     data-modal-desc="Vídeos de fim de ano para a joalheria: bate-bola entre mãe e filha, mensagem de Natal, seleções de joias para presente e a cobertura do evento na loja. Legendas e cards acompanham o tom sofisticado da marca."
+                     data-modal-desc-en="Holiday videos for the jewelry store: a mother-and-daughter Q&amp;A, a Christmas message, jewelry gift selections and coverage of the in-store event. Captions and cards follow the brand&#x27;s sophisticated tone.">
 
                     <div class="project-thumb">
-                        <video class="thumb-video" autoplay muted loop playsinline preload="none" poster="/img/adriana/capa.webp" aria-hidden="true">
+                        <video class="thumb-video" muted loop playsinline preload="none" poster="/img/adriana/capa.webp" aria-hidden="true">
                             <source src="/img/adriana/capa.mp4" type="video/mp4">
                         </video>
                     </div>
@@ -629,12 +629,12 @@
                      data-modal-cat="EDIÇÃO DE VÍDEO"
                      data-modal-cat-en="VIDEO EDITING"
                      data-modal-tech="Premiere Pro | Caption PRO"
-                     data-modal-gallery="/img/reels/atta.mp4 | /img/reels/atta-sm.webp | /img/reels/atta.webp, /img/reels/bate-bola.mp4 | /img/reels/bate-bola-sm.webp | /img/reels/bate-bola.webp, /img/reels/hot-yoga.mp4 | /img/reels/hot-yoga-sm.webp | /img/reels/hot-yoga.webp, /img/reels/gabriel-feed.mp4 | /img/reels/gabriel-feed-sm.webp | /img/reels/gabriel-feed.webp, /img/reels/gabriel-story.mp4 | /img/reels/gabriel-story-sm.webp | /img/reels/gabriel-story.webp, /img/reels/look.mp4 | /img/reels/look-sm.webp | /img/reels/look.webp, /img/reels/tecnologia.mp4 | /img/reels/tecnologia-sm.webp | /img/reels/tecnologia.webp"
+                     data-modal-gallery="/img/reels/atta.mp4 | /img/reels/atta-sm.webp | /img/reels/atta.webp, /img/reels/bate-bola.mp4 | /img/reels/bate-bola-sm.webp | /img/reels/bate-bola.webp, /img/reels/hot-yoga.mp4 | /img/reels/hot-yoga-sm.webp | /img/reels/hot-yoga.webp, /img/reels/gabriel-feed.mp4 | /img/reels/gabriel-feed-sm.webp | /img/reels/gabriel-feed.webp, /img/reels/gabriel-story.mp4 | /img/reels/gabriel-story-sm.webp | /img/reels/gabriel-story.webp, /img/reels/look.mp4 | /img/reels/look-sm.webp | /img/reels/look.webp, /img/reels/tecnologia.mp4 | /img/reels/tecnologia-sm.webp | /img/reels/tecnologia.webp, /img/reels/atta-2.mp4 | /img/reels/atta-2-sm.webp | /img/reels/atta-2.webp"
                      data-modal-desc="Reels e Stories para perfis de saúde, bem-estar, moda e tecnologia. Legendas estilizadas e cortes no ritmo da fala, com foco em prender a atenção nos primeiros segundos."
                      data-modal-desc-en="Reels and Stories for health, wellness, fashion and tech profiles. Styled captions and cuts that follow the speech, focused on hooking viewers in the first seconds.">
 
                     <div class="project-thumb">
-                        <video class="thumb-video" autoplay muted loop playsinline preload="none" poster="/img/reels/capa.webp" aria-hidden="true">
+                        <video class="thumb-video" muted loop playsinline preload="none" poster="/img/reels/capa.webp" aria-hidden="true">
                             <source src="/img/reels/capa.mp4" type="video/mp4">
                         </video>
                     </div>
@@ -722,7 +722,7 @@
                      data-modal-desc-en="Fan-made site with an interactive map of over 4,500 points in 154 categories, with search, filters and per-district progress. Includes trophy and challenge checklists synced between phone and computer.">
 
                     <div class="project-thumb">
-                        <img src="/img/gta6/capa.webp" alt="" width="900" height="506" loading="lazy" decoding="async">
+                        <img src="/img/gta6/capa-2.webp" alt="" width="1200" height="774" loading="lazy" decoding="async">
                     </div>
                     <div class="project-info">
                         <span class="proj-cat translate" data-pt="DESENVOLVIMENTO" data-en="DEVELOPMENT">DESENVOLVIMENTO</span>
@@ -759,9 +759,9 @@
                      data-modal-cat="EDIÇÃO DE VÍDEO"
                      data-modal-cat-en="VIDEO EDITING"
                      data-modal-tech="Premiere Pro | After Effects"
-                     data-modal-gallery="/img/juliana/massa-muscular.mp4 | /img/juliana/massa-muscular-sm.webp | /img/juliana/massa-muscular.webp, /img/juliana/treino.mp4 | /img/juliana/treino-sm.webp | /img/juliana/treino.webp"
-                     data-modal-desc="Reels para médica em Salvador: um vídeo falado, com legendas que destacam as palavras-chave, e um treino montado na batida da música."
-                     data-modal-desc-en="Reels for a doctor in Salvador: a talking video, with captions that highlight the key words, and a workout cut to the beat.">
+                     data-modal-gallery="/img/juliana/massa-muscular.mp4 | /img/juliana/massa-muscular-sm.webp | /img/juliana/massa-muscular.webp, /img/juliana/treino.mp4 | /img/juliana/treino-sm.webp | /img/juliana/treino.webp, /img/juliana/longevidade.mp4 | /img/juliana/longevidade-sm.webp | /img/juliana/longevidade.webp"
+                     data-modal-desc="Reels para médica em Salvador: vídeos falados, com legendas que destacam as palavras-chave, e um treino montado na batida da música."
+                     data-modal-desc-en="Reels for a doctor in Salvador: talking videos, with captions that highlight the key words, and a workout cut to the beat.">
 
                     <div class="project-thumb">
                         <img src="/img/juliana/capa.webp" alt="" width="1200" height="774" loading="lazy" decoding="async">
@@ -780,18 +780,39 @@
                      data-modal-cat="EDIÇÃO DE VÍDEO"
                      data-modal-cat-en="VIDEO EDITING"
                      data-modal-tech="Premiere Pro | Caption PRO"
-                     data-modal-gallery="/img/medico/coffee.mp4 | /img/medico/coffee-sm.webp | /img/medico/coffee.webp, /img/medico/wpath.mp4 | /img/medico/wpath-sm.webp | /img/medico/wpath.webp, /img/medico/linearz.mp4 | /img/medico/linearz-sm.webp | /img/medico/linearz.webp, /img/medico/cafeina.mp4 | /img/medico/cafeina-sm.webp | /img/medico/cafeina.webp"
+                     data-modal-gallery="/img/medico/coffee.mp4 | /img/medico/coffee-sm.webp | /img/medico/coffee.webp, /img/medico/wpath.mp4 | /img/medico/wpath-sm.webp | /img/medico/wpath.webp, /img/medico/linearz.mp4 | /img/medico/linearz-sm.webp | /img/medico/linearz.webp, /img/medico/cafeina.mp4 | /img/medico/cafeina-sm.webp | /img/medico/cafeina.webp, /img/medico/reposicao-hormonal.mp4 | /img/medico/reposicao-hormonal-sm.webp | /img/medico/reposicao-hormonal.webp, /img/medico/coffee-terca.mp4 | /img/medico/coffee-terca-sm.webp | /img/medico/coffee-terca.webp"
                      data-modal-desc="Vídeos que explicam temas técnicos, como suplementação e atualizações científicas, de um jeito fácil de acompanhar. A palavra-chave ganha destaque na legenda e as imagens de apoio ilustram a fala."
                      data-modal-desc-en="Videos that explain technical topics, such as supplementation and scientific updates, in an easy-to-follow way. Captions highlight the key word and B-roll illustrates what is being said.">
 
                     <div class="project-thumb">
-                        <video class="thumb-video" autoplay muted loop playsinline preload="none" poster="/img/medico/capa.webp" aria-hidden="true">
+                        <video class="thumb-video" muted loop playsinline preload="none" poster="/img/medico/capa.webp" aria-hidden="true">
                             <source src="/img/medico/capa.mp4" type="video/mp4">
                         </video>
                     </div>
                     <div class="project-info">
                         <span class="proj-cat translate" data-pt="EDIÇÃO DE VÍDEO" data-en="VIDEO EDITING">EDIÇÃO DE VÍDEO</span>
                         <h4 class="translate" data-pt="Conteúdo Médico" data-en="Medical Content">Conteúdo Médico</h4>
+                        <span class="proj-techs">Premiere Pro | Caption PRO</span>
+                    </div>
+                </div>
+
+                <!-- Dr. Ubirajara Barroso -->
+                <div class="project-card" role="button" tabindex="0" aria-haspopup="dialog" data-category="video"
+                     data-modal-title="Dr. Ubirajara Barroso"
+                     data-modal-title-en="Dr. Ubirajara Barroso"
+                     data-modal-cat="EDIÇÃO DE VÍDEO"
+                     data-modal-cat-en="VIDEO EDITING"
+                     data-modal-tech="Premiere Pro | Caption PRO"
+                     data-modal-gallery="/img/ubirajara/medicina-redefinida.mp4 | /img/ubirajara/medicina-redefinida-sm.webp | /img/ubirajara/medicina-redefinida.webp, /img/ubirajara/congresso-egito.mp4 | /img/ubirajara/congresso-egito-sm.webp | /img/ubirajara/congresso-egito.webp, /img/ubirajara/neuromodulacao.mp4 | /img/ubirajara/neuromodulacao-sm.webp | /img/ubirajara/neuromodulacao.webp, /img/ubirajara/vulva-e-vagina.mp4 | /img/ubirajara/vulva-e-vagina-sm.webp | /img/ubirajara/vulva-e-vagina.webp"
+                     data-modal-desc="Reels falados sobre medicina, carreira e congressos. Legendas com a palavra-chave em destaque, imagens de apoio em cards e tela dividida."
+                     data-modal-desc-en="Talking reels on medicine, career and conferences. Captions highlight the key word, with B-roll in cards and split screen.">
+
+                    <div class="project-thumb">
+                        <img src="/img/ubirajara/capa.webp" alt="" width="1200" height="774" loading="lazy" decoding="async">
+                    </div>
+                    <div class="project-info">
+                        <span class="proj-cat translate" data-pt="EDIÇÃO DE VÍDEO" data-en="VIDEO EDITING">EDIÇÃO DE VÍDEO</span>
+                        <h4 class="translate" data-pt="Dr. Ubirajara Barroso" data-en="Dr. Ubirajara Barroso">Dr. Ubirajara Barroso</h4>
                         <span class="proj-techs">Premiere Pro | Caption PRO</span>
                     </div>
                 </div>
@@ -824,12 +845,12 @@
                      data-modal-cat="SOCIAL MEDIA"
                      data-modal-cat-en="SOCIAL MEDIA"
                      data-modal-tech="Photoshop"
-                     data-modal-gallery="/img/caiotips/super-odd.webp | /img/caiotips/super-odd-sm.webp, /img/caiotips/real-x-bar.webp | /img/caiotips/real-x-bar-sm.webp, /img/caiotips/resultados-maio.webp | /img/caiotips/resultados-maio-sm.webp, /img/caiotips/alavancagem.webp | /img/caiotips/alavancagem-sm.webp, /img/caiotips/sp-x-cor-stories.webp | /img/caiotips/sp-x-cor-stories-sm.webp, /img/caiotips/bingo.webp | /img/caiotips/bingo-sm.webp, /img/caiotips/mil-x-lec.webp | /img/caiotips/mil-x-lec-sm.webp"
+                     data-modal-gallery="/img/caiotips/super-odd.webp | /img/caiotips/super-odd-sm.webp, /img/caiotips/real-x-bar.webp | /img/caiotips/real-x-bar-sm.webp, /img/caiotips/resultados-maio.webp | /img/caiotips/resultados-maio-sm.webp, /img/caiotips/alavancagem.webp | /img/caiotips/alavancagem-sm.webp, /img/caiotips/sp-x-cor-stories.webp | /img/caiotips/sp-x-cor-stories-sm.webp, /img/caiotips/bingo.webp | /img/caiotips/bingo-sm.webp, /img/caiotips/mil-x-lec.webp | /img/caiotips/mil-x-lec-sm.webp, /img/caiotips/gua-x-san.webp | /img/caiotips/gua-x-san-sm.webp"
                      data-modal-desc="Artes esportivas para feed e stories: jogos, Super Odd, resultados do mês e alavancagem do dia. Composição de jogadores e identidade única em todos os formatos."
                      data-modal-desc-en="Sports artwork for feed and stories: matches, Super Odd, monthly results and daily picks. Player compositions and one consistent identity across formats.">
 
                     <div class="project-thumb">
-                        <img src="/img/caiotips/capa.webp" alt="" width="900" height="506" loading="lazy" decoding="async">
+                        <img src="/img/caiotips/capa-2.webp" alt="" width="1200" height="774" loading="lazy" decoding="async">
                     </div>
                     <div class="project-info">
                         <span class="proj-cat">SOCIAL MEDIA</span>
@@ -845,12 +866,12 @@
                      data-modal-cat="SOCIAL MEDIA"
                      data-modal-cat-en="SOCIAL MEDIA"
                      data-modal-tech="Photoshop | Illustrator | Premiere Pro"
-                     data-modal-gallery="/img/social/point-bebidas.webp | /img/social/point-bebidas-sm.webp, /img/social/point-burger.webp | /img/social/point-burger-sm.webp, /img/social/afterzinho-27.webp | /img/social/afterzinho-27-sm.webp, /img/social/lounge-tbt.webp | /img/social/lounge-tbt-sm.webp, /img/social/fidelis-desktop.webp | /img/social/fidelis-desktop-sm.webp, /img/social/fidelis-celular.webp | /img/social/fidelis-celular-sm.webp, /img/social/verao071.webp | /img/social/verao071-sm.webp, /img/social/galaxia-natal.webp | /img/social/galaxia-natal-sm.webp, /img/social/rainha-promo.webp | /img/social/rainha-promo-sm.webp, /img/social/rainha-couro.webp | /img/social/rainha-couro-sm.webp, /img/social/optlaser-novo-produto.webp | /img/social/optlaser-novo-produto-sm.webp, /img/social/optlaser-qsfp-plus.webp | /img/social/optlaser-qsfp-plus-sm.webp, /img/social/optlaser-qsfp28.webp | /img/social/optlaser-qsfp28-sm.webp, /img/social/optlaser-zr4.webp | /img/social/optlaser-zr4-sm.webp, /img/social/optlaser-qsfpdd.webp | /img/social/optlaser-qsfpdd-sm.webp, /img/social/optlaser-consciencia.webp | /img/social/optlaser-consciencia-sm.webp, /img/social/optlaser-black-november.mp4 | /img/social/optlaser-black-november-sm.webp | /img/social/optlaser-black-november.webp, /img/social/consulti-outubro-rosa.webp | /img/social/consulti-outubro-rosa-sm.webp, /img/social/consulti-economia.webp | /img/social/consulti-economia-sm.webp, /img/social/consulti-conta.webp | /img/social/consulti-conta-sm.webp, /img/social/duo-vendas.webp | /img/social/duo-vendas-sm.webp, /img/social/duo-futuro.webp | /img/social/duo-futuro-sm.webp, /img/social/duo-resultados.webp | /img/social/duo-resultados-sm.webp, /img/social/duo-parceiros.webp | /img/social/duo-parceiros-sm.webp, /img/social/servicos-limpeza.webp | /img/social/servicos-limpeza-sm.webp, /img/social/servicos-tv.webp | /img/social/servicos-tv-sm.webp, /img/social/servicos-reparos.webp | /img/social/servicos-reparos-sm.webp"
-                     data-modal-desc="Promoções e flyers de bar, capa de Natal da Galáxia Comunicação, campanha de óculos da Fidelis, anúncios da Rainha Bancos de Couro e posts, stories e vídeos para marcas de fibra óptica (Optlaser), energia solar (Consulti), marketing digital (DUO) e serviços residenciais. Leitura rápida e chamada para ação, na identidade de cada marca."
-                     data-modal-desc-en="Bar promotions and flyers, a Christmas cover for Galáxia Comunicação, an eyewear campaign for Fidelis, ads for Rainha Bancos de Couro, and posts, stories and videos for brands in fiber optics (Optlaser), solar energy (Consulti), digital marketing (DUO) and home services. Quick to read, with a clear call to action, in each brand&#x27;s identity.">
+                     data-modal-gallery="/img/social/point-bebidas.webp | /img/social/point-bebidas-sm.webp, /img/social/point-burger.webp | /img/social/point-burger-sm.webp, /img/social/afterzinho-27.webp | /img/social/afterzinho-27-sm.webp, /img/social/lounge-tbt.webp | /img/social/lounge-tbt-sm.webp, /img/social/fidelis-desktop.webp | /img/social/fidelis-desktop-sm.webp, /img/social/fidelis-celular.webp | /img/social/fidelis-celular-sm.webp, /img/social/verao071.webp | /img/social/verao071-sm.webp, /img/social/galaxia-natal.webp | /img/social/galaxia-natal-sm.webp, /img/social/rainha-promo.webp | /img/social/rainha-promo-sm.webp, /img/social/rainha-couro.webp | /img/social/rainha-couro-sm.webp, /img/social/optlaser-novo-produto.webp | /img/social/optlaser-novo-produto-sm.webp, /img/social/optlaser-qsfp-plus.webp | /img/social/optlaser-qsfp-plus-sm.webp, /img/social/optlaser-qsfp28.webp | /img/social/optlaser-qsfp28-sm.webp, /img/social/optlaser-zr4.webp | /img/social/optlaser-zr4-sm.webp, /img/social/optlaser-qsfpdd.webp | /img/social/optlaser-qsfpdd-sm.webp, /img/social/optlaser-consciencia.webp | /img/social/optlaser-consciencia-sm.webp, /img/social/optlaser-black-november.mp4 | /img/social/optlaser-black-november-sm.webp | /img/social/optlaser-black-november.webp, /img/social/consulti-outubro-rosa.webp | /img/social/consulti-outubro-rosa-sm.webp, /img/social/consulti-economia.webp | /img/social/consulti-economia-sm.webp, /img/social/consulti-conta.webp | /img/social/consulti-conta-sm.webp, /img/social/duo-vendas.webp | /img/social/duo-vendas-sm.webp, /img/social/duo-futuro.webp | /img/social/duo-futuro-sm.webp, /img/social/duo-resultados.webp | /img/social/duo-resultados-sm.webp, /img/social/duo-parceiros.webp | /img/social/duo-parceiros-sm.webp, /img/social/servicos-limpeza.webp | /img/social/servicos-limpeza-sm.webp, /img/social/servicos-tv.webp | /img/social/servicos-tv-sm.webp, /img/social/servicos-reparos.webp | /img/social/servicos-reparos-sm.webp, /img/social/optlaser-promo-outubro.webp | /img/social/optlaser-promo-outubro-sm.webp, /img/social/banda-macarrao.webp | /img/social/banda-macarrao-sm.webp"
+                     data-modal-desc="Promoções e flyers de bar, cartaz de show, capa de Natal da Galáxia Comunicação, campanha de óculos da Fidelis, anúncios da Rainha Bancos de Couro e posts, stories e vídeos para marcas de fibra óptica (Optlaser), energia solar (Consulti), marketing digital (DUO) e serviços residenciais. Leitura rápida e chamada para ação, na identidade de cada marca."
+                     data-modal-desc-en="Bar promotions and flyers, a gig poster, a Christmas cover for Galáxia Comunicação, an eyewear campaign for Fidelis, ads for Rainha Bancos de Couro, and posts, stories and videos for brands in fiber optics (Optlaser), solar energy (Consulti), digital marketing (DUO) and home services. Quick to read, with a clear call to action, in each brand&#x27;s identity.">
 
                     <div class="project-thumb">
-                        <img src="/img/social/capa.webp" alt="" width="900" height="506" loading="lazy" decoding="async">
+                        <img src="/img/social/capa-3.webp" alt="" width="1200" height="774" loading="lazy" decoding="async">
                     </div>
                     <div class="project-info">
                         <span class="proj-cat">SOCIAL MEDIA</span>
@@ -868,12 +889,12 @@
                      data-modal-tech="Premiere Pro | After Effects | Photoshop"
                      data-modal-link="https://www.instagram.com/galaxiacomunicacao/"
                      data-modal-link-pt="Ver no Instagram" data-modal-link-en="See on Instagram"
-                     data-modal-gallery="/img/galaxia/motion-foguete.mp4 | /img/galaxia/motion-foguete-sm.webp | /img/galaxia/motion-foguete.webp, /img/galaxia/motion-celular.mp4 | /img/galaxia/motion-celular-sm.webp | /img/galaxia/motion-celular.webp, /img/galaxia/motion-rapido.mp4 | /img/galaxia/motion-rapido-sm.webp | /img/galaxia/motion-rapido.webp, /img/galaxia/crachas.webp | /img/galaxia/crachas-sm.webp, /img/galaxia/historia-carnaval.webp | /img/galaxia/historia-carnaval-sm.webp"
-                     data-modal-desc="Assinaturas animadas da agência, com o símbolo se montando em três versões, os crachás com foto da equipe e a capa do Reels sobre a história do Carnaval."
-                     data-modal-desc-en="Animated signatures for the agency, with the symbol assembling itself in three versions, plus the team’s photo badges and the cover for the Reel on the history of Carnival.">
+                     data-modal-gallery="/img/galaxia/motion-foguete.mp4 | /img/galaxia/motion-foguete-sm.webp | /img/galaxia/motion-foguete.webp, /img/galaxia/motion-celular.mp4 | /img/galaxia/motion-celular-sm.webp | /img/galaxia/motion-celular.webp, /img/galaxia/motion-rapido.mp4 | /img/galaxia/motion-rapido-sm.webp | /img/galaxia/motion-rapido.webp, /img/galaxia/crachas.webp | /img/galaxia/crachas-sm.webp, /img/galaxia/historia-carnaval.webp | /img/galaxia/historia-carnaval-sm.webp, /img/galaxia/cracha-mockup.webp | /img/galaxia/cracha-mockup-sm.webp, /img/galaxia/6-livros-1.webp | /img/galaxia/6-livros-1-sm.webp, /img/galaxia/6-livros-2.webp | /img/galaxia/6-livros-2-sm.webp, /img/galaxia/eles-venceram.webp | /img/galaxia/eles-venceram-sm.webp, /img/galaxia/capa-afropunk.webp | /img/galaxia/capa-afropunk-sm.webp, /img/galaxia/dia-do-designer.webp | /img/galaxia/dia-do-designer-sm.webp"
+                     data-modal-desc="Assinaturas animadas da agência, com o símbolo se montando em três versões, os crachás com foto da equipe, posts e capas de Reels."
+                     data-modal-desc-en="Animated signatures for the agency, with the symbol assembling itself in three versions, plus the team’s photo badges, posts and Reels covers.">
 
                     <div class="project-thumb">
-                        <img src="/img/galaxia/capa-motion.webp" alt="" width="1200" height="774" loading="lazy" decoding="async">
+                        <img src="/img/galaxia/capa-marca.webp" alt="" width="1200" height="774" loading="lazy" decoding="async">
                     </div>
                     <div class="project-info">
                         <span class="proj-cat translate" data-pt="MOTION E DESIGN" data-en="MOTION &amp; DESIGN">MOTION E DESIGN</span>
@@ -924,6 +945,69 @@
                     </div>
                 </div>
 
+                <!-- Ultrabox -->
+                <div class="project-card" role="button" tabindex="0" aria-haspopup="dialog" data-category="design"
+                     data-modal-title="Catálogo Ultrabox"
+                     data-modal-title-en="Ultrabox Catalog"
+                     data-modal-cat="EDITORIAL"
+                     data-modal-cat-en="EDITORIAL"
+                     data-modal-tech="Photoshop"
+                     data-modal-gallery="/img/ultrabox/pag-01.webp | /img/ultrabox/pag-01-sm.webp, /img/ultrabox/pag-02.webp | /img/ultrabox/pag-02-sm.webp, /img/ultrabox/pag-03.webp | /img/ultrabox/pag-03-sm.webp, /img/ultrabox/pag-04.webp | /img/ultrabox/pag-04-sm.webp, /img/ultrabox/pag-05.webp | /img/ultrabox/pag-05-sm.webp, /img/ultrabox/pag-06.webp | /img/ultrabox/pag-06-sm.webp, /img/ultrabox/pag-07.webp | /img/ultrabox/pag-07-sm.webp, /img/ultrabox/pag-08.webp | /img/ultrabox/pag-08-sm.webp, /img/ultrabox/pag-09.webp | /img/ultrabox/pag-09-sm.webp, /img/ultrabox/pag-10.webp | /img/ultrabox/pag-10-sm.webp, /img/ultrabox/pag-11.webp | /img/ultrabox/pag-11-sm.webp, /img/ultrabox/pag-12.webp | /img/ultrabox/pag-12-sm.webp, /img/ultrabox/pag-13.webp | /img/ultrabox/pag-13-sm.webp, /img/ultrabox/pag-14.webp | /img/ultrabox/pag-14-sm.webp, /img/ultrabox/pag-15.webp | /img/ultrabox/pag-15-sm.webp, /img/ultrabox/pag-16.webp | /img/ultrabox/pag-16-sm.webp, /img/ultrabox/pag-17.webp | /img/ultrabox/pag-17-sm.webp, /img/ultrabox/pag-18.webp | /img/ultrabox/pag-18-sm.webp, /img/ultrabox/pag-19.webp | /img/ultrabox/pag-19-sm.webp, /img/ultrabox/pag-20.webp | /img/ultrabox/pag-20-sm.webp"
+                     data-modal-desc="Catálogo de 20 páginas para uma marca de camas: apresentação, índice, modelos com medidas e a cartela de cores e tecidos."
+                     data-modal-desc-en="A 20-page catalog for a bed brand: introduction, index, models with measurements and the color and fabric chart.">
+
+                    <div class="project-thumb">
+                        <img src="/img/ultrabox/capa-2.webp" alt="" width="1200" height="774" loading="lazy" decoding="async">
+                    </div>
+                    <div class="project-info">
+                        <span class="proj-cat translate" data-pt="EDITORIAL" data-en="EDITORIAL">EDITORIAL</span>
+                        <h4 class="translate" data-pt="Catálogo Ultrabox" data-en="Ultrabox Catalog">Catálogo Ultrabox</h4>
+                        <span class="proj-techs">Photoshop</span>
+                    </div>
+                </div>
+
+                <!-- DUO Company -->
+                <div class="project-card" role="button" tabindex="0" aria-haspopup="dialog" data-category="design"
+                     data-modal-title="DUO Company"
+                     data-modal-title-en="DUO Company"
+                     data-modal-cat="BRANDING"
+                     data-modal-cat-en="BRANDING"
+                     data-modal-tech="Photoshop | Illustrator"
+                     data-modal-gallery="/img/duo/identidade.webp | /img/duo/identidade-sm.webp, /img/duo/portfolio.webp | /img/duo/portfolio-sm.webp, /img/duo/impulsionando.webp | /img/duo/impulsionando-sm.webp, /img/duo/quem-somos.webp | /img/duo/quem-somos-sm.webp, /img/duo/parceiros.webp | /img/duo/parceiros-sm.webp"
+                     data-modal-desc="Identidade visual e peças da agência de marketing DUO Company: marca, portfólio e posts em dourado, creme e grafite."
+                     data-modal-desc-en="Visual identity and pieces for the marketing agency DUO Company: logo, portfolio and posts in gold, cream and graphite.">
+
+                    <div class="project-thumb">
+                        <img src="/img/duo/capa.webp" alt="" width="1200" height="774" loading="lazy" decoding="async">
+                    </div>
+                    <div class="project-info">
+                        <span class="proj-cat translate" data-pt="BRANDING" data-en="BRANDING">BRANDING</span>
+                        <h4 class="translate" data-pt="DUO Company" data-en="DUO Company">DUO Company</h4>
+                        <span class="proj-techs">Photoshop | Illustrator</span>
+                    </div>
+                </div>
+
+                <!-- Imóbi -->
+                <div class="project-card" role="button" tabindex="0" aria-haspopup="dialog" data-category="design"
+                     data-modal-title="Imóbi"
+                     data-modal-title-en="Imóbi"
+                     data-modal-cat="BRANDING"
+                     data-modal-cat-en="BRANDING"
+                     data-modal-tech="Illustrator"
+                     data-modal-gallery="/img/imobi/logotipo.webp | /img/imobi/logotipo-sm.webp, /img/imobi/simbolo.webp | /img/imobi/simbolo-sm.webp"
+                     data-modal-desc="Logotipo em que o pino de localização vira o O e, no símbolo, encontra uma casa."
+                     data-modal-desc-en="A logo where the location pin becomes the O and, in the symbol, meets a house.">
+
+                    <div class="project-thumb">
+                        <img src="/img/imobi/capa-2.webp" alt="" width="1200" height="774" loading="lazy" decoding="async">
+                    </div>
+                    <div class="project-info">
+                        <span class="proj-cat translate" data-pt="BRANDING" data-en="BRANDING">BRANDING</span>
+                        <h4 class="translate" data-pt="Imóbi" data-en="Imóbi">Imóbi</h4>
+                        <span class="proj-techs">Illustrator</span>
+                    </div>
+                </div>
+
                 <!-- Manual de Marca -->
                 <div class="project-card" role="button" tabindex="0" aria-haspopup="dialog" data-category="design"
                      data-modal-title="Manual de Marca"
@@ -931,7 +1015,7 @@
                      data-modal-cat="BRANDING"
                      data-modal-cat-en="BRANDING"
                      data-modal-tech="Illustrator | Photoshop"
-                     data-modal-gallery="/img/movare/introducao.webp | /img/movare/introducao-sm.webp, /img/movare/cores.webp | /img/movare/cores-sm.webp, /img/movare/tipografia.webp | /img/movare/tipografia-sm.webp, /img/movare/aplicacoes.webp | /img/movare/aplicacoes-sm.webp, /img/movare/mockup.webp | /img/movare/mockup-sm.webp"
+                     data-modal-gallery="/img/movare/introducao.webp | /img/movare/introducao-sm.webp, /img/movare/cores.webp | /img/movare/cores-sm.webp, /img/movare/tipografia.webp | /img/movare/tipografia-sm.webp, /img/movare/aplicacoes.webp | /img/movare/aplicacoes-sm.webp, /img/movare/mockup.webp | /img/movare/mockup-sm.webp, /img/movare/capa-manual.webp | /img/movare/capa-manual-sm.webp, /img/movare/paginas.webp | /img/movare/paginas-sm.webp, /img/movare/logo.webp | /img/movare/logo-sm.webp, /img/movare/envelope.webp | /img/movare/envelope-sm.webp"
                      data-modal-desc="Manual de identidade da Movare: conceito, logotipo, cores, tipografia e regras de aplicação. Tudo o que a marca precisa para manter o mesmo padrão em qualquer material."
                      data-modal-desc-en="Identity manual for Movare: concept, logo, colors, typography and usage rules. Everything the brand needs to stay consistent across any material.">
 
@@ -994,9 +1078,9 @@
                      data-modal-cat="CONCEPT ART"
                      data-modal-cat-en="CONCEPT ART"
                      data-modal-tech="Photoshop"
-                     data-modal-gallery="/img/concept/asafe.webp | /img/concept/asafe-sm.webp, /img/concept/anao.webp | /img/concept/anao-sm.webp, /img/concept/phin.webp | /img/concept/phin-sm.webp, /img/concept/grupo-noite.webp | /img/concept/grupo-noite-sm.webp, /img/concept/phin-processo.mp4 | /img/concept/phin-processo-sm.webp | /img/concept/phin-processo.webp, /img/concept/james.webp | /img/concept/james-sm.webp, /img/concept/james-concept.webp | /img/concept/james-concept-sm.webp"
-                     data-modal-desc="Personagens originais para RPG e projetos autorais: Asafe, o anão, Phin (com vídeo do processo) e James, com folha de conceito e variações de figurino."
-                     data-modal-desc-en="Original characters for RPG and personal projects: Asafe, the dwarf, Phin (with a process video) and James, with a concept sheet and outfit variations.">
+                     data-modal-gallery="/img/concept/asafe.webp | /img/concept/asafe-sm.webp, /img/concept/anao.webp | /img/concept/anao-sm.webp, /img/concept/phin.webp | /img/concept/phin-sm.webp, /img/concept/grupo-noite.webp | /img/concept/grupo-noite-sm.webp, /img/concept/phin-processo.mp4 | /img/concept/phin-processo-sm.webp | /img/concept/phin-processo.webp, /img/concept/james.webp | /img/concept/james-sm.webp, /img/concept/james-concept.webp | /img/concept/james-concept-sm.webp, /img/concept/anao-concept.webp | /img/concept/anao-concept-sm.webp, /img/concept/spider-man.webp | /img/concept/spider-man-sm.webp"
+                     data-modal-desc="Personagens originais para RPG e projetos autorais: Asafe, o anão, Phin (com vídeo do processo) e James, com folhas de conceito e variações de figurino. E um estudo do Homem-Aranha."
+                     data-modal-desc-en="Original characters for RPG and personal projects: Asafe, the dwarf, Phin (with a process video) and James, with concept sheets and outfit variations. Plus a Spider-Man study.">
 
                     <div class="project-thumb">
                         <img src="/img/concept/capa.webp" alt="" width="900" height="506" loading="lazy" decoding="async">
@@ -1015,7 +1099,7 @@
                      data-modal-cat="DESIGN"
                      data-modal-cat-en="DESIGN"
                      data-modal-tech="Photoshop"
-                     data-modal-gallery="/img/ilustracoes/final.webp | /img/ilustracoes/final-sm.webp, /img/ilustracoes/ellie.webp | /img/ilustracoes/ellie-sm.webp, /img/ilustracoes/lucia.webp | /img/ilustracoes/lucia-sm.webp, /img/ilustracoes/nascido-do-silencio.webp | /img/ilustracoes/nascido-do-silencio-sm.webp, /img/ilustracoes/shelby.webp | /img/ilustracoes/shelby-sm.webp, /img/ilustracoes/shelby-processo.webp | /img/ilustracoes/shelby-processo-sm.webp, /img/ilustracoes/chester.webp | /img/ilustracoes/chester-sm.webp, /img/ilustracoes/shelby-speedpaint.mp4 | /img/ilustracoes/shelby-speedpaint-sm.webp | /img/ilustracoes/shelby-speedpaint.webp"
+                     data-modal-gallery="/img/ilustracoes/final.webp | /img/ilustracoes/final-sm.webp, /img/ilustracoes/ellie.webp | /img/ilustracoes/ellie-sm.webp, /img/ilustracoes/lucia.webp | /img/ilustracoes/lucia-sm.webp, /img/ilustracoes/nascido-do-silencio.webp | /img/ilustracoes/nascido-do-silencio-sm.webp, /img/ilustracoes/shelby.webp | /img/ilustracoes/shelby-sm.webp, /img/ilustracoes/shelby-processo.webp | /img/ilustracoes/shelby-processo-sm.webp, /img/ilustracoes/chester.webp | /img/ilustracoes/chester-sm.webp, /img/ilustracoes/shelby-speedpaint.mp4 | /img/ilustracoes/shelby-speedpaint-sm.webp | /img/ilustracoes/shelby-speedpaint.webp, /img/ilustracoes/autorretrato-gta.webp | /img/ilustracoes/autorretrato-gta-sm.webp, /img/ilustracoes/praia-gta.webp | /img/ilustracoes/praia-gta-sm.webp, /img/ilustracoes/medi.webp | /img/ilustracoes/medi-sm.webp, /img/ilustracoes/passaro.webp | /img/ilustracoes/passaro-sm.webp"
                      data-modal-desc="Ilustrações autorais em diferentes estilos e técnicas, que mostram minha versatilidade em composição, cor e narrativa visual."
                      data-modal-desc-en="Original illustrations in different styles and techniques, showing my range in composition, color and visual storytelling.">
 
@@ -1029,27 +1113,6 @@
                     </div>
                 </div>
 
-                <!-- Nescau em 3D -->
-                <div class="project-card" role="button" tabindex="0" aria-haspopup="dialog" data-category="motion"
-                     data-modal-title="Nescau em 3D"
-                     data-modal-title-en="Nescau in 3D"
-                     data-modal-cat="ESTUDO AUTORAL"
-                     data-modal-cat-en="PERSONAL STUDY"
-                     data-modal-tech="Blender"
-                     data-modal-gallery="/img/nescau/nescau.mp4 | /img/nescau/nescau-sm.webp | /img/nescau/nescau.webp"
-                     data-modal-desc="Estudo pessoal de produto em 3D: lata, rótulo e chocolate feitos no Blender, com animação em loop. Sem vínculo com a marca."
-                     data-modal-desc-en="Personal 3D product study: can, label and chocolate made in Blender, animated as a loop. Not affiliated with the brand.">
-
-                    <div class="project-thumb">
-                        <img src="/img/nescau/capa.webp" alt="" width="1200" height="774" loading="lazy" decoding="async">
-                    </div>
-                    <div class="project-info">
-                        <span class="proj-cat translate" data-pt="ESTUDO AUTORAL" data-en="PERSONAL STUDY">ESTUDO AUTORAL</span>
-                        <h4 class="translate" data-pt="Nescau em 3D" data-en="Nescau in 3D">Nescau em 3D</h4>
-                        <span class="proj-techs">Blender</span>
-                    </div>
-                </div>
-
                 <!-- Animações -->
                 <div class="project-card" role="button" tabindex="0" aria-haspopup="dialog" data-category="motion"
                      data-modal-title="Animações"
@@ -1057,12 +1120,12 @@
                      data-modal-cat="MOTION E ANIMAÇÃO"
                      data-modal-cat-en="MOTION & ANIMATION"
                      data-modal-tech="Premiere Pro | After Effects | Photoshop | Blender"
-                     data-modal-gallery="/img/anim/play.mp4 | /img/anim/play-sm.webp | /img/anim/play.webp, /img/anim/volume.mp4 | /img/anim/volume-sm.webp | /img/anim/volume.webp, /img/anim/100k.mp4 | /img/anim/100k-sm.webp | /img/anim/100k.webp, /img/anim/motion-cafe-caioba.mp4 | /img/anim/motion-cafe-caioba-sm.webp | /img/anim/motion-cafe-caioba.webp, /img/anim/capital.mp4 | /img/anim/capital-sm.webp | /img/anim/capital.webp, /img/anim/blender.mp4 | /img/anim/blender-sm.webp | /img/anim/blender.webp, /img/anim/visualizer.mp4 | /img/anim/visualizer-sm.webp | /img/anim/visualizer.webp, /img/anim/tipo-gringa.mp4 | /img/anim/tipo-gringa-sm.webp | /img/anim/tipo-gringa.webp, /img/anim/wallpaper-cowboy.mp4 | /img/anim/wallpaper-cowboy-sm.webp | /img/anim/wallpaper-cowboy.webp"
+                     data-modal-gallery="/img/anim/play.mp4 | /img/anim/play-sm.webp | /img/anim/play.webp, /img/anim/volume.mp4 | /img/anim/volume-sm.webp | /img/anim/volume.webp, /img/anim/100k.mp4 | /img/anim/100k-sm.webp | /img/anim/100k.webp, /img/anim/motion-cafe-caioba.mp4 | /img/anim/motion-cafe-caioba-sm.webp | /img/anim/motion-cafe-caioba.webp, /img/anim/capital.mp4 | /img/anim/capital-sm.webp | /img/anim/capital.webp, /img/anim/blender.mp4 | /img/anim/blender-sm.webp | /img/anim/blender.webp, /img/anim/visualizer.mp4 | /img/anim/visualizer-sm.webp | /img/anim/visualizer.webp, /img/anim/tipo-gringa.mp4 | /img/anim/tipo-gringa-sm.webp | /img/anim/tipo-gringa.webp, /img/anim/wallpaper-cowboy.mp4 | /img/anim/wallpaper-cowboy-sm.webp | /img/anim/wallpaper-cowboy.webp, /img/anim/sweet-completo.mp4 | /img/anim/sweet-completo-sm.webp | /img/anim/sweet-completo.webp"
                      data-modal-desc="Motion design e animação 2D e 3D, de projetos autorais a peças para marcas. Movimento e ritmo a serviço da mensagem."
                      data-modal-desc-en="Motion design and 2D and 3D animation, from personal projects to brand pieces. Movement and rhythm in service of the message.">
 
                     <div class="project-thumb">
-                        <video class="thumb-video" autoplay muted loop playsinline preload="none" poster="/img/anim/sweet.webp" aria-hidden="true">
+                        <video class="thumb-video" muted loop playsinline preload="none" poster="/img/anim/sweet.webp" aria-hidden="true">
                             <source src="/img/anim/sweet.mp4" type="video/mp4">
                         </video>
                     </div>
@@ -1073,27 +1136,6 @@
                     </div>
                 </div>
 
-                <!-- PS5 em 3D -->
-                <div class="project-card" role="button" tabindex="0" aria-haspopup="dialog" data-category="design"
-                     data-modal-title="PS5 em 3D"
-                     data-modal-title-en="PS5 in 3D"
-                     data-modal-cat="MODELAGEM E ANIMAÇÃO"
-                     data-modal-cat-en="MODELING &amp; ANIMATION"
-                     data-modal-tech="Blender"
-                     data-modal-gallery="/img/ps5/ps5.mp4 | /img/ps5/ps5-sm.webp | /img/ps5/ps5.webp"
-                     data-modal-desc="Animação de produto em estilo de comercial: PlayStation 5 modelado e renderizado no Blender, com luz de estúdio e movimentos de câmera."
-                     data-modal-desc-en="Commercial-style product animation: a PlayStation 5 modeled and rendered in Blender, with studio lighting and camera moves.">
-
-                    <div class="project-thumb">
-                        <img src="/img/ps5/capa.webp" alt="" width="900" height="506" loading="lazy" decoding="async">
-                    </div>
-                    <div class="project-info">
-                        <span class="proj-cat translate" data-pt="MODELAGEM E ANIMAÇÃO" data-en="MODELING &amp; ANIMATION">MODELAGEM E ANIMAÇÃO</span>
-                        <h4 class="translate" data-pt="PS5 em 3D" data-en="PS5 in 3D">PS5 em 3D</h4>
-                        <span class="proj-techs">Blender</span>
-                    </div>
-                </div>
-
                 <!-- Renders 3D -->
                 <div class="project-card" role="button" tabindex="0" aria-haspopup="dialog" data-category="design"
                      data-modal-title="Renders 3D"
@@ -1101,12 +1143,12 @@
                      data-modal-cat="MODELAGEM E COMPOSIÇÃO"
                      data-modal-cat-en="MODELING & COMPOSITION"
                      data-modal-tech="Blender"
-                     data-modal-gallery="/img/3d/sala.mp4 | /img/3d/sala-sm.webp | /img/3d/sala.webp, /img/3d/amp.mp4 | /img/3d/amp-sm.webp | /img/3d/amp.webp, /img/3d/cd.mp4 | /img/3d/cd-sm.webp | /img/3d/cd.webp, /img/3d/noite.mp4 | /img/3d/noite-sm.webp | /img/3d/noite.webp, /img/anim/blender.mp4 | /img/anim/blender-sm.webp | /img/anim/blender.webp, /img/3d/leao.mp4 | /img/3d/leao-sm.webp | /img/3d/leao.webp"
-                     data-modal-desc="Cenas em 3D feitas no Blender e animadas com movimento de câmera, com estudo de luz, materiais e textura."
-                     data-modal-desc-en="3D scenes made in Blender and animated with camera moves, with a study of light, materials and texture.">
+                     data-modal-gallery="/img/3d/sala.mp4 | /img/3d/sala-sm.webp | /img/3d/sala.webp, /img/ps5/ps5.mp4 | /img/ps5/ps5-sm.webp | /img/ps5/ps5.webp, /img/nescau/nescau.mp4 | /img/nescau/nescau-sm.webp | /img/nescau/nescau.webp, /img/3d/amp.mp4 | /img/3d/amp-sm.webp | /img/3d/amp.webp, /img/3d/cd.mp4 | /img/3d/cd-sm.webp | /img/3d/cd.webp, /img/3d/noite.mp4 | /img/3d/noite-sm.webp | /img/3d/noite.webp, /img/anim/blender.mp4 | /img/anim/blender-sm.webp | /img/anim/blender.webp, /img/3d/leao.mp4 | /img/3d/leao-sm.webp | /img/3d/leao.webp, /img/3d/vinil.mp4 | /img/3d/vinil-sm.webp | /img/3d/vinil.webp, /img/3d/vinil-2.webp | /img/3d/vinil-2-sm.webp, /img/3d/vinil-4.webp | /img/3d/vinil-4-sm.webp"
+                     data-modal-desc="Produtos e cenas em 3D feitos no Blender, com movimento de câmera e estudo de luz, materiais e textura. PlayStation 5 e Nescau são estudos autorais, sem vínculo com as marcas."
+                     data-modal-desc-en="3D products and scenes made in Blender, with camera moves and a study of light, materials and texture. PlayStation 5 and Nescau are personal studies, not affiliated with the brands.">
 
                     <div class="project-thumb">
-                        <video class="thumb-video" autoplay muted loop playsinline preload="none" poster="/img/3d/capa-anim.webp" aria-hidden="true">
+                        <video class="thumb-video" muted loop playsinline preload="none" poster="/img/3d/capa-anim.webp" aria-hidden="true">
                             <source src="/img/3d/capa-anim.mp4" type="video/mp4">
                         </video>
                     </div>

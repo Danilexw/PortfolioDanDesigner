@@ -71,14 +71,15 @@
 }
 
 /* ---------- Fundo vivo ---------- */
-.aurora { position: fixed; inset: 0; z-index: 0; overflow: hidden; pointer-events: none; }
-.aurora i { position: absolute; width: 75vmax; height: 75vmax; border-radius: 50%; will-change: transform; }
-.aurora i:nth-child(1) { left: -30vmax; top: -30vmax; background: radial-gradient(circle, rgba(0, 255, 65, 0.13), transparent 62%); animation: deriva1 26s ease-in-out infinite alternate; }
-.aurora i:nth-child(2) { right: -34vmax; top: 10vmax; background: radial-gradient(circle, rgba(0, 190, 150, 0.12), transparent 62%); animation: deriva2 34s ease-in-out infinite alternate; }
-.aurora i:nth-child(3) { left: 10vmax; bottom: -48vmax; background: radial-gradient(circle, rgba(170, 255, 90, 0.08), transparent 62%); animation: deriva3 30s ease-in-out infinite alternate; }
-@keyframes deriva1 { to { transform: translate(34vmax, 20vmax) scale(1.2); } }
-@keyframes deriva2 { to { transform: translate(-36vmax, 14vmax) scale(0.85); } }
-@keyframes deriva3 { to { transform: translate(20vmax, -30vmax) scale(1.25); } }
+.aurora {
+    position: fixed; inset: 0; z-index: 0; pointer-events: none; transform: translateZ(0);
+    /* Uma camada parada só: três luzes gigantes em movimento travavam a rolagem */
+    background:
+        radial-gradient(circle 48vmax at 14vmax 10vmax, rgba(0, 255, 65, 0.11), transparent 62%),
+        radial-gradient(circle 48vmax at calc(100% - 4vmax) 48vmax, rgba(0, 190, 150, 0.1), transparent 62%),
+        radial-gradient(circle 48vmax at 47vmax calc(100% + 11vmax), rgba(170, 255, 90, 0.07), transparent 62%);
+}
+.aurora i { display: none; }
 
 /* ---------- Entrada: cada item no seu tempo (motion.js), não a seção inteira ---------- */
 .js .reveal, .js .reveal.active { opacity: 1; transform: none; transition: none; will-change: auto; }
@@ -114,7 +115,7 @@
 .bar-block { border-radius: 3px; overflow: hidden; }
 
 @media (prefers-reduced-motion: reduce) {
-    .aurora i, .edu-tassel, .edu-semestres .agora { animation: none; }
+    .edu-tassel, .edu-semestres .agora { animation: none; }
     .project-card:hover, .edu-card:hover { transform: none; }
 }
 
